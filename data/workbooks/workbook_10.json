@@ -1,0 +1,389 @@
+{
+  "schema_version": "1.0",
+  "student": "Coca",
+  "grade_level": "preschool",
+  "workbook_id": 10,
+  "source_file": "work 10.pdf",
+  "title": "CÔ MÂY VÀ MÊ CUNG CẦU VỒNG",
+  "subtitle": "Quan sát đường đi – Tránh vật cản – Chọn lối phù hợp",
+  "character": "Cô Mây",
+  "total_pages": 25,
+  "requires_visual_assets": true,
+  "pages": [
+    {
+      "page_number": 1,
+      "source_ref": 1,
+      "activity_type": "cover",
+      "title": "CÔ MÂY VÀ",
+      "task": "WORKBOOK 10 CÔ MÂY VÀ MÊ CUNG CẦU VỒNG Quan sát đường đi – Tránh vật cản – Chọn lối phù hợp Bốn viên đá cầu vồng 0000",
+      "parent_tip": "",
+      "self_assessment_options": [
+        "Con làm được",
+        "Con cần gợi ý",
+        "Con muốn thử lại"
+      ],
+      "raw_text": "WORKBOOK 10 CÔ MÂY VÀ MÊ CUNG CẦU VỒNG Quan sát đường đi – Tránh vật cản – Chọn lối phù hợp Bốn viên đá cầu vồng 0000",
+      "visual_note": "Cần crop/render ảnh minh họa gốc từ PDF vì bài tập mê cung & đường đi phụ thuộc hình ảnh."
+    },
+    {
+      "page_number": 2,
+      "source_ref": 2,
+      "activity_type": "maze",
+      "title": "TỪ ĐIỂM BẮT ĐẦU ĐẾN ĐÍCH",
+      "task": "Dùng ngón tay đi từ Cô Mây đến ngôi nhà. BẮT ĐẦU",
+      "parent_tip": "Cho bé chỉ điểm bắt đầu và đích đến trước khi lần theo đường. Con làm được",
+      "self_assessment_options": [
+        "Con làm được",
+        "Con cần gợi ý",
+        "Con muốn thử lại"
+      ],
+      "raw_text": "WORKBOOK 10 TỪ ĐIỂM BẮT ĐẦU ĐẾN ĐÍCH Quan sát đường đi – Tránh vật cản – Chọn lối phù hợp NHIỆM VỤ Dùng ngón tay đi từ Cô Mây đến ngôi nhà. BẮT ĐẦU MẸO CHO BA MẸ Cho bé chỉ điểm bắt đầu và đích đến trước khi lần theo đường. Con làm được BÉ TỰ ĐÁNH GIÁ Con cần gợi ý Con muốn thử lại ĐÍCH",
+      "visual_note": "Cần crop/render ảnh minh họa gốc từ PDF vì bài tập mê cung & đường đi phụ thuộc hình ảnh."
+    },
+    {
+      "page_number": 3,
+      "source_ref": 3,
+      "activity_type": "circle_select",
+      "title": "ĐƯỜNG NÀO ĐẾN ĐƯỢC NGÔI NHÀ?",
+      "task": "Khoanh con đường đi đến được ngôi nhà.",
+      "parent_tip": "Nhắc bé lần theo từng đường từ đầu đến cuối, không đoán bằng mắt.",
+      "self_assessment_options": [
+        "Con làm được",
+        "Con cần gợi ý",
+        "Con muốn thử lại"
+      ],
+      "raw_text": "WORKBOOK 10 ĐƯỜNG NÀO ĐẾN ĐƯỢC NGÔI NHÀ? Quan sát đường đi – Tránh vật cản – Chọn lối phù hợp NHIỆM VỤ Khoanh con đường đi đến được ngôi nhà. MẸO CHO BA MẸ Nhắc bé lần theo từng đường từ đầu đến cuối, không đoán bằng mắt. BÉ TỰ ĐÁNH GIÁ Con làm được Con cần gợi ý Con muốn thử lại",
+      "visual_note": "Cần crop/render ảnh minh họa gốc từ PDF vì bài tập mê cung & đường đi phụ thuộc hình ảnh."
+    },
+    {
+      "page_number": 4,
+      "source_ref": 4,
+      "activity_type": "maze",
+      "title": "GIÚP THỎ TÌM CÀ RỐT",
+      "task": "Quan sát đường đi – Tránh vật cản – Chọn lối phù hợp Giúp bạn thỏ tìm đường đến giỏ cà rốt.",
+      "parent_tip": "Khi đến chỗ rẽ, hãy dừng lại và hỏi bé nên đi đường nào.",
+      "self_assessment_options": [
+        "Con làm được",
+        "Con cần gợi ý",
+        "Con muốn thử lại"
+      ],
+      "raw_text": "WORKBOOK 10 GIÚP THỎ TÌM CÀ RỐT NHIỆM VỤ Quan sát đường đi – Tránh vật cản – Chọn lối phù hợp Giúp bạn thỏ tìm đường đến giỏ cà rốt. MẸO CHO BA MẸ Khi đến chỗ rẽ, hãy dừng lại và hỏi bé nên đi đường nào. BÉ TỰ ĐÁNH GIÁ Con làm được Con cần gợi ý Con muốn thử lại",
+      "visual_note": "Cần crop/render ảnh minh họa gốc từ PDF vì bài tập mê cung & đường đi phụ thuộc hình ảnh."
+    },
+    {
+      "page_number": 5,
+      "source_ref": 5,
+      "activity_type": "maze",
+      "title": "GIÚP MÈO TÌM CUỘN LEN",
+      "task": "Giúp bạn mèo tìm đường đến cuộn len. +",
+      "parent_tip": "Nhắc bé bắt đầu từ chỗ mèo, không bắt đầu từ cuộn len.",
+      "self_assessment_options": [
+        "Con làm được",
+        "Con cần gợi ý",
+        "Con muốn thử lại"
+      ],
+      "raw_text": "WORKBOOK 10 GIÚP MÈO TÌM CUỘN LEN Quan sát đường đi – Tránh vật cản – Chọn lối phù hợp NHIỆM VỤ Giúp bạn mèo tìm đường đến cuộn len. + MẸO CHO BA MẸ Nhắc bé bắt đầu từ chỗ mèo, không bắt đầu từ cuộn len. BÉ TỰ ĐÁNH GIÁ Con làm được Con cần gợi ý Con muốn thử lại",
+      "visual_note": "Cần crop/render ảnh minh họa gốc từ PDF vì bài tập mê cung & đường đi phụ thuộc hình ảnh."
+    },
+    {
+      "page_number": 6,
+      "source_ref": 6,
+      "activity_type": "circle_select",
+      "title": "ĐƯỜNG NÀO KHÔNG BỊ CỤT?",
+      "task": "Khoanh con đường không bị cụt.",
+      "parent_tip": "Cho bé lần từng đường đến cuối rồi mới quyết định.",
+      "self_assessment_options": [
+        "Con làm được",
+        "Con cần gợi ý",
+        "Con muốn thử lại"
+      ],
+      "raw_text": "WORKBOOK 10 ĐƯỜNG NÀO KHÔNG BỊ CỤT? Quan sát đường đi – Tránh vật cản – Chọn lối phù hợp NHIỆM VỤ Khoanh con đường không bị cụt. MẸO CHO BA MẸ Cho bé lần từng đường đến cuối rồi mới quyết định. BÉ TỰ ĐÁNH GIÁ Con làm được Con cần gợi ý Con muốn thử lại",
+      "visual_note": "Cần crop/render ảnh minh họa gốc từ PDF vì bài tập mê cung & đường đi phụ thuộc hình ảnh."
+    },
+    {
+      "page_number": 7,
+      "source_ref": 7,
+      "activity_type": "maze",
+      "title": "TRÁNH VŨNG NƯỚC",
+      "task": "Giúp Cô Mậy đến đôi ủng mà không đi qua vũng nước.",
+      "parent_tip": "Hỏi bé: Đường này có chạm vào vũng nước không? M",
+      "self_assessment_options": [
+        "Con làm được",
+        "Con cần gợi ý",
+        "Con muốn thử lại"
+      ],
+      "raw_text": "> WORKBOOK 10 TRÁNH VŨNG NƯỚC Quan sát đường đi – Tránh vật cản – Chọn lối phù hợp NHIỆM VỤ Giúp Cô Mậy đến đôi ủng mà không đi qua vũng nước. MẸO CHO BA MẸ Hỏi bé: Đường này có chạm vào vũng nước không? M BÉ TỰ ĐÁNH GIÁ Con làm được Con cần gợi ý Con muốn thử lại",
+      "visual_note": "Cần crop/render ảnh minh họa gốc từ PDF vì bài tập mê cung & đường đi phụ thuộc hình ảnh."
+    },
+    {
+      "page_number": 8,
+      "source_ref": 8,
+      "activity_type": "maze",
+      "title": "ĐẾN VƯỜN HOA",
+      "task": "Tìm đường đến vườn hoa mà không chạm vào đá. 25",
+      "parent_tip": "Cho bé dùng ngón tay đi chậm và dừng lại trước mỗi tảng đá.",
+      "self_assessment_options": [
+        "Con làm được",
+        "Con cần gợi ý",
+        "Con muốn thử lại"
+      ],
+      "raw_text": "WORKBOOK 10 ĐẾN VƯỜN HOA MÀ KHÔNG CHAM ĐÁ Quan sát đường đi – Tránh vật cản – Chọn lối phù hợp NHIỆM VỤ Tìm đường đến vườn hoa mà không chạm vào đá. 25 MẸO CHO BA MẸ Cho bé dùng ngón tay đi chậm và dừng lại trước mỗi tảng đá. BÉ TỰ ĐÁNH GIÁ Con làm được Con cần gợi ý Con muốn thử lại",
+      "visual_note": "Cần crop/render ảnh minh họa gốc từ PDF vì bài tập mê cung & đường đi phụ thuộc hình ảnh."
+    },
+    {
+      "page_number": 9,
+      "source_ref": 9,
+      "activity_type": "maze",
+      "title": "Ô TÔ TRÁNH ĐƯỜNG",
+      "task": "Giúp ô tô đi đến gara mà không vào đường đang sửa. GARA",
+      "parent_tip": "BÉ TỰ ĐÁNH GIÁ Nhắc bé nhìn hết Con làm được Con cần gợi ý Con muốn thử lại con đường, không chỉ nhìn đoạn đầu.",
+      "self_assessment_options": [
+        "Con làm được",
+        "Con cần gợi ý",
+        "Con muốn thử lại"
+      ],
+      "raw_text": "WORKBOOK 10 Ô TÔ TRÁNH ĐƯỜNG ĐANG SỬA Quan sát đường đi – Tránh vật cản – Chọn lối phù hợp NHIỆM VỤ Giúp ô tô đi đến gara mà không vào đường đang sửa. GARA MẸO CHO BA MẸ BÉ TỰ ĐÁNH GIÁ Nhắc bé nhìn hết Con làm được Con cần gợi ý Con muốn thử lại con đường, không chỉ nhìn đoạn đầu.",
+      "visual_note": "Cần crop/render ảnh minh họa gốc từ PDF vì bài tập mê cung & đường đi phụ thuộc hình ảnh."
+    },
+    {
+      "page_number": 10,
+      "source_ref": 10,
+      "activity_type": "maze",
+      "title": "GIÚP CÁ TRÁNH CHIẾC LƯỚI",
+      "task": "Giúp cá bơi đến rạn san hô và tránh chiếc lưới.",
+      "parent_tip": "Hỏi bé điều gì đang chắn đường của bạn cá.",
+      "self_assessment_options": [
+        "Con làm được",
+        "Con cần gợi ý",
+        "Con muốn thử lại"
+      ],
+      "raw_text": "WORKBOOK 10 GIÚP CÁ TRÁNH CHIẾC LƯỚI Quan sát đường đi – Tránh vật cản – Chọn lối phù hợp NHIỆM VỤ Giúp cá bơi đến rạn san hô và tránh chiếc lưới. MẸO CHO BA MẸ Hỏi bé điều gì đang chắn đường của bạn cá. BÉ TỰ ĐÁNH GIÁ Con làm được Con cần gợi ý Con muốn thử lại",
+      "visual_note": "Cần crop/render ảnh minh họa gốc từ PDF vì bài tập mê cung & đường đi phụ thuộc hình ảnh."
+    },
+    {
+      "page_number": 11,
+      "source_ref": 11,
+      "activity_type": "circle_select",
+      "title": "CON ĐƯỜNG NÀO KHÔNG CÓ HÀNG RÀO?",
+      "task": "Khoanh con đường không có hàng rào. ABC",
+      "parent_tip": "Cho bé nhìn từ đầu đến cuối từng đường rồi mới khoanh. A B C",
+      "self_assessment_options": [
+        "Con làm được",
+        "Con cần gợi ý",
+        "Con muốn thử lại"
+      ],
+      "raw_text": "WORKBOOK 10 CON ĐƯỜNG NÀO KHÔNG CÓ HÀNG RÀO? Quan sát đường đi – Tránh vật cản – Chọn lối phù hợp NHIỆM VỤ Khoanh con đường không có hàng rào. ABC MẸO CHO BA MẸ Cho bé nhìn từ đầu đến cuối từng đường rồi mới khoanh. A B C BÉ TỰ ĐÁNH GIÁ Con làm được Con cần gợi ý Con muốn thử lại",
+      "visual_note": "Cần crop/render ảnh minh họa gốc từ PDF vì bài tập mê cung & đường đi phụ thuộc hình ảnh."
+    },
+    {
+      "page_number": 12,
+      "source_ref": 12,
+      "activity_type": "maze",
+      "title": "ĐI QUA CÂY CẦU",
+      "task": "Giúp Cô Mây qua sông bằng cây cầu. X",
+      "parent_tip": "Hỏi bé: Muốn sang bờ bên kia, mình cần đi qua đâu?",
+      "self_assessment_options": [
+        "Con làm được",
+        "Con cần gợi ý",
+        "Con muốn thử lại"
+      ],
+      "raw_text": "> WORKBOOK 10 ĐI QUA CÂY CẦU Quan sát đường đi – Tránh vật cản – Chọn lối phù hợp NHIỆM VỤ Giúp Cô Mây qua sông bằng cây cầu. X MẸO CHO BA MẸ Hỏi bé: Muốn sang bờ bên kia, mình cần đi qua đâu? BÉ TỰ ĐÁNH GIÁ Con làm được Con cần gợi ý Con muốn thử lại",
+      "visual_note": "Cần crop/render ảnh minh họa gốc từ PDF vì bài tập mê cung & đường đi phụ thuộc hình ảnh."
+    },
+    {
+      "page_number": 13,
+      "source_ref": 13,
+      "activity_type": "maze",
+      "title": "ĐI QUA BÔNG HOA ĐỎ",
+      "task": "Đi qua bông hoa đỏ rồi đến ngôi nhà.",
+      "parent_tip": "Tìm bông hoa đỏ trước, rồi mới tìm đường đến ngôi nhà.",
+      "self_assessment_options": [
+        "Con làm được",
+        "Con cần gợi ý",
+        "Con muốn thử lại"
+      ],
+      "raw_text": "WORKBOOK 10 ĐI QUA BÔNG HOA ĐỎ Quan sát đường đi – Tránh vật cản – Chọn lối phù hợp NHIỆM VỤ Đi qua bông hoa đỏ rồi đến ngôi nhà. MẸO CHO BA MẸ Tìm bông hoa đỏ trước, rồi mới tìm đường đến ngôi nhà. BÉ TỰ ĐÁNH GIÁ Con làm được Con cần gợi ý Con muốn thử lại",
+      "visual_note": "Cần crop/render ảnh minh họa gốc từ PDF vì bài tập mê cung & đường đi phụ thuộc hình ảnh."
+    },
+    {
+      "page_number": 14,
+      "source_ref": 14,
+      "activity_type": "maze",
+      "title": "ĐI QUA QUẢ BÓNG",
+      "task": "Đi qua quả bóng rồi đến sân chơi.",
+      "parent_tip": "tìm quả bóng trước, rồi mới đến sân chơi. M",
+      "self_assessment_options": [
+        "Con làm được",
+        "Con cần gợi ý",
+        "Con muốn thử lại"
+      ],
+      "raw_text": "WORKBOOK 10 ĐI QUA QUẢ BÓNG RỒI ĐẾN SÂN CHƠI Quan sát đường đi – Tránh vật cản – Chọn lối phù hợp NHIỆM VỤ Đi qua quả bóng rồi đến sân chơi. NHẮC BÉ tìm quả bóng trước, rồi mới đến sân chơi. M BÉ TỰ ĐÁNH GIÁ Con làm được Con cần gợi ý Con muốn thử lại",
+      "visual_note": "Cần crop/render ảnh minh họa gốc từ PDF vì bài tập mê cung & đường đi phụ thuộc hình ảnh."
+    },
+    {
+      "page_number": 15,
+      "source_ref": 15,
+      "activity_type": "maze",
+      "title": "THU THẬP HAI NGÔI SAO",
+      "task": "Thu thập 2 ngôi sao vàng rồi đến ngôi nhà.",
+      "parent_tip": "Cho bé chỉ 2 ngôi sao vàng trước khi tìm đường. Con làm được",
+      "self_assessment_options": [
+        "Con làm được",
+        "Con cần gợi ý",
+        "Con muốn thử lại"
+      ],
+      "raw_text": "WORKBOOK 10 THU THẬP HAI NGÔI SAO Quan sát đường đi – Tránh vật cản – Chọn lối phù hợp NHIỆM VỤ Thu thập 2 ngôi sao vàng rồi đến ngôi nhà. MẸO CHO BA MẸ Cho bé chỉ 2 ngôi sao vàng trước khi tìm đường. Con làm được BÉ TỰ ĐÁNH GIÁ Con cần gợi ý Con muốn thử lại",
+      "visual_note": "Cần crop/render ảnh minh họa gốc từ PDF vì bài tập mê cung & đường đi phụ thuộc hình ảnh."
+    },
+    {
+      "page_number": 16,
+      "source_ref": 16,
+      "activity_type": "maze",
+      "title": "ĐI QUA TÁO,",
+      "task": "Đi qua quả táo và không đi qua quả chuối. X",
+      "parent_tip": "đi qua táo, tránh chuối.",
+      "self_assessment_options": [
+        "Con làm được",
+        "Con cần gợi ý",
+        "Con muốn thử lại"
+      ],
+      "raw_text": "> WORKBOOK 10 ĐI QUA TÁO, KHÔNG ĐI QUA CHUỐI Quan sát đường đi – Tránh vật cản – Chọn lối phù hợp NHIỆM VỤ Đi qua quả táo và không đi qua quả chuối. X NHẮC LẠI 2 YÊU CẦU: đi qua táo, tránh chuối. BÉ TỰ ĐÁNH GIÁ Con làm được Con cần gợi ý Con muốn thử lại",
+      "visual_note": "Cần crop/render ảnh minh họa gốc từ PDF vì bài tập mê cung & đường đi phụ thuộc hình ảnh."
+    },
+    {
+      "page_number": 17,
+      "source_ref": 17,
+      "activity_type": "maze",
+      "title": "CHỌN ĐƯỜNG CÓ CHIẾC CHÌA KHÓA",
+      "task": "Chọn con đường có chiếc chìa khóa để mở cửa.",
+      "parent_tip": "Hỏi bé: Muốn mở cửa, Cô Mây cần mang theo gì?",
+      "self_assessment_options": [
+        "Con làm được",
+        "Con cần gợi ý",
+        "Con muốn thử lại"
+      ],
+      "raw_text": "WORKBOOK 10 CHỌN ĐƯỜNG CÓ CHIẾC CHÌA KHÓA Quan sát đường đi – Tránh vật cản – Chọn lối phù hợp NHIỆM VỤ Chọn con đường có chiếc chìa khóa để mở cửa. MẸO CHO BA MẸ Hỏi bé: Muốn mở cửa, Cô Mây cần mang theo gì? BÉ TỰ ĐÁNH GIÁ Con làm được Con cần gợi ý Con muốn thử lại",
+      "visual_note": "Cần crop/render ảnh minh họa gốc từ PDF vì bài tập mê cung & đường đi phụ thuộc hình ảnh."
+    },
+    {
+      "page_number": 18,
+      "source_ref": 18,
+      "activity_type": "maze",
+      "title": "CHÌA KHÓA TRƯỚC, CÁNH CỬA SAU",
+      "task": "Đi qua chìa khóa trước, sau đó đến cánh cửa. 1 2",
+      "parent_tip": "Cho bé nhắc lại: lấy chìa khóa trước, mở cửa sau.",
+      "self_assessment_options": [
+        "Con làm được",
+        "Con cần gợi ý",
+        "Con muốn thử lại"
+      ],
+      "raw_text": "WORKBOOK 10 CHÌA KHÓA TRƯỚC, CÁNH CỬA SAU Quan sát đường đi – Tránh vật cản – Chọn lối phù hợp NHIỆM VỤ Đi qua chìa khóa trước, sau đó đến cánh cửa. 1 2 MẸO CHO BA MẸ Cho bé nhắc lại: lấy chìa khóa trước, mở cửa sau. BÉ TỰ ĐÁNH GIÁ Con làm được Con cần gợi ý Con muốn thử lại",
+      "visual_note": "Cần crop/render ảnh minh họa gốc từ PDF vì bài tập mê cung & đường đi phụ thuộc hình ảnh."
+    },
+    {
+      "page_number": 19,
+      "source_ref": 19,
+      "activity_type": "circle_select",
+      "title": "CHỌN ĐƯỜNG NGẮN HƠN",
+      "task": "Khoanh con đường ngắn hơn để đến lá cờ. A M",
+      "parent_tip": "Cho bé lần cả 2 đường rồi so sánh xem đường nào ngắn hơn. B",
+      "self_assessment_options": [
+        "Con làm được",
+        "Con cần gợi ý",
+        "Con muốn thử lại"
+      ],
+      "raw_text": "> WORKBOOK 10 CHỌN ĐƯỜNG NGẮN HƠN Quan sát đường đi – Tránh vật cản – Chọn lối phù hợp NHIỆM VỤ Khoanh con đường ngắn hơn để đến lá cờ. A M MẸO CHO BA MẸ Cho bé lần cả 2 đường rồi so sánh xem đường nào ngắn hơn. B BÉ TỰ ĐÁNH GIÁ .. Con làm được Con cần gợi ý Con muốn thử lại",
+      "visual_note": "Cần crop/render ảnh minh họa gốc từ PDF vì bài tập mê cung & đường đi phụ thuộc hình ảnh."
+    },
+    {
+      "page_number": 20,
+      "source_ref": 20,
+      "activity_type": "matching",
+      "title": "ĐƯA CÁC BẠN VỀ ĐÚNG NHÀ",
+      "task": "Nối mỗi bạn với ngôi nhà của mình.",
+      "parent_tip": "Cho bé gọi tên từng bạn và nơi ở trước khi nối.",
+      "self_assessment_options": [
+        "Con làm được",
+        "Con cần gợi ý",
+        "Con muốn thử lại"
+      ],
+      "raw_text": "> WORKBOOK 10 ĐƯA CÁC BẠN VỀ ĐÚNG NHÀ Quan sát đường đi – Tránh vật cản – Chọn lối phù hợp NHIỆM VỤ Nối mỗi bạn với ngôi nhà của mình. MẸO CHO BA MẸ Cho bé gọi tên từng bạn và nơi ở trước khi nối. BÉ TỰ ĐÁNH GIÁ Con làm được Con cần gợi ý Con muốn thử lại",
+      "visual_note": "Cần crop/render ảnh minh họa gốc từ PDF vì bài tập mê cung & đường đi phụ thuộc hình ảnh."
+    },
+    {
+      "page_number": 21,
+      "source_ref": 21,
+      "activity_type": "matching",
+      "title": "ĐƯA CÁC BAN VỀ ĐÚNG NHÀ",
+      "task": "Nối mỗi bạn về đúng ngôi nhà của mình.",
+      "parent_tip": "Cho bé gọi tên từng bạn và nơi ở trước khi nối.",
+      "self_assessment_options": [
+        "Con làm được",
+        "Con cần gợi ý",
+        "Con muốn thử lại"
+      ],
+      "raw_text": "WORKBOOK 10 ĐƯA CÁC BAN VỀ ĐÚNG NHÀ NHIỆM VỤ: Nối mỗi bạn về đúng ngôi nhà của mình. MẸO CHO BA MẸ: Cho bé gọi tên từng bạn và nơi ở trước khi nối. BÉ TỰ ĐÁNH GIÁ Con làm được Con cần gợi ý Con muốn thử lại",
+      "visual_note": "Cần crop/render ảnh minh họa gốc từ PDF vì bài tập mê cung & đường đi phụ thuộc hình ảnh."
+    },
+    {
+      "page_number": 22,
+      "source_ref": 22,
+      "activity_type": "maze",
+      "title": "MÊ CUNG KHU VƯỜN",
+      "task": "Đi qua hoa hồng, tránh đá rồi đến nhà kính. BẮT ĐẦU",
+      "parent_tip": "Tìm hoa hồng trước, rồi kiểm tra đường có đá hay ao nước không.",
+      "self_assessment_options": [
+        "Con làm được",
+        "Con cần gợi ý",
+        "Con muốn thử lại"
+      ],
+      "raw_text": "WORKBOOK 10 MÊ CUNG KHU VƯỜN NHIỆM VỤ: Đi qua hoa hồng, tránh đá rồi đến nhà kính. BẮT ĐẦU MẸO CHO BA MẸ: Tìm hoa hồng trước, rồi kiểm tra đường có đá hay ao nước không. BÉ TỰ ĐÁNH GIÁ Con làm được Con cần gợi ý Con muốn thử lại",
+      "visual_note": "Cần crop/render ảnh minh họa gốc từ PDF vì bài tập mê cung & đường đi phụ thuộc hình ảnh."
+    },
+    {
+      "page_number": 23,
+      "source_ref": 23,
+      "activity_type": "maze",
+      "title": "THU THẬP BỐN VIÊN ĐÁ CẦU VỒNG",
+      "task": "Tìm đường thu thập đủ 4 viên đá rồi đến tòa tháp. BẮT ĐẦU",
+      "parent_tip": "Cho bé đếm 4 viên đá trước khi đi và kiểm tra lại sau khi hoàn thành. Ω AA",
+      "self_assessment_options": [
+        "Con làm được",
+        "Con cần gợi ý",
+        "Con muốn thử lại"
+      ],
+      "raw_text": "WORKBOOK 10 THU THẬP BỐN VIÊN ĐÁ CẦU VỒNG NHIỆM VỤ: Tìm đường thu thập đủ 4 viên đá rồi đến tòa tháp. BẮT ĐẦU MẸO CHO BA MẸ: Cho bé đếm 4 viên đá trước khi đi và kiểm tra lại sau khi hoàn thành. Ω AA BÉ TỰ ĐÁNH GIÁ Con làm được Con cần gợi ý Con muốn thử lại",
+      "visual_note": "Cần crop/render ảnh minh họa gốc từ PDF vì bài tập mê cung & đường đi phụ thuộc hình ảnh."
+    },
+    {
+      "page_number": 24,
+      "source_ref": 24,
+      "activity_type": "quiz",
+      "title": "BÀI KIỂM TRA VUI CỦA CÔ MÂY",
+      "task": "Hoàn thành 4 thử thách mê cung. CỐ LÊN! 1 Đường liền mạch 2 Tránh vật cản 3 Đi qua manh mối 4 Chìa khóa trước, cánh cửa sau",
+      "parent_tip": "Cho bé làm từng khung một và nghỉ ngắn nếu bé mất tập trung.",
+      "self_assessment_options": [
+        "Con làm được",
+        "Con cần gợi ý",
+        "Con muốn thử lại"
+      ],
+      "raw_text": "WORKBOOK 10 BÀI KIỂM TRA VUI CỦA CÔ MÂY NHIỆM VỤ: Hoàn thành 4 thử thách mê cung. CỐ LÊN! 1 Đường liền mạch 2 Tránh vật cản 3 Đi qua manh mối 4 Chìa khóa trước, cánh cửa sau MẸO CHO BA MẸ: Cho bé làm từng khung một và nghỉ ngắn nếu bé mất tập trung. BÉ TỰ ĐÁNH GIÁ Con làm được Con cần gợi ý Con muốn thử lại",
+      "visual_note": "Cần crop/render ảnh minh họa gốc từ PDF vì bài tập mê cung & đường đi phụ thuộc hình ảnh."
+    },
+    {
+      "page_number": 25,
+      "source_ref": 25,
+      "activity_type": "certificate",
+      "title": "CHÚC MỪNG",
+      "task": "WORKBOOK 10 CHÚC MỪNG NHÀ DẪN ĐƯỜNG TÀI BA! BÉ TÌM ĐƯỜNG VÀ GIẢI QUYẾT VẤN ĐỀ GIỎI Bé đã tìm đúng đường, tránh được vật cản và hoàn thành chuyến phiêu lưu. Cô Mây rất tự hào về bé! NHẬT KÝ TIẾN BỘ Bé nhận biết được điểm bắt đầu và đích đến. Bé tìm được đường đi liền mạch. Bé tránh được vật cản. Bé đi qua đúng điểm được yêu cầu. Bé giải quyết được mê cung đơn giản. 00000 Tên bé: Ngày hoàn thành: Mê cung bé thích nhất: BÉ TỰ ĐÁNH GIÁ Con làm được Con cần gợi ý Con muốn thử lại",
+      "parent_tip": "",
+      "self_assessment_options": [
+        "Con làm được",
+        "Con cần gợi ý",
+        "Con muốn thử lại"
+      ],
+      "raw_text": "WORKBOOK 10 CHÚC MỪNG NHÀ DẪN ĐƯỜNG TÀI BA! BÉ TÌM ĐƯỜNG VÀ GIẢI QUYẾT VẤN ĐỀ GIỎI Bé đã tìm đúng đường, tránh được vật cản và hoàn thành chuyến phiêu lưu. Cô Mây rất tự hào về bé! NHẬT KÝ TIẾN BỘ Bé nhận biết được điểm bắt đầu và đích đến. Bé tìm được đường đi liền mạch. Bé tránh được vật cản. Bé đi qua đúng điểm được yêu cầu. Bé giải quyết được mê cung đơn giản. 00000 Tên bé: Ngày hoàn thành: Mê cung bé thích nhất: BÉ TỰ ĐÁNH GIÁ Con làm được Con cần gợi ý Con muốn thử lại",
+      "visual_note": "Cần crop/render ảnh minh họa gốc từ PDF vì bài tập mê cung & đường đi phụ thuộc hình ảnh."
+    }
+  ]
+}

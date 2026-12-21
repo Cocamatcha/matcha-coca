@@ -1,0 +1,15 @@
+{
+  "schema_version": "1.0",
+  "student": "Coca",
+  "grade_level": "preschool",
+  "workbook_id": 1,
+  "source_file": "work 1.pdf",
+  "title": "Nhà Quan Sát Nhí (BrainBoo Academy)",
+  "character": "Thầy Bobo",
+  "topic": "Tìm hình giống nhau, quan sát chi tiết, tìm đồ vật trong tranh",
+  "total_pages": 23,
+  "source_range": "219-241",
+  "requires_visual_assets": true,
+  "status": "metadata_indexed_ready_for_full_page_expansion",
+  "pages": []
+}

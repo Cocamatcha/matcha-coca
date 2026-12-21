@@ -1,0 +1,129 @@
+{
+  "track_id": "grade_2",
+  "schema_version": "1.1.0",
+  "title_vi": "Lớp 2 · Tiếng Anh HK1 (Unit 1–8 Global Success)",
+  "isolated_from_legacy_profiles": true,
+  "units": [
+    {
+      "unit": 1,
+      "code": "g2_u1",
+      "label": "Unit 1",
+      "title_en": "At my birthday party",
+      "title_vi": "Tiệc sinh nhật",
+      "icon": "🎂",
+      "sample_sentences": ["Happy birthday!", "The cake is yummy!", "I like pizza and popcorn."],
+      "vocab": [
+        { "id": "g2_w0", "en": "cake", "ipa": "/keɪk/", "vi": "bánh kem", "media": { "type": "emoji_or_text", "value": "🎂" } },
+        { "id": "g2_w1", "en": "gift", "ipa": "/ɡɪft/", "vi": "món quà", "media": { "type": "emoji_or_text", "value": "🎁" } },
+        { "id": "g2_w2", "en": "pasta", "ipa": "/ˈpæstə/", "vi": "mì ống", "media": { "type": "emoji_or_text", "value": "🍝" } },
+        { "id": "g2_w3", "en": "pizza", "ipa": "/ˈpiːtsə/", "vi": "bánh pizza", "media": { "type": "emoji_or_text", "value": "🍕" } },
+        { "id": "g2_w4", "en": "popcorn", "ipa": "/ˈpɒpkɔːn/", "vi": "bắp rang bơ", "media": { "type": "emoji_or_text", "value": "🍿" } }
+      ]
+    },
+    {
+      "unit": 2,
+      "code": "g2_u2",
+      "label": "Unit 2",
+      "title_en": "In the backyard",
+      "title_vi": "Ở sân sau",
+      "icon": "🪁",
+      "sample_sentences": ["He is flying a kite.", "She is riding a bike.", "He is playing with a kitten."],
+      "vocab": [
+        { "id": "g2_u2_0", "en": "kite", "ipa": "/kaɪt/", "vi": "cánh diều", "media": { "type": "emoji_or_text", "value": "🪁" } },
+        { "id": "g2_u2_1", "en": "bike", "ipa": "/baɪk/", "vi": "xe đạp", "media": { "type": "emoji_or_text", "value": "🚲" } },
+        { "id": "g2_u2_2", "en": "kitten", "ipa": "/ˈkɪtn/", "vi": "mèo con", "media": { "type": "emoji_or_text", "value": "🐱" } },
+        { "id": "g2_u2_3", "en": "tree", "ipa": "/triː/", "vi": "cái cây", "media": { "type": "emoji_or_text", "value": "🌳" } }
+      ]
+    },
+    {
+      "unit": 3,
+      "code": "g2_u3",
+      "label": "Unit 3",
+      "title_en": "At the seaside",
+      "title_vi": "Ở bãi biển",
+      "icon": "🏖️",
+      "sample_sentences": ["Let's look at the sea!", "The sun is bright.", "Look at the sail!"],
+      "vocab": [
+        { "id": "g2_u3_0", "en": "sea", "ipa": "/siː/", "vi": "biển", "media": { "type": "emoji_or_text", "value": "🌊" } },
+        { "id": "g2_u3_1", "en": "sail", "ipa": "/seɪl/", "vi": "cánh buồm", "media": { "type": "emoji_or_text", "value": "⛵" } },
+        { "id": "g2_u3_2", "en": "sand", "ipa": "/sænd/", "vi": "cát biển", "media": { "type": "emoji_or_text", "value": "🏖️" } },
+        { "id": "g2_u3_3", "en": "sun", "ipa": "/sʌn/", "vi": "mặt trời", "media": { "type": "emoji_or_text", "value": "☀️" } }
+      ]
+    },
+    {
+      "unit": 4,
+      "code": "g2_u4",
+      "label": "Unit 4",
+      "title_en": "In the countryside",
+      "title_vi": "Ở vùng quê",
+      "icon": "🌾",
+      "sample_sentences": ["There is a rainbow!", "Look at the river.", "What can you see? I can see a road."],
+      "vocab": [
+        { "id": "g2_u4_0", "en": "rainbow", "ipa": "/ˈreɪnbəʊ/", "vi": "cầu vồng", "media": { "type": "emoji_or_text", "value": "🌈" } },
+        { "id": "g2_u4_1", "en": "river", "ipa": "/ˈrɪvə/", "vi": "dòng sông", "media": { "type": "emoji_or_text", "value": "🏞️" } },
+        { "id": "g2_u4_2", "en": "road", "ipa": "/rəʊd/", "vi": "con đường", "media": { "type": "emoji_or_text", "value": "🛣️" } },
+        { "id": "g2_u4_3", "en": "farm", "ipa": "/fɑːm/", "vi": "nông trại", "media": { "type": "emoji_or_text", "value": "🚜" } }
+      ]
+    },
+    {
+      "unit": 5,
+      "code": "g2_u5",
+      "label": "Unit 5",
+      "title_en": "In the classroom",
+      "title_vi": "Trong lớp học",
+      "icon": "🏫",
+      "sample_sentences": ["He is answering a question.", "She is colouring a square.", "He is doing a quiz."],
+      "vocab": [
+        { "id": "g2_u5_0", "en": "question", "ipa": "/ˈkwestʃən/", "vi": "câu hỏi", "media": { "type": "emoji_or_text", "value": "❓" } },
+        { "id": "g2_u5_1", "en": "square", "ipa": "/skweə/", "vi": "hình vuông", "media": { "type": "emoji_or_text", "value": "🟦" } },
+        { "id": "g2_u5_2", "en": "quiz", "ipa": "/kwɪz/", "vi": "câu đố", "media": { "type": "emoji_or_text", "value": "📝" } },
+        { "id": "g2_u5_3", "en": "book", "ipa": "/bʊk/", "vi": "quyển sách", "media": { "type": "emoji_or_text", "value": "📖" } }
+      ]
+    },
+    {
+      "unit": 6,
+      "code": "g2_u6",
+      "label": "Unit 6",
+      "title_en": "On the farm",
+      "title_vi": "Ở nông trại",
+      "icon": "🐮",
+      "sample_sentences": ["Is there a fox?", "There is a box on the farm.", "Look at the ox!"],
+      "vocab": [
+        { "id": "g2_u6_0", "en": "box", "ipa": "/bɒks/", "vi": "cái hộp", "media": { "type": "emoji_or_text", "value": "📦" } },
+        { "id": "g2_u6_1", "en": "fox", "ipa": "/fɒks/", "vi": "con cáo", "media": { "type": "emoji_or_text", "value": "🦊" } },
+        { "id": "g2_u6_2", "en": "ox", "ipa": "/ɒks/", "vi": "con bò đực", "media": { "type": "emoji_or_text", "value": "🐂" } },
+        { "id": "g2_u6_3", "en": "cow", "ipa": "/kaʊ/", "vi": "con bò sữa", "media": { "type": "emoji_or_text", "value": "🐮" } }
+      ]
+    },
+    {
+      "unit": 7,
+      "code": "g2_u7",
+      "label": "Unit 7",
+      "title_en": "In the kitchen",
+      "title_vi": "Trong nhà bếp",
+      "icon": "🍽️",
+      "sample_sentences": ["Pass me the jam, please.", "I like juice and jelly.", "Here you are!"],
+      "vocab": [
+        { "id": "g2_u7_0", "en": "jam", "ipa": "/dʒæm/", "vi": "mứt trái cây", "media": { "type": "emoji_or_text", "value": "🍓" } },
+        { "id": "g2_u7_1", "en": "jelly", "ipa": "/ˈdʒeli/", "vi": "thạch rau câu", "media": { "type": "emoji_or_text", "value": "🍮" } },
+        { "id": "g2_u7_2", "en": "juice", "ipa": "/dʒuːs/", "vi": "nước ép", "media": { "type": "emoji_or_text", "value": "🧃" } },
+        { "id": "g2_u7_3", "en": "apple", "ipa": "/ˈæpl/", "vi": "quả táo", "media": { "type": "emoji_or_text", "value": "🍎" } }
+      ]
+    },
+    {
+      "unit": 8,
+      "code": "g2_u8",
+      "label": "Unit 8",
+      "title_en": "In the village",
+      "title_vi": "Ở ngôi làng",
+      "icon": "🏡",
+      "sample_sentences": ["Can you draw a van?", "Look at the village!", "I can play volleyball."],
+      "vocab": [
+        { "id": "g2_u8_0", "en": "van", "ipa": "/væn/", "vi": "xe tải nhỏ", "media": { "type": "emoji_or_text", "value": "🚐" } },
+        { "id": "g2_u8_1", "en": "village", "ipa": "/ˈvɪlɪdʒ/", "vi": "ngôi làng", "media": { "type": "emoji_or_text", "value": "🏡" } },
+        { "id": "g2_u8_2", "en": "volleyball", "ipa": "/ˈvɒlibɔːl/", "vi": "bóng chuyền", "media": { "type": "emoji_or_text", "value": "🏐" } },
+        { "id": "g2_u8_3", "en": "violin", "ipa": "/ˌvaɪəˈlɪn/", "vi": "đàn vi-ô-lông", "media": { "type": "emoji_or_text", "value": "🎻" } }
+      ]
+    }
+  ]
+}

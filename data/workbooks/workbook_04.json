@@ -1,0 +1,15 @@
+{
+  "schema_version": "1.0",
+  "student": "Coca",
+  "grade_level": "preschool",
+  "workbook_id": 4,
+  "source_file": "work 4.pdf",
+  "title": "Thế Giới Vị Trí – Tư Duy Định Hướng Không Gian",
+  "character": "Thầy Bobo",
+  "topic": "Trên – Dưới, Trong – Ngoài, đúng/sai, đếm theo vị trí",
+  "total_pages": 25,
+  "source_range": "147-171",
+  "requires_visual_assets": true,
+  "status": "metadata_indexed_ready_for_full_page_expansion",
+  "pages": []
+}

@@ -1,0 +1,88 @@
+{
+  "schema_version": "1.0.0",
+  "hub_name": "Matcha - Coca — Lộ trình Tiếng Anh liên cấp",
+  "homeroom_teacher": "Mẹ Nấm",
+  "storage_namespace_prefix": "be_hoc_vui_en_tracks.",
+  "tracks": [
+    {
+      "id": "preschool",
+      "level": "Mầm non",
+      "age_range": "3–4 tuổi",
+      "status": "starter_ready",
+      "storage_key": "be_hoc_vui_en_tracks.preschool.v1",
+      "data_file": "./data/english/preschool_en.json",
+      "title_en": "Preschool Play & Sound",
+      "title_vi": "Làm quen âm thanh & màu sắc",
+      "icon": "🧸",
+      "focus": [
+        "Nghe từ đơn",
+        "Chạm tranh lớn",
+        "Màu & con vật cơ bản"
+      ]
+    },
+    {
+      "id": "pre_primary",
+      "level": "Tiền tiểu học",
+      "age_range": "5–6 tuổi",
+      "status": "starter_ready",
+      "storage_key": "be_hoc_vui_en_tracks.pre_primary.v1",
+      "data_file": "./data/english/pre_primary_en.json",
+      "title_en": "Ready for School",
+      "title_vi": "Hành trang vào Lớp 1",
+      "icon": "🦊",
+      "focus": [
+        "Chữ cái & ngữ âm",
+        "Số 1–10",
+        "Mẫu câu chào hỏi ngắn"
+      ]
+    },
+    {
+      "id": "grade_1",
+      "level": "Lớp 1",
+      "age_range": "6–7 tuổi",
+      "status": "starter_ready",
+      "storage_key": "be_hoc_vui_en_tracks.grade_1.v1",
+      "data_file": "./data/english/grade_1_en.json",
+      "title_en": "Global Success Grade 1",
+      "title_vi": "Tiếng Anh 1 · Khung mở rộng",
+      "icon": "🌱",
+      "focus": [
+        "Từ vựng chủ đề",
+        "Nghe - nói cơ bản",
+        "Ghép tranh - chữ"
+      ]
+    },
+    {
+      "id": "grade_2",
+      "level": "Lớp 2",
+      "age_range": "7–8 tuổi",
+      "status": "starter_ready",
+      "storage_key": "be_hoc_vui_en_tracks.grade_2.v1",
+      "data_file": "./data/english/grade_2_en.json",
+      "title_en": "Global Success Grade 2",
+      "title_vi": "Tiếng Anh 2 · Khung mở rộng",
+      "icon": "🌿",
+      "focus": [
+        "Cụm từ quen thuộc",
+        "Đọc câu ngắn",
+        "Trò chơi phản xạ"
+      ]
+    },
+    {
+      "id": "grade_3",
+      "level": "Lớp 3",
+      "age_range": "8–9 tuổi",
+      "status": "full_dataset_ready",
+      "storage_key": "alice3.progress.v1",
+      "data_file": "./data/english/alice_english_grade3_data.json",
+      "title_en": "Alice English · Grade 3",
+      "title_vi": "Tiếng Anh 3 · Global Success · Tập 1",
+      "icon": "🌟",
+      "focus": [
+        "11 bài (Starter + Unit 1–10)",
+        "12 game & 8 dạng luyện tập",
+        "Kiểm tra 20 câu & 8 Story time"
+      ]
+    }
+  ]
+}

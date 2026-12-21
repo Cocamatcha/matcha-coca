@@ -1,0 +1,15 @@
+{
+  "schema_version": "1.0",
+  "student": "Coca",
+  "grade_level": "preschool",
+  "workbook_id": 8,
+  "source_file": "work 8.pdf",
+  "title": "Chuỗi Hình Kỳ Diệu (Ga Quy Luật)",
+  "character": "Cô Mây",
+  "topic": "Quy luật lặp lại, tìm hình tiếp theo, trình tự trước/sau",
+  "total_pages": 24,
+  "source_range": "50-73",
+  "requires_visual_assets": true,
+  "status": "metadata_indexed_ready_for_full_page_expansion",
+  "pages": []
+}

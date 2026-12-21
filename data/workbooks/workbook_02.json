@@ -1,0 +1,15 @@
+{
+  "schema_version": "1.0",
+  "student": "Coca",
+  "grade_level": "preschool",
+  "workbook_id": 2,
+  "source_file": "work 2.pdf",
+  "title": "Thám Tử Bóng Đen – Từ Hình Đến Bóng",
+  "character": "Thầy Bobo",
+  "topic": "Ghép hình giống nhau, nối hình với bóng đen",
+  "total_pages": 24,
+  "source_range": "195-218",
+  "requires_visual_assets": true,
+  "status": "metadata_indexed_ready_for_full_page_expansion",
+  "pages": []
+}

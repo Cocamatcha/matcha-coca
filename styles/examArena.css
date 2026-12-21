@@ -1,0 +1,394 @@
+/* =========================================================
+   PHÒNG LUYỆN THI & LỊCH THI (VIOLYMPIC • TRẠNG NGUYÊN • IOE)
+   ========================================================= */
+
+.arena-root,
+.arena-root * {
+  max-width: 100%;
+}
+
+.arena-hero {
+  background: linear-gradient(135deg, #0F172A 0%, #1D4ED8 55%, #0F766E 100%);
+  color: #FFFFFF;
+  border-radius: 22px;
+  padding: 22px;
+  margin-bottom: 18px;
+  box-shadow: 0 12px 28px rgba(15, 23, 42, 0.2);
+}
+
+.arena-kicker {
+  font-size: 0.8rem;
+  font-weight: 900;
+  color: #FDE68A;
+  margin-bottom: 4px;
+}
+
+.arena-hero h1 {
+  font-size: 1.5rem;
+  font-weight: 900;
+  margin-bottom: 6px;
+}
+
+.arena-hero p {
+  font-size: 0.94rem;
+  opacity: 0.92;
+  font-weight: 600;
+}
+
+.arena-card {
+  background: #FFFFFF;
+  border: 2px solid #E2E8F0;
+  border-radius: 20px;
+  padding: 20px;
+  margin-bottom: 18px;
+  box-shadow: 0 8px 22px rgba(15, 23, 42, 0.06);
+}
+
+.arena-card-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 14px;
+}
+
+.arena-card-head h2 {
+  font-size: 1.22rem;
+  font-weight: 900;
+}
+
+/* Lịch thi đếm ngược */
+.sch-add-form {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 14px;
+  padding: 12px;
+  background: #F8FAFC;
+  border-radius: 14px;
+}
+
+.sch-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+  gap: 12px;
+}
+
+.sch-card {
+  background: #F8FAFC;
+  border: 2px solid #CBD5E1;
+  border-radius: 16px;
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.sch-card.urgent {
+  background: #FEF2F2;
+  border-color: #EF4444;
+}
+
+.sch-card.past {
+  opacity: 0.65;
+}
+
+.sch-top {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.sch-icon { font-size: 1.3rem; }
+
+.sch-days {
+  background: #DBEAFE;
+  color: #1E40AF;
+  font-size: 0.78rem;
+  font-weight: 900;
+  padding: 3px 9px;
+  border-radius: 999px;
+}
+
+.sch-card.urgent .sch-days {
+  background: #FEE2E2;
+  color: #B91C1C;
+}
+
+.sch-del {
+  margin-left: auto;
+  background: none;
+  border: none;
+  color: #94A3B8;
+  font-weight: 900;
+  cursor: pointer;
+  padding: 2px 6px;
+}
+
+.sch-title {
+  font-weight: 900;
+  font-size: 0.96rem;
+  color: #0F172A;
+}
+
+.sch-date {
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: #475569;
+}
+
+/* 3 Competition Cards */
+.arena-comp-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 14px;
+  margin-bottom: 18px;
+}
+
+.arena-comp-btn {
+  background: #FFFFFF;
+  border: 3px solid #E2E8F0;
+  border-radius: 20px;
+  padding: 16px;
+  text-align: left;
+  cursor: pointer;
+  font-family: inherit;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  transition: transform 0.14s ease, border-color 0.14s ease;
+}
+
+.arena-comp-btn:hover {
+  transform: translateY(-3px);
+  border-color: var(--comp-color);
+}
+
+.arena-comp-btn.active {
+  border-color: var(--comp-color);
+  background: #F8FAFC;
+  box-shadow: 0 8px 20px rgba(15, 23, 42, 0.1);
+}
+
+.ac-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.ac-icon { font-size: 2rem; }
+
+.ac-best {
+  font-size: 0.78rem;
+  font-weight: 900;
+  color: #15803D;
+  background: #DCFCE7;
+  padding: 3px 9px;
+  border-radius: 999px;
+}
+
+.arena-comp-btn strong {
+  font-size: 1.12rem;
+  font-weight: 900;
+  color: #0F172A;
+}
+
+.arena-comp-btn small {
+  font-size: 0.84rem;
+  font-weight: 700;
+  color: #475569;
+}
+
+.ac-wrong-pill {
+  margin-top: 4px;
+  font-size: 0.8rem;
+  font-weight: 900;
+  color: #B91C1C;
+}
+
+.arena-grade-row {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 16px;
+}
+
+.arena-actions {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.arena-history {
+  margin-top: 16px;
+  padding-top: 14px;
+  border-top: 1px solid #E2E8F0;
+}
+
+.arena-hist-list {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-top: 8px;
+}
+
+.hist-chip {
+  background: #F1F5F9;
+  padding: 6px 12px;
+  border-radius: 999px;
+  font-size: 0.84rem;
+  font-weight: 700;
+}
+
+/* Phòng thi & Bảng chọn nhanh câu */
+.arena-exam-topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 14px;
+}
+
+.arena-exam-title {
+  font-weight: 900;
+  font-size: 1.08rem;
+}
+
+.arena-nav-strip {
+  background: #FFFFFF;
+  border: 2px solid #E2E8F0;
+  border-radius: 16px;
+  padding: 12px 14px;
+  margin-bottom: 16px;
+}
+
+.arena-nav-lbl {
+  display: block;
+  font-size: 0.84rem;
+  font-weight: 800;
+  color: #475569;
+  margin-bottom: 8px;
+}
+
+.arena-q-nums {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.q-num-btn {
+  width: 42px;
+  height: 42px;
+  border-radius: 12px;
+  border: 2px solid #CBD5E1;
+  background: #F8FAFC;
+  font-family: inherit;
+  font-weight: 900;
+  font-size: 0.95rem;
+  cursor: pointer;
+}
+
+.q-num-btn.answered {
+  background: #DCFCE7;
+  border-color: #16A34A;
+  color: #166534;
+}
+
+.q-num-btn.current {
+  background: #2563EB;
+  border-color: #1D4ED8;
+  color: #FFFFFF;
+}
+
+.quiz-opt-btn.arena-chosen {
+  background: #EFF6FF;
+  border-color: #2563EB;
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.16);
+}
+
+.arena-exam-footer {
+  margin-top: 20px;
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  justify-content: space-between;
+}
+
+/* Kết quả thang 10 */
+.arena-result-card {
+  background: #FFFFFF;
+  border: 3px solid #93C5FD;
+  border-radius: 24px;
+  padding: 28px 20px;
+  text-align: center;
+  box-shadow: var(--shadow-soft);
+}
+
+.arena-score-10 {
+  font-size: 3rem;
+  font-weight: 900;
+  color: #1D4ED8;
+  margin: 8px 0;
+}
+
+.arena-score-10 span {
+  font-size: 1.2rem;
+  color: #64748B;
+}
+
+.arena-rank {
+  font-size: 1.05rem;
+  margin-bottom: 12px;
+}
+
+.arena-wrong-alert {
+  background: #FEF2F2;
+  border: 2px solid #FCA5A5;
+  color: #991B1B;
+  border-radius: 14px;
+  padding: 12px 14px;
+  font-weight: 800;
+  max-width: 520px;
+  margin: 0 auto;
+}
+
+.arena-perfect-alert {
+  background: #DCFCE7;
+  border: 2px solid #86EFAC;
+  color: #166534;
+  border-radius: 14px;
+  padding: 12px 14px;
+  font-weight: 800;
+  max-width: 420px;
+  margin: 0 auto;
+}
+
+/* Home Feature Card for Exam Arena */
+.arena-home-feature {
+  background: linear-gradient(135deg, #FEF3C7 0%, #EEF2FF 100%);
+  border: 3px solid #6366F1;
+  border-radius: 24px;
+  padding: 20px 22px;
+  margin-bottom: 26px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+  box-shadow: 0 10px 26px rgba(99, 102, 241, 0.12);
+}
+
+.arena-home-feature h3 {
+  font-size: 1.25rem;
+  font-weight: 900;
+  color: #312E81;
+  margin-bottom: 4px;
+}
+
+.arena-home-feature p {
+  font-size: 0.94rem;
+  font-weight: 700;
+  color: #334155;
+}

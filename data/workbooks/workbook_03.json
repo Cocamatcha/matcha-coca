@@ -1,0 +1,15 @@
+{
+  "schema_version": "1.0",
+  "student": "Coca",
+  "grade_level": "preschool",
+  "workbook_id": 3,
+  "source_file": "work 3.pdf",
+  "title": "Mật Mã Mảnh Ghép – Chiếc Tủ Bí Mật",
+  "character": "Thầy Bobo",
+  "topic": "Phân loại màu sắc, hình khối, đối chiếu thực tế, tay cầm/ổ khóa",
+  "total_pages": 23,
+  "source_range": "172-194",
+  "requires_visual_assets": true,
+  "status": "metadata_indexed_ready_for_full_page_expansion",
+  "pages": []
+}

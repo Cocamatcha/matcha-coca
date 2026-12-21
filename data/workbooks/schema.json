@@ -1,0 +1,112 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Coca Preschool Workbook Schema",
+  "description": "Chuẩn JSON cho ứng dụng học tập tương tác của bé Coca (mẫu giáo) trên Antigravity.",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "student",
+    "workbook_id",
+    "title",
+    "pages"
+  ],
+  "properties": {
+    "schema_version": {
+      "type": "string",
+      "example": "1.0"
+    },
+    "student": {
+      "type": "string",
+      "example": "Coca"
+    },
+    "grade_level": {
+      "type": "string",
+      "example": "preschool"
+    },
+    "workbook_id": {
+      "type": "integer"
+    },
+    "source_file": {
+      "type": "string"
+    },
+    "title": {
+      "type": "string"
+    },
+    "subtitle": {
+      "type": "string"
+    },
+    "character": {
+      "type": "string"
+    },
+    "total_pages": {
+      "type": "integer"
+    },
+    "requires_visual_assets": {
+      "type": "boolean",
+      "default": true
+    },
+    "pages": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "page_number",
+          "source_ref",
+          "activity_type",
+          "title",
+          "task"
+        ],
+        "properties": {
+          "page_number": {
+            "type": "integer"
+          },
+          "source_ref": {
+            "type": "integer"
+          },
+          "activity_type": {
+            "type": "string",
+            "enum": [
+              "cover",
+              "maze",
+              "circle_select",
+              "matching",
+              "sorting",
+              "coloring",
+              "position",
+              "shadow_matching",
+              "odd_one_out",
+              "pattern",
+              "sequencing",
+              "spot_the_difference",
+              "visual_search",
+              "quiz",
+              "certificate",
+              "parent_guide"
+            ]
+          },
+          "title": {
+            "type": "string"
+          },
+          "task": {
+            "type": "string"
+          },
+          "parent_tip": {
+            "type": "string"
+          },
+          "self_assessment_options": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "raw_text": {
+            "type": "string"
+          },
+          "visual_note": {
+            "type": "string"
+          }
+        }
+      }
+    }
+  }
+}

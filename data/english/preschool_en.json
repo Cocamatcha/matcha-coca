@@ -1,0 +1,72 @@
+{
+  "track_id": "preschool",
+  "schema_version": "1.0.0",
+  "title_vi": "Mầm non (3–4 tuổi) · Khung Tiếng Anh",
+  "isolated_from_legacy_profiles": true,
+  "units": [
+    {
+      "unit": 0,
+      "code": "pre_colors",
+      "label": "Chủ đề 1",
+      "title_en": "Colours",
+      "title_vi": "Màu sắc",
+      "icon": "🌈",
+      "sample_sentences": ["Red!", "Blue!", "Yellow!", "Green!"],
+      "vocab": [
+        { "id": "pre_c0", "en": "red", "ipa": "/red/", "vi": "màu đỏ", "media": { "type": "color", "value": "red" } },
+        { "id": "pre_c1", "en": "blue", "ipa": "/bluː/", "vi": "màu xanh dương", "media": { "type": "color", "value": "blue" } },
+        { "id": "pre_c2", "en": "yellow", "ipa": "/ˈjeləʊ/", "vi": "màu vàng", "media": { "type": "color", "value": "#ffde00" } },
+        { "id": "pre_c3", "en": "green", "ipa": "/ɡriːn/", "vi": "màu xanh lá", "media": { "type": "color", "value": "#2E7D32" } },
+        { "id": "pre_c4", "en": "orange", "ipa": "/ˈɒrɪndʒ/", "vi": "màu cam", "media": { "type": "color", "value": "#FB8C00" } }
+      ]
+    },
+    {
+      "unit": 1,
+      "code": "pre_animals",
+      "label": "Chủ đề 2",
+      "title_en": "Animals",
+      "title_vi": "Con vật quanh bé",
+      "icon": "🐶",
+      "sample_sentences": ["Hello, cat!", "A big dog!", "Cute duck!"],
+      "vocab": [
+        { "id": "pre_a0", "en": "cat", "ipa": "/kæt/", "vi": "con mèo", "media": { "type": "emoji_or_text", "value": "🐱" } },
+        { "id": "pre_a1", "en": "dog", "ipa": "/dɒɡ/", "vi": "con chó", "media": { "type": "emoji_or_text", "value": "🐶" } },
+        { "id": "pre_a2", "en": "duck", "ipa": "/dʌk/", "vi": "con vịt", "media": { "type": "emoji_or_text", "value": "🦆" } },
+        { "id": "pre_a3", "en": "fish", "ipa": "/fɪʃ/", "vi": "con cá", "media": { "type": "emoji_or_text", "value": "🐟" } },
+        { "id": "pre_a4", "en": "bird", "ipa": "/bɜːd/", "vi": "con chim", "media": { "type": "emoji_or_text", "value": "🐦" } }
+      ]
+    },
+    {
+      "unit": 2,
+      "code": "pre_fruits",
+      "label": "Chủ đề 3",
+      "title_en": "Yummy Fruits",
+      "title_vi": "Hoa quả ngon",
+      "icon": "🍎",
+      "sample_sentences": ["Yummy apple!", "I like banana!"],
+      "vocab": [
+        { "id": "pre_f0", "en": "apple", "ipa": "/ˈæpl/", "vi": "quả táo", "media": { "type": "emoji_or_text", "value": "🍎" } },
+        { "id": "pre_f1", "en": "banana", "ipa": "/bəˈnɑːnə/", "vi": "quả chuối", "media": { "type": "emoji_or_text", "value": "🍌" } },
+        { "id": "pre_f2", "en": "grapes", "ipa": "/ɡreɪps/", "vi": "chùm nho", "media": { "type": "emoji_or_text", "value": "🍇" } },
+        { "id": "pre_f3", "en": "mango", "ipa": "/ˈmæŋɡəʊ/", "vi": "quả xoài", "media": { "type": "emoji_or_text", "value": "🥭" } },
+        { "id": "pre_f4", "en": "melon", "ipa": "/ˈmelən/", "vi": "quả dưa", "media": { "type": "emoji_or_text", "value": "🍉" } }
+      ]
+    },
+    {
+      "unit": 3,
+      "code": "pre_family",
+      "label": "Chủ đề 4",
+      "title_en": "My Family",
+      "title_vi": "Gia đình của bé",
+      "icon": "👨‍👩‍👧",
+      "sample_sentences": ["I love Mom!", "I love Dad!"],
+      "vocab": [
+        { "id": "pre_fm0", "en": "mom", "ipa": "/mɒm/", "vi": "mẹ", "media": { "type": "emoji_or_text", "value": "👩" } },
+        { "id": "pre_fm1", "en": "dad", "ipa": "/dæd/", "vi": "bố", "media": { "type": "emoji_or_text", "value": "👨" } },
+        { "id": "pre_fm2", "en": "baby", "ipa": "/ˈbeɪbi/", "vi": "em bé", "media": { "type": "emoji_or_text", "value": "👶" } },
+        { "id": "pre_fm3", "en": "grandma", "ipa": "/ˈɡrænmɑː/", "vi": "bà", "media": { "type": "emoji_or_text", "value": "👵" } },
+        { "id": "pre_fm4", "en": "grandpa", "ipa": "/ˈɡrænpɑː/", "vi": "ông", "media": { "type": "emoji_or_text", "value": "👴" } }
+      ]
+    }
+  ]
+}

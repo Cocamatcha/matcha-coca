@@ -1,0 +1,111 @@
+{
+  "project": "Coca Preschool Learning Web (Antigravity)",
+  "batch": "1/2 (10/20 files)",
+  "schema_file": "schema.json",
+  "workbooks": [
+    {
+      "workbook_id": 1,
+      "file": "workbook_01.json",
+      "source_file": "work 1.pdf",
+      "pages": 23,
+      "source_range": "219-241",
+      "character": "Thầy Bobo",
+      "title": "Nhà Quan Sát Nhí (BrainBoo Academy)",
+      "topic": "Tìm hình giống nhau, quan sát chi tiết, tìm đồ vật trong tranh"
+    },
+    {
+      "workbook_id": 2,
+      "file": "workbook_02.json",
+      "source_file": "work 2.pdf",
+      "pages": 24,
+      "source_range": "195-218",
+      "character": "Thầy Bobo",
+      "title": "Thám Tử Bóng Đen – Từ Hình Đến Bóng",
+      "topic": "Ghép hình giống nhau, nối hình với bóng đen"
+    },
+    {
+      "workbook_id": 3,
+      "file": "workbook_03.json",
+      "source_file": "work 3.pdf",
+      "pages": 23,
+      "source_range": "172-194",
+      "character": "Thầy Bobo",
+      "title": "Mật Mã Mảnh Ghép – Chiếc Tủ Bí Mật",
+      "topic": "Phân loại màu sắc, hình khối, đối chiếu thực tế, tay cầm/ổ khóa"
+    },
+    {
+      "workbook_id": 4,
+      "file": "workbook_04.json",
+      "source_file": "work 4.pdf",
+      "pages": 25,
+      "source_range": "147-171",
+      "character": "Thầy Bobo",
+      "title": "Thế Giới Vị Trí – Tư Duy Định Hướng Không Gian",
+      "topic": "Trên – Dưới, Trong – Ngoài, đúng/sai, đếm theo vị trí"
+    },
+    {
+      "workbook_id": 5,
+      "file": "workbook_05.json",
+      "source_file": "work 5.pdf",
+      "pages": 25,
+      "source_range": "122-146",
+      "character": "Thầy Bobo",
+      "title": "Thế Giới Kích Thước",
+      "topic": "To – Nhỏ, Dài – Ngắn, Cao – Thấp, tìm bóng theo kích thước"
+    },
+    {
+      "workbook_id": 6,
+      "file": "workbook_06.json",
+      "source_file": "work 6.pdf",
+      "pages": 24,
+      "source_range": "98-121",
+      "character": "Thầy Bobo",
+      "title": "Chiếc Rổ Phân Loại",
+      "topic": "Phân loại màu sắc, hình dạng, công dụng, nơi sống"
+    },
+    {
+      "workbook_id": 7,
+      "file": "workbook_07.json",
+      "source_file": "work 7.pdf",
+      "pages": 24,
+      "source_range": "74-97",
+      "character": "Thầy Bobo",
+      "title": "Lễ Hội Tư Duy Nhí",
+      "topic": "Quan sát, ghép bóng, vị trí, kích thước, phân loại"
+    },
+    {
+      "workbook_id": 8,
+      "file": "workbook_08.json",
+      "source_file": "work 8.pdf",
+      "pages": 24,
+      "source_range": "50-73",
+      "character": "Cô Mây",
+      "title": "Chuỗi Hình Kỳ Diệu (Ga Quy Luật)",
+      "topic": "Quy luật lặp lại, tìm hình tiếp theo, trình tự trước/sau"
+    },
+    {
+      "workbook_id": 9,
+      "file": "workbook_09.json",
+      "source_file": "work 9.pdf",
+      "pages": 24,
+      "source_range": "26-49",
+      "character": "Cô Mây",
+      "title": "Cánh Cửa Bí Mật",
+      "topic": "Quan sát manh mối, loại trừ đáp án, tìm hình khác nhóm/màu/hướng"
+    },
+    {
+      "workbook_id": 10,
+      "file": "workbook_10.json",
+      "source_file": "work 10.pdf",
+      "pages": 25,
+      "source_range": "1-25",
+      "character": "Cô Mây",
+      "title": "Mê Cung Cầu Vồng",
+      "topic": "Quan sát đường đi, tránh vật cản, chọn lối phù hợp"
+    }
+  ],
+  "antigravity_notes": [
+    "Các workbook mẫu giáo dạng mê cung, nối bóng, khoanh hình phụ thuộc mạnh vào hình ảnh gốc; nên export ảnh từng trang PDF vào thư mục /assets/work_XX/page_YY.png.",
+    "Giữ nguyên cấu trúc self_assessment_options và parent_tip để hỗ trợ chế độ phụ huynh/Mẹ Nấm đồng hành."
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "schema_version": "1.0",
+  "student": "Coca",
+  "grade_level": "preschool",
+  "workbook_id": 5,
+  "source_file": "work 5.pdf",
+  "title": "Thế Giới Kích Thước",
+  "character": "Thầy Bobo",
+  "topic": "To – Nhỏ, Dài – Ngắn, Cao – Thấp, tìm bóng theo kích thước",
+  "total_pages": 25,
+  "source_range": "122-146",
+  "requires_visual_assets": true,
+  "status": "metadata_indexed_ready_for_full_page_expansion",
+  "pages": []
+}

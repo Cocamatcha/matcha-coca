@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Matcha - Coca – Học Tập Thông Minh (Mầm non • Tiền tiểu học • Tiểu học)</title>
+  <link rel="icon" type="image/png" href="./images/logo-brawl-star.png" />
+  <link rel="apple-touch-icon" href="./images/logo-brawl-star.png" />
+  <link rel="manifest" href="./manifest.json" />
+  <meta name="theme-color" content="#F59E0B" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-title" content="Matcha - Coca" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@700;800&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./styles/main.css" />
+  <link rel="stylesheet" href="./styles/english.css" />
+  <link rel="stylesheet" href="./styles/examArena.css" />
+  <link rel="stylesheet" href="./styles/modernTheme.css" />
+</head>
+<body>
+  <div class="bg-ambient" aria-hidden="true">
+    <span class="orb orb-1"></span>
+    <span class="orb orb-2"></span>
+    <span class="orb orb-3"></span>
+  </div>
+  <div id="app">
+    <header class="topbar mega-topbar">
+      <div class="mega-nav-left">
+        <button class="brand-btn" id="nav-home" title="Về trang chủ Matcha - Coca">
+          <img src="./images/logo-brawl-star.png" alt="Matcha - Coca" class="brand-dino-logo" />
+          <span class="brand-name">Matcha - Coca</span>
+        </button>
+      </div>
+
+      <nav class="mega-nav-center" aria-label="Điều hướng chính">
+        <button class="mega-link" id="nav-home-link">Trang chủ</button>
+        <div class="mega-dropdown-wrap" id="mega-explore-wrap">
+          <button class="mega-link mega-trigger" id="btn-mega-explore" aria-expanded="false">
+            Khám phá <span class="mega-caret">▾</span>
+          </button>
+          <div class="mega-panel hidden" id="mega-explore-panel">
+            <div class="mega-col">
+              <div class="mega-col-title">Độ tuổi học tập</div>
+              <button class="mega-item" data-mega-action="preschool">
+                <span class="clay-icon clay-xs clay-main clay-pos-0-0"></span>
+                <span><strong>Mầm non (3–5t)</strong><small>20 tập × 40 câu tư duy</small></span>
+              </button>
+              <button class="mega-item" data-mega-action="preprimary">
+                <span class="clay-icon clay-xs clay-main clay-pos-1-0"></span>
+                <span><strong>Tiền tiểu học (5–6t)</strong><small>Tập tô 29 chữ &amp; 240 câu</small></span>
+              </button>
+              <button class="mega-item" data-mega-action="primary">
+                <span class="clay-icon clay-xs clay-main clay-pos-2-0"></span>
+                <span><strong>Tiểu học (Lớp 1–5)</strong><small>760 câu chuẩn GDPT 2018</small></span>
+              </button>
+            </div>
+            <div class="mega-col">
+              <div class="mega-col-title">Phòng thi &amp; Ngoại ngữ</div>
+              <button class="mega-item" data-mega-action="hk1">
+                <span class="clay-icon clay-xs clay-extra clay-pos-1-1"></span>
+                <span><strong>Ôn thi HK1 Lớp 2</strong><small>Anh 28/12 • Toán &amp; TV 06/01</small></span>
+              </button>
+              <button class="mega-item" data-mega-action="arena">
+                <span class="clay-icon clay-xs clay-main clay-pos-1-1"></span>
+                <span><strong>Phòng Luyện Thi</strong><small>Violympic • Trạng Nguyên • IOE</small></span>
+              </button>
+              <button class="mega-item" data-mega-action="english">
+                <span class="clay-icon clay-xs clay-main clay-pos-0-1"></span>
+                <span><strong>Tiếng Anh liên cấp</strong><small>5 cấp độ + Alice Lớp 3</small></span>
+              </button>
+            </div>
+            <div class="mega-col mega-featured-col">
+              <div class="mega-col-title">Đổi nhanh hồ sơ bé</div>
+              <div class="mega-featured-card">
+                <div class="dual-profile-switcher" id="profile-switcher-bar" role="group" aria-label="Chọn nhanh Bé Coca hoặc Bé Matcha">
+                  <button class="prof-chip" data-prof-id="coca" title="Chuyển sang Bé Coca (4 tuổi)">
+                    <img src="./images/brawl-colt.png" alt="Coca" class="prof-chip-img" />
+                    <span>Coca (4t)</span>
+                  </button>
+                  <button class="prof-chip" data-prof-id="matcha" title="Chuyển sang Bé Matcha (7 tuổi)">
+                    <img src="./images/brawl-jessie.png" alt="Matcha" class="prof-chip-img" />
+                    <span>Matcha (7t)</span>
+                  </button>
+                </div>
+                <p style="font-size:0.8rem; color:#64748B; font-weight:700; margin-top:8px;">Mỗi bé có sao, sticker, thú cưng &amp; lịch sử riêng biệt.</p>
+                <div style="display:flex; gap:8px; margin-top:10px;">
+                  <button class="btn-secondary" id="btn-mute" style="flex:1; padding:6px 10px; font-size:0.82rem;">🔊 Âm thanh</button>
+                  <button class="btn-secondary" id="btn-logout" style="flex:1; padding:6px 10px; font-size:0.82rem;">🚪 Đăng xuất</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <button class="mega-link" id="nav-arena">Luyện thi</button>
+        <button class="mega-link" id="nav-english">Tiếng Anh</button>
+        <button class="mega-link" id="nav-stickers">Sticker <span class="mega-star-badge">⭐ <strong id="header-stars">0</strong></span></button>
+      </nav>
+
+      <div class="mega-nav-right">
+        <button class="mega-active-child-btn" id="btn-quick-child" title="Chạm để đổi nhanh giữa Coca và Matcha">
+          <img src="./images/brawl-colt.png" alt="Coca" id="topbar-child-img" class="prof-chip-img" />
+          <span id="topbar-child-name">Coca</span>
+        </button>
+        <button class="mega-cta-btn" id="nav-parent" title="Góc Phụ huynh & Cài đặt">
+          <img src="./images/clay-parents.png" alt="" class="parents-clay-mini" onerror="this.style.display='none'" />
+          <span>Phụ huynh</span>
+        </button>
+      </div>
+    </header>
+
+    <main id="main-content" class="container"></main>
+  </div>
+
+  <!-- Modal chúc mừng hoàn thành bài học -->
+  <div id="celebration-modal" class="modal-overlay hidden">
+    <div class="modal-card celebration-card">
+      <div class="celebration-emoji">🎉🌟🎉</div>
+      <h2>Tuyệt vời quá!</h2>
+      <p id="celebration-msg">Bé đã hoàn thành bài học xuất sắc!</p>
+      <div class="earned-stars" id="celebration-stars">⭐⭐⭐</div>
+      <div class="self-assess-wrap" id="self-assess-wrap">
+        <p class="self-assess-title">😊 Bé tự đánh giá cảm giác của mình nhé:</p>
+        <div class="self-assess-row">
+          <button type="button" class="assess-chip active" data-val="Con làm được">😄 Con làm được</button>
+          <button type="button" class="assess-chip" data-val="Con cần gợi ý">🤔 Con cần gợi ý</button>
+          <button type="button" class="assess-chip" data-val="Con muốn thử lại">🔄 Con muốn thử lại</button>
+        </div>
+      </div>
+      <div class="celebration-actions">
+        <button class="btn-primary" id="btn-celebrate-continue">Tiếp tục khám phá →</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal nhắc nhở nghỉ ngơi bảo vệ mắt -->
+  <div id="time-limit-modal" class="modal-overlay hidden">
+    <div class="modal-card">
+      <div class="celebration-emoji">👀🌿</div>
+      <h2>Đến giờ nghỉ mắt rồi bé ơi!</h2>
+      <p>Bé đã học đủ thời gian quy định hôm nay. Hãy đứng dậy vươn vai, uống nước và nhìn ra xa để bảo vệ đôi mắt nhé!</p>
+      <button class="btn-primary" id="btn-close-limit">Đã hiểu ạ!</button>
+    </div>
+  </div>
+
+  <!-- Màn hình Đăng nhập Tên + Mật khẩu -->
+  <div id="login-overlay" class="login-overlay hidden"></div>
+
+  <button id="btn-scroll-top" class="btn-scroll-top hidden" title="Kéo lên đầu trang" aria-label="Kéo lên đầu trang">⬆️ Lên đầu</button>
+
+  <script type="module" src="./js/app.js"></script>
+</body>
+</html>

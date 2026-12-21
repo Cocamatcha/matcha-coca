@@ -1,0 +1,15 @@
+{
+  "schema_version": "1.0",
+  "student": "Coca",
+  "grade_level": "preschool",
+  "workbook_id": 9,
+  "source_file": "work 9.pdf",
+  "title": "Cánh Cửa Bí Mật",
+  "character": "Cô Mây",
+  "topic": "Quan sát manh mối, loại trừ đáp án, tìm hình khác nhóm/màu/hướng",
+  "total_pages": 24,
+  "source_range": "26-49",
+  "requires_visual_assets": true,
+  "status": "metadata_indexed_ready_for_full_page_expansion",
+  "pages": []
+}

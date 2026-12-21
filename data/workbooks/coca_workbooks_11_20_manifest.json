@@ -1,0 +1,18 @@
+{
+  "student": "Coca",
+  "level": "preschool",
+  "target_app": "Antigravity",
+  "schema_source": "image_d0e1fe.png",
+  "workbooks": [
+    { "workbook_id": 11, "file": "workbook_11.json", "title": "Cô Mây và Xưởng Sửa Hình Kỳ Diệu", "character": "Cô Mây", "total_pages": 24 },
+    { "workbook_id": 12, "file": "workbook_12.json", "title": "Cô Mây và Chiếc Đồng Hồ Kỳ Diệu", "character": "Cô Mây", "total_pages": 26 },
+    { "workbook_id": 13, "file": "workbook_13.json", "title": "Cô Mây và Kho Báu Những Con Số", "character": "Cô Mây", "total_pages": 27 },
+    { "workbook_id": 14, "file": "workbook_14.json", "title": "Thầy Cú Khoa và Những Cặp Đôi Kỳ Diệu", "character": "Thầy Cú Khoa", "total_pages": 24 },
+    { "workbook_id": 15, "file": "workbook_15.json", "title": "Thầy Cú Khoa và Phòng Thí Nghiệm Không Gian", "character": "Thầy Cú Khoa", "total_pages": 23 },
+    { "workbook_id": 16, "file": "workbook_16.json", "title": "Cô Hiệu trưởng Hạt Dẻ và Học Viện Ký Ức", "character": "Cô Hiệu trưởng Hạt Dẻ", "total_pages": 24 },
+    { "workbook_id": 17, "file": "workbook_17.json", "title": "Cô Hiệu trưởng Hạt Dẻ và Phòng Phân Loại Ba Dấu Hiệu", "character": "Cô Hiệu trưởng Hạt Dẻ", "total_pages": 24 },
+    { "workbook_id": 18, "file": "workbook_18.json", "title": "Cô Hiệu trưởng Hạt Dẻ và Phòng Hồ Sơ Ba Manh Mối", "character": "Cô Hiệu trưởng Hạt Dẻ", "total_pages": 24 },
+    { "workbook_id": 19, "file": "workbook_19.json", "title": "Cô Hiệu trưởng Hạt Dẻ và Xưởng Robot Theo Lệnh", "character": "Cô Hiệu trưởng Hạt Dẻ", "total_pages": 24 },
+    { "workbook_id": 20, "file": "workbook_20.json", "title": "Đại Thử Thách Tư Duy - Học Viện Hạt Dẻ", "character": "Cô Hiệu trưởng Hạt Dẻ", "total_pages": 24 }
+  ]
+}

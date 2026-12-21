@@ -1,0 +1,881 @@
+// Ứng dụng chính Bé Học Vui
+import { preschoolData as rawPreschoolData } from './data/preschool.js';
+import { cocaWorkbooks, cocaWorkbookMeta } from './data/cocaWorkbooks.js';
+import { preprimaryData as rawPreprimaryData } from './data/preprimary.js';
+import { primaryData as rawPrimaryData } from './data/primary.js';
+import { expandPreschoolDataset, expandPreprimaryDataset, expandPrimaryDataset } from './data/curriculumBankBuilder.js';
+
+const preschoolData = expandPreschoolDataset(rawPreschoolData);
+const preprimaryData = expandPreprimaryDataset(rawPreprimaryData);
+const primaryData = expandPrimaryDataset(rawPrimaryData);
+import { renderLessonEngine } from './games.js';
+import { renderClayVisual } from './clayIcons.js';
+import { renderParentView } from './parent.js';
+import { renderEnglishHub } from './english/englishHub.js';
+import { renderExamArena } from './examArena/arenaHub.js';
+import { renderGrade2Hk1Hub } from './grade2Hk1Hub.js';
+import {
+  generatePreschoolPractice,
+  generatePrePrimaryPractice,
+  generatePrimaryMathPractice
+} from './practiceGen.js';
+import { drawCertificateCanvas, downloadCertificatePng } from './certificate.js';
+import { sound } from './audio.js';
+import { isAuthenticated, getAuthSession, logout, renderLoginGate } from './auth.js';
+import {
+  loadState,
+  recordLessonCompletion,
+  addStudySeconds,
+  selectPet,
+  PET_SPECIES,
+  getPetStatus,
+  STICKER_CATALOG,
+  getUnlockedStickers,
+  getMasteredIds,
+  getProfiles,
+  getActiveProfileId,
+  switchProfile
+} from './storage.js';
+
+const mainEl = document.getElementById('main-content');
+const headerStarsEl = document.getElementById('header-stars');
+const celebrationModal = document.getElementById('celebration-modal');
+const timeLimitModal = document.getElementById('time-limit-modal');
+
+let currentView = { name: 'home' };
+let selectedPrimaryGrade = 1;
+let selectedWorkbookChar = 'all';
+let useAdventureMap = true;
+let limitNotified = false;
+
+const WB_CLAY_SLOTS = [
+  'wb-pos-0-0', 'wb-pos-1-0', 'wb-pos-2-0', 'wb-pos-3-0',
+  'wb-pos-0-1', 'wb-pos-1-1', 'wb-pos-2-1', 'wb-pos-3-1'
+];
+
+function getClayIconForIndex(idx) {
+  return `<span class="clay-icon clay-md clay-wb ${WB_CLAY_SLOTS[idx % WB_CLAY_SLOTS.length]}" aria-hidden="true"></span>`;
+}
+
+function refreshHeader() {
+  const state = loadState();
+  const activeId = getActiveProfileId();
+  const profiles = getProfiles();
+  headerStarsEl.textContent = state.totalStars;
+  document.querySelectorAll('.prof-chip').forEach(btn => {
+    const pid = btn.dataset.profId;
+    btn.classList.toggle('active', pid === activeId);
+    const pObj = profiles.find(p => p.id === pid);
+    const imgEl = btn.querySelector('.prof-chip-img');
+    if (imgEl && pObj && pObj.avatarImg) imgEl.src = pObj.avatarImg;
+  });
+  const topImg = document.getElementById('topbar-child-img');
+  const topName = document.getElementById('topbar-child-name');
+  if (topImg && state.profile) {
+    topImg.src = state.profile.avatarImg || (activeId === 'matcha' ? './images/brawl-jessie.png' : './images/brawl-colt.png');
+  }
+  if (topName && state.profile) {
+    topName.textContent = state.profile.name.replace(/^Bé\s+/i, '').trim() || 'Coca';
+  }
+}
+
+function getLessonTypeLabel(type) {
+  const map = {
+    'image-choice': '🖼️ Chạm chọn hình',
+    'drag-classify': '🧺 Kéo thả phân loại',
+    'memory-match': '🃏 Lật thẻ trí nhớ',
+    'tracing-canvas': '✍️ Tập tô nét',
+    'shadow-match': '🕵️ Thám tử bóng đen',
+    'spot-hidden': '🔍 Kính lúp quan sát',
+    'maze-grid': '🗺️ Mê cung tương tác',
+    'quiz': '📝 Trắc nghiệm & Giải thích'
+  };
+  return map[type] || '🎮 Bài học tương tác';
+}
+
+function renderStarsBadge(lessonId, completedLessons) {
+  const rec = completedLessons[lessonId];
+  if (!rec) return '<span style="color:#D1D5DB;">☆☆☆</span>';
+  return '⭐'.repeat(rec.stars) + '☆'.repeat(3 - rec.stars);
+}
+
+// Trang chủ: Chọn 3 cấp độ học tập
+function renderHome() {
+  currentView = { name: 'home' };
+  const state = loadState();
+  const completedCount = Object.keys(state.completedLessons).length;
+  const unlockedStickers = getUnlockedStickers(state.totalStars).length;
+  const pet = getPetStatus(state.profile.petId, state.totalStars);
+  const petProgress = pet.next
+    ? Math.min(100, Math.round(((state.totalStars - pet.current.minStars) / (pet.next.minStars - pet.current.minStars)) * 100))
+    : 100;
+
+  mainEl.innerHTML = `
+    <div class="bento-hero-grid">
+      <section class="bento-welcome">
+        <div>
+          <span class="bento-kicker">✨ HỌC MÀ CHƠI • CHUẨN GDPT 2018</span>
+          <div class="hero-greeting">
+            <img src="${state.profile.avatarImg || (state.profile.id === 'matcha' ? './images/brawl-jessie.png' : './images/brawl-colt.png')}" alt="${state.profile.name}" class="hero-brawl-avatar" />
+            <div>
+              <h1 class="hero-title">Chào ${state.profile.name}! Hôm nay khám phá gì nào?</h1>
+              <p class="hero-sub">Chạm thẳng vào bất kỳ thẻ nào bên dưới để vào học ngay nhé!</p>
+            </div>
+          </div>
+        </div>
+        <div class="bento-stats-strip">
+          <div class="mini-stat">
+            <strong>⭐ ${state.totalStars}</strong>
+            <span>Ngôi sao</span>
+          </div>
+          <div class="mini-stat">
+            <strong>📘 ${completedCount}</strong>
+            <span>Bài đã xong</span>
+          </div>
+          <div class="mini-stat">
+            <strong>🎁 ${unlockedStickers}/${STICKER_CATALOG.length}</strong>
+            <span>Sticker</span>
+          </div>
+        </div>
+      </section>
+
+      <section class="bento-pet-island" id="card-pet-island">
+        <div class="bento-pet-top">
+          <button class="pet-avatar-btn" id="btn-pet-play" title="Chạm để vuốt ve bạn thú cưng!" style="padding:0; overflow:hidden;">
+            ${state.totalStars < 6
+              ? `<span class="clay-icon clay-extra clay-pos-1-0" style="width:100%; height:100%; border-radius:20px; box-shadow:none;"></span>`
+              : pet.current.icon}
+          </button>
+          <div>
+            <div class="pet-badge">${pet.species.name} • ${pet.current.stageName}</div>
+            <p class="pet-quote" id="pet-quote">"${pet.current.quote}"</p>
+          </div>
+        </div>
+        <div>
+          <div class="pet-xp-row" style="margin-bottom:12px;">
+            <div class="pet-xp-bar" style="flex:1;"><div class="pet-xp-fill" style="width:${petProgress}%"></div></div>
+            <span class="pet-xp-text">${pet.next ? `Còn ${pet.next.minStars - state.totalStars} ⭐ → ${pet.next.icon}` : '✨ Cấp tối đa!'}</span>
+          </div>
+          <button class="btn-secondary en-touch-btn" id="btn-open-cert" style="width:100%;">🏆 Chứng nhận PNG &amp; Đổi thú cưng</button>
+        </div>
+      </section>
+    </div>
+
+    <div class="bento-spotlight-grid">
+      <section class="spotlight-card en-spot" id="card-open-en-hub" role="button" tabindex="0">
+        <div class="spot-head-row">
+          <span class="clay-icon clay-main clay-pos-0-1" aria-hidden="true"></span>
+          <div>
+            <span class="spot-pill">🇬🇧 MODULE ĐỘC LẬP • 5 CẤP ĐỘ</span>
+            <h3 style="margin-top:6px;">Lộ trình Tiếng Anh liên cấp (Mầm non → Lớp 3)</h3>
+          </div>
+        </div>
+        <p>4 cấp khung mở rộng &amp; <strong>Alice English Lớp 3</strong> (11 bài, 12 game, 8 luyện tập, kiểm tra 20 câu, 8 Story time &amp; Shadowing).</p>
+        <button class="spot-cta" id="btn-open-en-hub">Mở Tiếng Anh liên cấp →</button>
+      </section>
+
+      <section class="spotlight-card arena-spot" id="card-open-arena" role="button" tabindex="0">
+        <div class="spot-head-row">
+          <span class="clay-icon clay-main clay-pos-1-1" aria-hidden="true"></span>
+          <div>
+            <span class="spot-pill">🏆 MÔ PHỎNG KỲ THI • THANG ĐIỂM 10</span>
+            <h3 style="margin-top:6px;">Phòng Luyện Thi &amp; Lịch Thi (Violympic • Trạng Nguyên • IOE)</h3>
+          </div>
+        </div>
+        <p>Đếm giờ 20 phút, bảng chọn nhanh câu, chấm thang 10, tự động lưu <strong>Kho câu sai</strong> &amp; thẻ <strong>Lịch thi đếm ngược</strong>.</p>
+        <button class="spot-cta" id="btn-open-arena">Vào Phòng luyện thi →</button>
+      </section>
+    </div>
+
+    <h2 class="section-heading">🎯 Chọn độ tuổi của bé</h2>
+    <div class="level-grid">
+      <button class="level-card" data-level="preschool" style="background:${preschoolData.bgGradient}; --card-accent:${preschoolData.themeColor}">
+        <div class="level-card-top">
+          <span class="clay-icon clay-lg clay-main clay-pos-0-0 level-mascot" aria-hidden="true"></span>
+          <span class="level-age-badge">${preschoolData.ageRange}</span>
+        </div>
+        <div class="level-title">${preschoolData.title}</div>
+        <div class="level-sub">${preschoolData.subtitle}</div>
+        <div class="level-tags">
+          <span class="tag-chip">🧠 Phát triển tư duy</span>
+          <span class="tag-chip">🎨 Màu sắc & Hình khối</span>
+          <span class="tag-chip">🔊 Có giọng đọc</span>
+        </div>
+        <div class="level-cta"><span>Bắt đầu chơi & học</span><span>→</span></div>
+      </button>
+
+      <button class="level-card" data-level="preprimary" style="background:${preprimaryData.bgGradient}; --card-accent:${preprimaryData.themeColor}">
+        <div class="level-card-top">
+          <span class="clay-icon clay-lg clay-main clay-pos-1-0 level-mascot" aria-hidden="true"></span>
+          <span class="level-age-badge">${preprimaryData.ageRange}</span>
+        </div>
+        <div class="level-title">${preprimaryData.title}</div>
+        <div class="level-sub">${preprimaryData.subtitle}</div>
+        <div class="level-tags">
+          <span class="tag-chip">✍️ Tập tô chữ & số</span>
+          <span class="tag-chip">➕ Toán phạm vi 10</span>
+          <span class="tag-chip">🇬🇧 Tiếng Anh vui</span>
+        </div>
+        <div class="level-cta"><span>Chuẩn bị vào Lớp 1</span><span>→</span></div>
+      </button>
+
+      <button class="level-card" data-level="primary" style="background:${primaryData.bgGradient}; --card-accent:${primaryData.themeColor}">
+        <div class="level-card-top">
+          <span class="clay-icon clay-lg clay-main clay-pos-2-0 level-mascot" aria-hidden="true"></span>
+          <span class="level-age-badge">${primaryData.ageRange}</span>
+        </div>
+        <div class="level-title">${primaryData.title}</div>
+        <div class="level-sub">${primaryData.subtitle}</div>
+        <div class="level-tags">
+          <span class="tag-chip">🧮 Toán Lớp 1–5</span>
+          <span class="tag-chip">📚 Tiếng Việt</span>
+          <span class="tag-chip">🔬 Khoa học & Tiếng Anh</span>
+        </div>
+        <div class="level-cta"><span>Chọn lớp học ngay</span><span>→</span></div>
+      </button>
+    </div>
+  `;
+
+  const petBtn = mainEl.querySelector('#btn-pet-play');
+  if (petBtn) {
+    petBtn.onclick = e => {
+      e.stopPropagation();
+      sound.playCorrect();
+      petBtn.classList.add('pet-bounce');
+      const quotes = [
+        'Hihi, bé vuốt ve thích quá! Cùng học thêm 1 bài nhé!',
+        'Yêu bé quá đi! Tớ đang lớn nhanh từng ngày nè!',
+        'Cố lên siêu sao nhí ơi! ⭐'
+      ];
+      const qEl = mainEl.querySelector('#pet-quote');
+      if (qEl) qEl.textContent = `"${quotes[Math.floor(Math.random() * quotes.length)]}"`;
+      setTimeout(() => petBtn.classList.remove('pet-bounce'), 500);
+    };
+  }
+  const petCard = mainEl.querySelector('#card-pet-island');
+  if (petCard) {
+    petCard.onclick = () => { sound.playClick(); renderStickers(); };
+  }
+  const openEn = () => { sound.playClick(); renderEnglishHub(mainEl, { onBack: renderHome }); };
+  const openArena = () => { sound.playClick(); renderExamArena(mainEl, { onBack: renderHome }); };
+  const enCard = mainEl.querySelector('#card-open-en-hub');
+  if (enCard) enCard.onclick = openEn;
+  const arenaCard = mainEl.querySelector('#card-open-arena');
+  if (arenaCard) arenaCard.onclick = openArena;
+
+  mainEl.querySelectorAll('.level-card').forEach(card => {
+    card.onclick = () => {
+      sound.playClick();
+      const level = card.dataset.level;
+      if (level === 'preschool') renderCategoryLevel(preschoolData);
+      else if (level === 'preprimary') renderCategoryLevel(preprimaryData);
+      else renderPrimaryLevel();
+    };
+  });
+}
+
+// Bản đồ bài học Mầm non & Tiền tiểu học
+function renderCategoryLevel(levelData) {
+  currentView = { name: 'level', levelData };
+  const state = loadState();
+
+  // Trộn thêm bài học tư duy mầm non do người dùng tự thêm vào nhóm "Phát triển tư duy"
+  const categories = levelData.categories.map(cat => {
+    if (levelData.id === 'preschool' && cat.id === 'mn-thinking' && state.customPreschoolLessons.length > 0) {
+      return {
+        ...cat,
+        lessons: [...cat.lessons, ...state.customPreschoolLessons]
+      };
+    }
+    return cat;
+  });
+
+  const filteredWorkbooks = selectedWorkbookChar === 'all'
+    ? cocaWorkbooks
+    : cocaWorkbooks.filter(w => w.character === selectedWorkbookChar);
+
+  const workbookSectionHtml = levelData.id === 'preschool' ? `
+    <section class="category-block workbook-hub">
+      <div class="category-head">
+        <div class="category-title-wrap">
+          <div class="category-icon" style="background:linear-gradient(135deg,#FF7A59,#FFB300)">🎓</div>
+          <div>
+            <h2 class="category-title">Bộ 20 Tập Tư Duy Mầm Non (Học Viện Hạt Dẻ & BrainBoo)</h2>
+            <p class="category-desc">Trọn bộ 20 tập × 40 câu không lặp (800 thử thách) • Tự động lưu lịch sử & học tiếp từ câu chưa thuộc</p>
+          </div>
+        </div>
+        <span class="custom-badge">🌟 800 câu • Lưu tiến độ tự động</span>
+      </div>
+
+      <div class="char-filter-bar" style="justify-content:space-between; align-items:center;">
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          ${cocaWorkbookMeta.characters.map(ch => `
+            <button class="char-filter-btn ${selectedWorkbookChar === ch.id ? 'active' : ''}" data-char="${ch.id}">
+              ${ch.img ? `<img src="${ch.img}" alt="${ch.label}" class="mentor-mini-img" />` : `<span>${ch.icon}</span>`}
+              <span>${ch.label}</span>
+            </button>
+          `).join('')}
+        </div>
+        <button class="btn-secondary" id="btn-toggle-map-view" style="padding:7px 14px; font-size:0.86rem;">
+          ${useAdventureMap ? '📋 Xem dạng lưới' : '🗺️ Bản đồ khám phá'}
+        </button>
+      </div>
+
+      ${useAdventureMap ? `
+        <div class="adventure-map">
+          ${filteredWorkbooks.map((wb, idx) => {
+            const totalQ = wb.totalItems || 40;
+            const masteredQ = getMasteredIds(wb.id).size;
+            const isDone = Boolean(state.completedLessons[wb.id]) || masteredQ >= totalQ;
+            const firstUndoneIdx = filteredWorkbooks.findIndex(w => {
+              const tq = w.totalItems || 40;
+              return !state.completedLessons[w.id] && getMasteredIds(w.id).size < tq;
+            });
+            const isNext = idx === firstUndoneIdx;
+            const posPattern = ['pos-left', 'pos-center', 'pos-right', 'pos-center'];
+            const posCls = posPattern[idx % posPattern.length];
+            const pct = Math.min(100, Math.round((masteredQ / totalQ) * 100));
+            return `
+              <div class="adv-row ${posCls}">
+                <button class="adv-node workbook-card ${isDone ? 'done' : ''} ${isNext ? 'next-up' : ''}" data-wb="${wb.id}">
+                  <span class="adv-step-num">${isDone ? '✓ Đã chinh phục' : masteredQ > 0 ? `▶ Học tiếp (${masteredQ}/${totalQ})` : isNext ? '👉 Chặng tiếp theo' : `Chặng ${wb.workbookNumber}`}</span>
+                  ${getClayIconForIndex(wb.workbookNumber - 1)}
+                  <div class="adv-node-info">
+                    <div class="adv-node-title">${wb.title}</div>
+                    <div class="adv-node-sub">${wb.character} • ${getLessonTypeLabel(wb.type)}</div>
+                    <div style="display:flex; align-items:center; gap:8px; margin-top:4px;">
+                      <div style="flex:1; height:7px; background:#E5E7EB; border-radius:99px; overflow:hidden;">
+                        <div style="width:${pct}%; height:100%; background:linear-gradient(90deg,#10B981,#34D399); border-radius:99px;"></div>
+                      </div>
+                      <span style="font-size:0.78rem; font-weight:800; color:#047857;">${masteredQ}/${totalQ}</span>
+                    </div>
+                    <div class="adv-node-stars">${renderStarsBadge(wb.id, state.completedLessons)}</div>
+                  </div>
+                </button>
+              </div>
+            `;
+          }).join('')}
+        </div>
+      ` : `
+        <div class="lesson-list workbook-grid">
+          ${filteredWorkbooks.map(wb => {
+            const totalQ = wb.totalItems || 40;
+            const masteredQ = getMasteredIds(wb.id).size;
+            const isDone = Boolean(state.completedLessons[wb.id]) || masteredQ >= totalQ;
+            return `
+              <button class="lesson-card workbook-card ${isDone ? 'done' : ''}" data-wb="${wb.id}">
+                <div class="lesson-card-head">
+                  ${getClayIconForIndex(wb.workbookNumber - 1)}
+                  <span class="lesson-stars">${renderStarsBadge(wb.id, state.completedLessons)}</span>
+                </div>
+                <div class="wb-char-row">
+                  <span class="wb-char-pill">${wb.character}</span>
+                  <span class="wb-hot-pill" style="background:#ECFDF5; color:#047857;">📊 Đã thuộc ${masteredQ}/${totalQ}</span>
+                </div>
+                <div class="lesson-name">${wb.title}</div>
+                <div class="lesson-type-tag">${getLessonTypeLabel(wb.type)}</div>
+              </button>
+            `;
+          }).join('')}
+        </div>
+      `}
+    </section>
+  ` : '';
+
+  mainEl.innerHTML = `
+    <div class="view-header">
+      <button class="btn-icon-back" id="btn-home">← Chọn lại độ tuổi</button>
+    </div>
+
+    <div class="level-banner" style="background:${levelData.bgGradient}; justify-content:space-between; flex-wrap:wrap;">
+      <div style="display:flex; align-items:center; gap:16px;">
+        <span class="clay-icon clay-lg clay-main ${levelData.id === 'preschool' ? 'clay-pos-0-0' : 'clay-pos-1-0'} level-mascot" aria-hidden="true"></span>
+        <div>
+          <h1 style="font-size:1.7rem; font-weight:900;">${levelData.title} (${levelData.ageRange})</h1>
+          <p style="color:#4B5563; font-weight:700;">${levelData.subtitle}</p>
+        </div>
+      </div>
+      <button class="btn-primary en-touch-btn" id="btn-gen-cat-practice">⚡ Luyện tập vô hạn (10 câu mới)</button>
+    </div>
+
+    ${workbookSectionHtml}
+
+    ${categories.map(cat => `
+    <section class="category-block">
+        <div class="category-head">
+          <div class="category-title-wrap">
+            <div class="category-icon" style="background:${cat.color}; padding:4px;">${renderClayVisual(cat.icon, 'sm')}</div>
+            <div>
+              <h2 class="category-title">${cat.title}</h2>
+              <p class="category-desc">${cat.description}</p>
+            </div>
+          </div>
+          ${cat.badge ? `<span class="custom-badge">✨ ${cat.badge}</span>` : ''}
+        </div>
+
+        <div class="lesson-list">
+          ${cat.lessons.map(lesson => {
+            const totalQ = lesson.totalItems || (lesson.questions || lesson.items || lesson.pairs || []).length;
+            const masteredQ = totalQ > 0 ? getMasteredIds(lesson.id).size : 0;
+            const isDone = Boolean(state.completedLessons[lesson.id]) || (totalQ > 0 && masteredQ >= totalQ);
+            return `
+              <button class="lesson-card ${isDone ? 'done' : ''}" data-cat="${cat.id}" data-lesson="${lesson.id}">
+                <div class="lesson-card-head">
+                  <span class="lesson-icon">${renderClayVisual(lesson.icon, 'sm')}</span>
+                  <span class="lesson-stars">${renderStarsBadge(lesson.id, state.completedLessons)}</span>
+                </div>
+                <div class="lesson-name">${lesson.title}</div>
+                <div class="lesson-type-tag">${getLessonTypeLabel(lesson.type)}${totalQ > 0 ? ` • Đã thuộc ${masteredQ}/${totalQ}` : ''}</div>
+              </button>
+            `;
+          }).join('')}
+        </div>
+      </section>
+    `).join('')}
+  `;
+
+  mainEl.querySelector('#btn-home').onclick = () => { sound.playClick(); renderHome(); };
+  const genCatBtn = mainEl.querySelector('#btn-gen-cat-practice');
+  if (genCatBtn) {
+    genCatBtn.onclick = () => {
+      sound.playClick();
+      const lesson = levelData.id === 'preschool'
+        ? generatePreschoolPractice()
+        : generatePrePrimaryPractice();
+      openLesson(lesson, levelData.id, () => renderCategoryLevel(levelData));
+    };
+  }
+  mainEl.querySelectorAll('.char-filter-btn').forEach(btn => {
+    btn.onclick = () => {
+      sound.playClick();
+      selectedWorkbookChar = btn.dataset.char;
+      renderCategoryLevel(levelData);
+    };
+  });
+  const toggleMapBtn = mainEl.querySelector('#btn-toggle-map-view');
+  if (toggleMapBtn) {
+    toggleMapBtn.onclick = () => {
+      sound.playClick();
+      useAdventureMap = !useAdventureMap;
+      renderCategoryLevel(levelData);
+    };
+  }
+  mainEl.querySelectorAll('.workbook-card').forEach(btn => {
+    btn.onclick = () => {
+      sound.playClick();
+      const wb = cocaWorkbooks.find(w => w.id === btn.dataset.wb);
+      if (wb) openLesson(wb, 'preschool', () => renderCategoryLevel(levelData));
+    };
+  });
+  mainEl.querySelectorAll('.lesson-card:not(.workbook-card)').forEach(btn => {
+    btn.onclick = () => {
+      sound.playClick();
+      const cat = categories.find(c => c.id === btn.dataset.cat);
+      const lesson = cat.lessons.find(l => l.id === btn.dataset.lesson);
+      openLesson(lesson, levelData.id, () => renderCategoryLevel(levelData));
+    };
+  });
+}
+
+// Bản đồ bài học Tiểu học (Lớp 1 - Lớp 5)
+function renderPrimaryLevel() {
+  currentView = { name: 'primary' };
+  const state = loadState();
+  const gradeObj = primaryData.grades.find(g => g.grade === selectedPrimaryGrade) || primaryData.grades[0];
+
+  mainEl.innerHTML = `
+    <div class="view-header">
+      <button class="btn-icon-back" id="btn-home">← Chọn lại độ tuổi</button>
+    </div>
+
+    <div class="level-banner" style="background:${primaryData.bgGradient}">
+      <span class="clay-icon clay-lg clay-main clay-pos-2-0 level-mascot" aria-hidden="true"></span>
+      <div>
+        <h1 style="font-size:1.7rem; font-weight:900;">${primaryData.title} (${primaryData.ageRange})</h1>
+        <p style="color:#4B5563; font-weight:700;">${primaryData.subtitle} • Bám sát chương trình GDPT 2018</p>
+      </div>
+    </div>
+
+    <div class="grade-tabs">
+      ${primaryData.grades.map(g => `
+        <button class="grade-tab ${g.grade === selectedPrimaryGrade ? 'active' : ''}" data-grade="${g.grade}">
+          <span>${g.icon}</span>
+          <span>${g.title}</span>
+        </button>
+      `).join('')}
+    </div>
+
+    ${selectedPrimaryGrade === 2 ? `
+      <section class="hk1-promo-card" id="card-open-g2-hk1" role="button" tabindex="0" style="cursor:pointer;">
+        <div style="display:flex; align-items:center; gap:14px; flex:1; min-width:240px;">
+          <span class="clay-icon clay-md clay-extra clay-pos-1-1" aria-hidden="true"></span>
+          <div>
+            <div class="hk1-promo-badge">🔥 LỊCH THI HK1 LỚP 2: TIẾNG ANH 28/12 • TOÁN &amp; TIẾNG VIỆT 06/01/2027</div>
+            <h3>Trung tâm Ôn thi HK1 Lớp 2 (Toán • Tiếng Việt • Tiếng Anh)</h3>
+            <p>6 Đề Toán bấm giờ 40 phút + Tự luận • 6 Đề Tiếng Việt đọc hiểu &amp; văn mẫu • Đề cương Tiếng Anh Unit 1–8!</p>
+          </div>
+        </div>
+        <button class="btn-primary en-touch-btn" id="btn-open-g2-hk1">Vào Ôn thi HK1 ngay →</button>
+      </section>
+    ` : ''}
+
+    <section class="category-block">
+      <div class="category-head">
+        <div class="category-title-wrap">
+          <div class="category-icon" style="background:${gradeObj.color}">${gradeObj.icon}</div>
+          <div>
+            <h2 class="category-title">Chương trình ${gradeObj.title}</h2>
+            <p class="category-desc">Chọn môn học để luyện tập cùng lời giải chi tiết</p>
+          </div>
+        </div>
+        <button class="btn-primary en-touch-btn" id="btn-gen-primary-math">⚡ Luyện Toán ${gradeObj.title} vô hạn (10 câu)</button>
+      </div>
+
+      <div class="lesson-list">
+        ${gradeObj.lessons.map(lesson => {
+          const totalQ = (lesson.questions || []).length;
+          const masteredQ = getMasteredIds(lesson.id).size;
+          const isDone = Boolean(state.completedLessons[lesson.id]) || (totalQ > 0 && masteredQ >= totalQ);
+          return `
+            <button class="lesson-card ${isDone ? 'done' : ''}" data-lesson="${lesson.id}">
+              <div class="lesson-card-head">
+                <span class="lesson-icon">${renderClayVisual(lesson.icon, 'sm')}</span>
+                <span class="lesson-stars">${renderStarsBadge(lesson.id, state.completedLessons)}</span>
+              </div>
+              <div class="lesson-name">${lesson.title}</div>
+              <div class="lesson-type-tag">${lesson.subject} • Đã thuộc ${masteredQ}/${totalQ} câu</div>
+            </button>
+          `;
+        }).join('')}
+      </div>
+    </section>
+  `;
+
+  mainEl.querySelector('#btn-home').onclick = () => { sound.playClick(); renderHome(); };
+  const hk1Card = mainEl.querySelector('#card-open-g2-hk1');
+  if (hk1Card) {
+    hk1Card.onclick = () => {
+      sound.playClick();
+      renderGrade2Hk1Hub(mainEl, {
+        onBack: renderPrimaryLevel,
+        onStarsChange: refreshHeader
+      });
+    };
+  }
+  const genMathBtn = mainEl.querySelector('#btn-gen-primary-math');
+  if (genMathBtn) {
+    genMathBtn.onclick = () => {
+      sound.playClick();
+      const lesson = generatePrimaryMathPractice(selectedPrimaryGrade);
+      openLesson(lesson, 'primary', () => renderPrimaryLevel());
+    };
+  }
+  mainEl.querySelectorAll('.grade-tab').forEach(tab => {
+    tab.onclick = () => {
+      sound.playClick();
+      selectedPrimaryGrade = Number(tab.dataset.grade);
+      renderPrimaryLevel();
+    };
+  });
+  mainEl.querySelectorAll('.lesson-card').forEach(btn => {
+    btn.onclick = () => {
+      sound.playClick();
+      const lesson = gradeObj.lessons.find(l => l.id === btn.dataset.lesson);
+      openLesson(lesson, 'primary', () => renderPrimaryLevel());
+    };
+  });
+}
+
+// Mở phòng học tương tác
+function openLesson(lesson, levelId, onExit) {
+  const state = loadState();
+  renderLessonEngine(mainEl, lesson, {
+    autoRead: state.settings.autoRead,
+    onBack: onExit,
+    onComplete: stars => {
+      sound.playVictory();
+      const { state: updated, newlyEarnedStars } = recordLessonCompletion(lesson.id, stars, levelId);
+      refreshHeader();
+
+      document.getElementById('celebration-stars').textContent = '⭐'.repeat(stars);
+      document.getElementById('celebration-msg').textContent = newlyEarnedStars > 0
+        ? `Chúc mừng ${updated.profile.name} nhận thêm ${newlyEarnedStars} ngôi sao mới!`
+        : `${updated.profile.name} đã hoàn thành lại bài học rất xuất sắc!`;
+      celebrationModal.classList.remove('hidden');
+
+      celebrationModal.querySelectorAll('.assess-chip').forEach(chip => {
+        chip.onclick = () => {
+          sound.playClick();
+          celebrationModal.querySelectorAll('.assess-chip').forEach(c => c.classList.remove('active'));
+          chip.classList.add('active');
+        };
+      });
+
+      document.getElementById('btn-celebrate-continue').onclick = () => {
+        sound.playClick();
+        celebrationModal.classList.add('hidden');
+        onExit();
+      };
+    }
+  });
+}
+
+// Bộ sưu tập Sticker, Thú cưng đồng hành & Giấy Chứng Nhận
+function renderStickers() {
+  const state = loadState();
+  const completedCount = Object.keys(state.completedLessons).length;
+  const pet = getPetStatus(state.profile.petId, state.totalStars);
+
+  mainEl.innerHTML = `
+    <div class="view-header">
+      <button class="btn-icon-back" id="btn-home">← Về trang chủ</button>
+      <h2 style="font-weight:900;">🏆 Góc Thành Tích & Thú Cưng của ${state.profile.name}</h2>
+    </div>
+
+    <section class="category-block">
+      <h3 style="margin-bottom:10px; font-weight:900;">🐾 Chọn bạn thú cưng đồng hành (lớn lên theo số sao ⭐ ${state.totalStars})</h3>
+      <div class="pet-selector-grid">
+        ${PET_SPECIES.map(sp => {
+          const st = getPetStatus(sp.id, state.totalStars);
+          const isSelected = state.profile.petId === sp.id;
+          return `
+            <button class="pet-select-card ${isSelected ? 'active' : ''}" data-pet="${sp.id}">
+              <div style="font-size:2.8rem;">${st.current.icon}</div>
+              <div style="font-weight:900; margin-top:4px;">${sp.name}</div>
+              <div style="font-size:0.84rem; color:#6B7280; font-weight:700;">${st.current.stageName}</div>
+            </button>
+          `;
+        }).join('')}
+      </div>
+    </section>
+
+    <section class="category-block cert-section">
+      <div class="category-head">
+        <div>
+          <h3 style="font-weight:900;">🎓 Giấy Chứng Nhận Bé Học Vui</h3>
+          <p class="category-desc">Ba mẹ có thể tải ảnh PNG hoặc in giấy khen tặng bé làm kỷ niệm!</p>
+        </div>
+        <div style="display:flex; gap:10px; flex-wrap:wrap;">
+          <button class="btn-primary" id="btn-download-cert">📥 Tải ảnh PNG</button>
+          <button class="btn-secondary" id="btn-print-cert">🖨️ In giấy khen</button>
+        </div>
+      </div>
+      <div class="cert-canvas-wrap">
+        <canvas id="cert-canvas" width="840" height="560"></canvas>
+      </div>
+    </section>
+
+    <section class="category-block">
+      <h3 style="margin-bottom:12px; font-weight:900;">🎁 Bộ sưu tập Sticker Brawl Stars (${getUnlockedStickers(state.totalStars).length}/${STICKER_CATALOG.length} • ⭐ ${state.totalStars})</h3>
+      <div class="sticker-grid">
+        ${STICKER_CATALOG.map(st => {
+          const isUnlocked = state.totalStars >= st.requiredStars;
+          const visualHtml = st.img
+            ? `<img src="${st.img}" alt="${st.name}" class="brawl-sticker-img" style="object-fit:cover; padding:2px;" />`
+            : st.sheet
+              ? `<span class="clay-icon ${st.sheet} ${st.pos} brawl-sticker-img" aria-label="${st.name}"></span>`
+              : `<div class="sticker-icon">${st.icon}</div>`;
+          return `
+            <div class="sticker-card ${isUnlocked ? '' : 'locked'}" style="border-top:4px solid ${st.rarityColor || '#38BDF8'};">
+              ${visualHtml}
+              <span class="rarity-pill" style="background:${st.rarityColor || '#38BDF8'};">${st.rarity || 'Hiếm'}</span>
+              <div class="sticker-name">${st.name}</div>
+              <div class="sticker-req">${isUnlocked ? '✅ Đã mở khóa' : `🔒 Cần ⭐ ${st.requiredStars}`}</div>
+            </div>
+          `;
+        }).join('')}
+      </div>
+    </section>
+  `;
+
+  const certCanvas = mainEl.querySelector('#cert-canvas');
+  drawCertificateCanvas(certCanvas, {
+    childName: state.profile.name,
+    totalStars: state.totalStars,
+    completedCount,
+    petIcon: pet.current.icon,
+    petStage: `${pet.species.name} (${pet.current.stageName})`
+  });
+
+  mainEl.querySelector('#btn-home').onclick = () => { sound.playClick(); renderHome(); };
+  mainEl.querySelector('#btn-download-cert').onclick = () => {
+    sound.playCorrect();
+    downloadCertificatePng(certCanvas, state.profile.name);
+  };
+  mainEl.querySelector('#btn-print-cert').onclick = () => {
+    sound.playClick();
+    window.print();
+  };
+  mainEl.querySelectorAll('.pet-select-card').forEach(btn => {
+    btn.onclick = () => {
+      sound.playCorrect();
+      selectPet(btn.dataset.pet);
+      renderStickers();
+    };
+  });
+}
+
+// Sự kiện thanh điều hướng Mega Menu trên cùng
+const megaPanel = document.getElementById('mega-explore-panel');
+const megaBtn = document.getElementById('btn-mega-explore');
+function closeMegaMenu() {
+  if (megaPanel) megaPanel.classList.add('hidden');
+  if (megaBtn) megaBtn.setAttribute('aria-expanded', 'false');
+}
+
+if (megaBtn && megaPanel) {
+  megaBtn.onclick = e => {
+    e.stopPropagation();
+    sound.playClick();
+    const isHidden = megaPanel.classList.toggle('hidden');
+    megaBtn.setAttribute('aria-expanded', String(!isHidden));
+  };
+  document.addEventListener('click', e => {
+    const wrap = document.getElementById('mega-explore-wrap');
+    if (wrap && !wrap.contains(e.target)) closeMegaMenu();
+  });
+}
+
+document.querySelectorAll('[data-mega-action]').forEach(btn => {
+  btn.onclick = () => {
+    sound.playClick();
+    closeMegaMenu();
+    const act = btn.dataset.megaAction;
+    if (act === 'preschool') renderCategoryLevel(preschoolData);
+    else if (act === 'preprimary') renderCategoryLevel(preprimaryData);
+    else if (act === 'primary') renderPrimaryLevel();
+    else if (act === 'hk1') {
+      selectedPrimaryGrade = 2;
+      renderGrade2Hk1Hub(mainEl, { onBack: renderPrimaryLevel, onStarsChange: refreshHeader });
+    } else if (act === 'arena') renderExamArena(mainEl, { onBack: renderHome });
+    else if (act === 'english') renderEnglishHub(mainEl, { onBack: renderHome });
+  };
+});
+
+document.getElementById('nav-home').onclick = () => { sound.playClick(); closeMegaMenu(); renderHome(); };
+const homeLink = document.getElementById('nav-home-link');
+if (homeLink) homeLink.onclick = () => { sound.playClick(); closeMegaMenu(); renderHome(); };
+
+const quickChildBtn = document.getElementById('btn-quick-child');
+if (quickChildBtn) {
+  quickChildBtn.onclick = e => {
+    e.stopPropagation();
+    sound.playClick();
+    if (megaPanel) {
+      const isHidden = megaPanel.classList.toggle('hidden');
+      if (megaBtn) megaBtn.setAttribute('aria-expanded', String(!isHidden));
+    }
+  };
+}
+
+document.querySelectorAll('.prof-chip').forEach(btn => {
+  btn.onclick = () => {
+    const targetId = btn.dataset.profId;
+    if (!targetId) return;
+    sound.playClick();
+    closeMegaMenu();
+    const profiles = getProfiles();
+    const picked = profiles.find(p => p.id === targetId);
+    if (picked) {
+      switchProfile(picked.id);
+      if (picked.defaultGrade) selectedPrimaryGrade = picked.defaultGrade;
+      refreshHeader();
+      renderHome();
+    }
+  };
+});
+document.getElementById('nav-arena').onclick = () => {
+  sound.playClick();
+  closeMegaMenu();
+  renderExamArena(mainEl, { onBack: renderHome });
+};
+document.getElementById('nav-english').onclick = () => {
+  sound.playClick();
+  closeMegaMenu();
+  renderEnglishHub(mainEl, { onBack: renderHome });
+};
+document.getElementById('nav-stickers').onclick = () => { sound.playClick(); closeMegaMenu(); renderStickers(); };
+document.getElementById('nav-parent').onclick = () => {
+  sound.playClick();
+  closeMegaMenu();
+  renderParentView(mainEl, {
+    onBack: renderHome,
+    onStateChange: refreshHeader
+  });
+};
+
+const muteBtn = document.getElementById('btn-mute');
+muteBtn.onclick = () => {
+  const isMuted = sound.toggleMute();
+  muteBtn.textContent = isMuted ? '🔇 Đã tắt tiếng' : '🔊 Âm thanh';
+};
+
+const logoutBtn = document.getElementById('btn-logout');
+if (logoutBtn) {
+  logoutBtn.onclick = () => {
+    if (confirm('Bạn muốn đăng xuất khỏi tài khoản hiện tại?')) {
+      sound.playClick();
+      logout();
+      startAppWithAuth();
+    }
+  };
+}
+
+document.getElementById('btn-close-limit').onclick = () => {
+  timeLimitModal.classList.add('hidden');
+};
+
+// Theo dõi thời gian học mỗi 15 giây — CHỈ nhắc nghỉ mắt khi Phụ huynh bật cài đặt này
+setInterval(() => {
+  const state = addStudySeconds(15);
+  if (!state.settings || !state.settings.eyeBreakEnabled) return;
+  const limitSeconds = (state.settings.dailyLimitMinutes || 30) * 60;
+  if (!limitNotified && state.studyLog.secondsToday >= limitSeconds) {
+    limitNotified = true;
+    timeLimitModal.classList.remove('hidden');
+  }
+}, 15000);
+
+// Nút kéo nhanh lên đầu trang
+const scrollTopBtn = document.getElementById('btn-scroll-top');
+if (scrollTopBtn) {
+  window.addEventListener('scroll', () => {
+    scrollTopBtn.classList.toggle('hidden', window.scrollY < 260);
+  }, { passive: true });
+  scrollTopBtn.onclick = () => {
+    sound.playClick();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+}
+
+// Khởi chạy cùng màn hình Đăng nhập Tên + Mật khẩu
+function bootSession(session) {
+  if (session && session.profileId) {
+    switchProfile(session.profileId);
+    const prof = getProfiles().find(p => p.id === session.profileId);
+    if (prof && prof.defaultGrade) selectedPrimaryGrade = prof.defaultGrade;
+  }
+  refreshHeader();
+  renderHome();
+}
+
+function startAppWithAuth() {
+  const overlay = document.getElementById('login-overlay');
+  if (isAuthenticated()) {
+    bootSession(getAuthSession());
+  } else if (overlay) {
+    refreshHeader();
+    renderHome();
+    renderLoginGate(overlay, {
+      onLoginSuccess: session => {
+        sound.playCorrect();
+        bootSession(session);
+      }
+    });
+  } else {
+    refreshHeader();
+    renderHome();
+  }
+}
+
+startAppWithAuth();
