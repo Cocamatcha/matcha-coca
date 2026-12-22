@@ -14,6 +14,8 @@ import { renderParentView } from './parent.js';
 import { renderEnglishHub } from './english/englishHub.js';
 import { renderExamArena } from './examArena/arenaHub.js';
 import { renderGrade2Hk1Hub } from './grade2Hk1Hub.js';
+import { mountPreprimaryBookHub } from './preprimaryBooks.js';
+import { mountKnttSection, renderKnttLessonPlayer } from './knttHub.js';
 import {
   generatePreschoolPractice,
   generatePrePrimaryPractice,
@@ -399,6 +401,7 @@ function renderCategoryLevel(levelData) {
     </div>
 
     ${workbookSectionHtml}
+    ${levelData.id === 'preprimary' ? '<div id="preprimary-books-host"></div>' : ''}
 
     ${categories.map(cat => `
     <section class="category-block">
@@ -435,6 +438,12 @@ function renderCategoryLevel(levelData) {
   `;
 
   mainEl.querySelector('#btn-home').onclick = () => { sound.playClick(); renderHome(); };
+  const ppBookHost = mainEl.querySelector('#preprimary-books-host');
+  if (ppBookHost) {
+    mountPreprimaryBookHub(ppBookHost, {
+      onOpenLesson: lesson => openLesson(lesson, 'preprimary', () => renderCategoryLevel(levelData))
+    });
+  }
   const genCatBtn = mainEl.querySelector('#btn-gen-cat-practice');
   if (genCatBtn) {
     genCatBtn.onclick = () => {
@@ -519,6 +528,8 @@ function renderPrimaryLevel() {
       </section>
     ` : ''}
 
+    ${selectedPrimaryGrade === 1 || selectedPrimaryGrade === 2 ? '<div id="kntt-primary-host"></div>' : ''}
+
     <section class="category-block">
       <div class="category-head">
         <div class="category-title-wrap">
@@ -552,6 +563,12 @@ function renderPrimaryLevel() {
   `;
 
   mainEl.querySelector('#btn-home').onclick = () => { sound.playClick(); renderHome(); };
+  const ppBookHost = mainEl.querySelector('#preprimary-books-host');
+  if (ppBookHost) {
+    mountPreprimaryBookHub(ppBookHost, {
+      onOpenLesson: lesson => openLesson(lesson, 'preprimary', () => renderCategoryLevel(levelData))
+    });
+  }
   const hk1Card = mainEl.querySelector('#card-open-g2-hk1');
   if (hk1Card) {
     hk1Card.onclick = () => {
@@ -561,6 +578,32 @@ function renderPrimaryLevel() {
         onStarsChange: refreshHeader
       });
     };
+  }
+  const knttHost = mainEl.querySelector('#kntt-primary-host');
+  if (knttHost) {
+    mountKnttSection(knttHost, {
+      grade: selectedPrimaryGrade,
+      onOpenEnglishHub: () => renderEnglishHub(mainEl, { onBack: renderPrimaryLevel }),
+      onStarsChange: refreshHeader,
+      onPlayLesson: lesson => {
+        renderKnttLessonPlayer(mainEl, lesson, {
+          onBack: renderPrimaryLevel,
+          onComplete: stars => {
+            sound.playVictory();
+            refreshHeader();
+            const updated = loadState();
+            document.getElementById('celebration-stars').textContent = '⭐'.repeat(stars);
+            document.getElementById('celebration-msg').textContent = `Chúc mừng ${updated.profile.name} hoàn thành bài học KNTT xuất sắc!`;
+            celebrationModal.classList.remove('hidden');
+            document.getElementById('btn-celebrate-continue').onclick = () => {
+              sound.playClick();
+              celebrationModal.classList.add('hidden');
+              renderPrimaryLevel();
+            };
+          }
+        });
+      }
+    });
   }
   const genMathBtn = mainEl.querySelector('#btn-gen-primary-math');
   if (genMathBtn) {
@@ -698,6 +741,12 @@ function renderStickers() {
   });
 
   mainEl.querySelector('#btn-home').onclick = () => { sound.playClick(); renderHome(); };
+  const ppBookHost = mainEl.querySelector('#preprimary-books-host');
+  if (ppBookHost) {
+    mountPreprimaryBookHub(ppBookHost, {
+      onOpenLesson: lesson => openLesson(lesson, 'preprimary', () => renderCategoryLevel(levelData))
+    });
+  }
   mainEl.querySelector('#btn-download-cert').onclick = () => {
     sound.playCorrect();
     downloadCertificatePng(certCanvas, state.profile.name);

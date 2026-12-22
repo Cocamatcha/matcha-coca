@@ -102,7 +102,7 @@ const OBJECT_EMOJI_MAP = {
   '✍️': { sheet: 'clay-sch', pos: 'obj-2-0' },
   '🖍️': { sheet: 'clay-sch', pos: 'obj-2-0' },
   '📝': { sheet: 'clay-tabs', pos: 'clay-pos-2-0' },
-  '🔢': { sheet: 'clay-art0', pos: 'obj-0-0' },
+  '🔢': { sheet: 'clay-wb', pos: 'wb-pos-0-1' },
   '➕': { sheet: 'clay-wb', pos: 'wb-pos-0-1' },
   '✖️': { sheet: 'clay-wb', pos: 'wb-pos-0-1' },
   '⚖️': { sheet: 'clay-wb', pos: 'wb-pos-3-0' },
@@ -143,7 +143,14 @@ const OBJECT_EMOJI_MAP = {
   '🏆': { sheet: 'clay-main', pos: 'clay-pos-1-1' },
   '🗣️': { sheet: 'clay-tabs', pos: 'clay-pos-0-0' },
   '🧩': { sheet: 'clay-wb', pos: 'wb-pos-2-0' },
-  '🃏': { sheet: 'clay-wb', pos: 'wb-pos-1-0' }
+  '🃏': { sheet: 'clay-wb', pos: 'wb-pos-1-0' },
+  '⚡': { sheet: 'clay-tabs', pos: 'clay-pos-1-0' },
+  '🎧': { sheet: 'clay-tabs', pos: 'clay-pos-2-1' },
+  '✅': { sheet: 'clay-tabs', pos: 'clay-pos-0-1' },
+  '👀': { sheet: 'clay-wb', pos: 'wb-pos-0-0' },
+  '🖼️': { sheet: 'clay-tabs', pos: 'clay-pos-1-1' },
+  '🇻🇳': { sheet: 'clay-main', pos: 'clay-pos-0-1' },
+  '🔊': { sheet: 'clay-tabs', pos: 'clay-pos-2-1' }
 };
 
 function makeClaySphereSvg(color1, color2, label) {

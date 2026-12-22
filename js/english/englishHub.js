@@ -86,7 +86,7 @@ export async function renderEnglishHub(container, { onBack, initialTrackId = 'pr
                 </div>
                 <strong class="en-tb-level">${t.level}</strong>
                 <span class="en-tb-age">${t.age_range}</span>
-                <span class="en-tb-tag">${isFull ? 'Full 11 bài' : 'Khung mở rộng'}</span>
+                <span class="en-tb-tag">Full 6 chế độ</span>
               </button>
             `;
           }).join('')}
@@ -126,11 +126,8 @@ export async function renderEnglishHub(container, { onBack, initialTrackId = 'pr
         }
       };
 
-      if (currentTrack.id === 'grade_3' || currentTrack.status === 'full_dataset_ready') {
-        renderGrade3Track(bodyEl, currentTrack, data, { onProgressUpdate: updateNavStars });
-      } else {
-        renderStarterTrack(bodyEl, currentTrack, data, { onProgressUpdate: updateNavStars });
-      }
+      // Áp dụng đầy đủ 6 chế độ (Học từ, 12 Trò chơi, 8 Luyện tập, Kiểm tra 20 câu, Story time, Shadowing) cho TẤT CẢ 5 cấp!
+      renderGrade3Track(bodyEl, currentTrack, data, { onProgressUpdate: updateNavStars });
     } catch (err) {
       bodyEl.innerHTML = `<div class="en-stage-card"><p style="color:#C62828; font-weight:800;">Lỗi tải dữ liệu cấp ${currentTrack.level}: ${err.message}</p></div>`;
     }

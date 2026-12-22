@@ -1438,3 +1438,277 @@ html, body {
   background: #FFFBEB;
   box-shadow: 0 0 0 3px rgba(245, 158, 11, 0.28);
 }
+
+/* ==================== TIỀN TIỂU HỌC: 3 BỘ SÁCH + BẢNG ĐÁNH VẦN 6 THANH ĐIỆU + HỌC SỐ ==================== */
+.tth-book-pills {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+.tth-book-pill {
+  width: 100%;
+  background: #F1F5F9;
+  border: 2px solid transparent;
+  border-radius: 999px;
+  padding: 13px 20px;
+  font-family: inherit;
+  font-size: 1.02rem;
+  font-weight: 800;
+  color: #334155;
+  text-align: center;
+  cursor: pointer;
+  transition: all 0.16s ease;
+}
+.tth-book-pill:hover {
+  background: #FFF7ED;
+  border-color: #FDBA74;
+}
+.tth-book-pill.active {
+  background: #FFF7ED;
+  border-color: #F97316;
+  color: #EA580C;
+  box-shadow: 0 6px 16px rgba(249, 115, 22, 0.16);
+}
+.tth-book-desc {
+  font-size: 0.88rem;
+  color: #475569;
+  font-weight: 700;
+  margin-bottom: 16px;
+}
+.tth-mode-switch {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  margin-bottom: 18px;
+}
+.tth-mode-btn {
+  padding: 12px 16px;
+  border-radius: 16px;
+  border: 2px solid #E2E8F0;
+  background: #F8FAFC;
+  font-family: inherit;
+  font-weight: 900;
+  font-size: 0.94rem;
+  color: #334155;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+.tth-mode-btn.active {
+  background: linear-gradient(135deg, #0D9488, #14B8A6);
+  border-color: #0F766E;
+  color: #FFFFFF;
+}
+.phonics-top-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+.consonant-bar,
+.num-selector-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 14px;
+}
+.cons-btn,
+.num-pick-btn {
+  min-width: 42px;
+  height: 42px;
+  padding: 0 10px;
+  border-radius: 12px;
+  border: 2px solid #E2E8F0;
+  background: #FFFFFF;
+  font-family: inherit;
+  font-weight: 900;
+  font-size: 1rem;
+  color: #1E293B;
+  cursor: pointer;
+  transition: all 0.14s ease;
+}
+.cons-btn.active,
+.num-pick-btn.active {
+  background: #F59E0B;
+  border-color: #D97706;
+  color: #FFFFFF;
+  transform: translateY(-2px);
+}
+.spell-readout {
+  background: #FFFBEB;
+  border: 2px solid #FDE68A;
+  border-radius: 16px;
+  padding: 12px 16px;
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: #78350F;
+  margin-bottom: 14px;
+  text-align: center;
+}
+.phonics-board-scroll {
+  overflow-x: auto;
+  padding-bottom: 6px;
+}
+.phonics-board {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  min-width: 640px;
+  background: #F8FAFC;
+  border: 2px solid #E2E8F0;
+  border-radius: 22px;
+  padding: 16px;
+}
+.phonics-lead-col {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-width: 110px;
+}
+.phonics-big-circle {
+  width: 92px;
+  height: 92px;
+  border-radius: 50%;
+  border: 4px solid #F59E0B;
+  background: linear-gradient(135deg, #FEF08A, #FDE047);
+  color: #B91C1C;
+  font-family: var(--font-display);
+  font-size: 2.8rem;
+  font-weight: 900;
+  cursor: pointer;
+  box-shadow: 0 10px 22px rgba(245, 158, 11, 0.25);
+  transition: transform 0.15s ease;
+}
+.phonics-big-circle:hover { transform: scale(1.06); }
+.phonics-upper-badge {
+  margin-top: 8px;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background: #DBEAFE;
+  color: #1D4ED8;
+  font-weight: 900;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.phonics-matrix {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.phonics-header-row,
+.phonics-row {
+  display: grid;
+  grid-template-columns: 46px 64px repeat(6, minmax(58px, 1fr));
+  gap: 6px;
+  align-items: center;
+}
+.phonics-header-row {
+  font-size: 0.76rem;
+  font-weight: 900;
+  text-align: center;
+  color: #64748B;
+}
+.ph-vowel-btn,
+.ph-base-btn,
+.ph-tone-cell {
+  height: 44px;
+  border-radius: 11px;
+  border: none;
+  font-family: inherit;
+  font-weight: 900;
+  font-size: 1.05rem;
+  cursor: pointer;
+  transition: transform 0.12s ease, filter 0.12s ease;
+}
+.ph-vowel-btn {
+  background: #E0F2FE;
+  color: #0369A1;
+}
+.ph-base-btn {
+  background: #FEE2E2;
+  color: #B91C1C;
+}
+.ph-tone-cell {
+  background: var(--tone-bg);
+  color: #FFFFFF;
+}
+.ph-vowel-btn:hover,
+.ph-base-btn:hover,
+.ph-tone-cell:hover {
+  transform: scale(1.06);
+  filter: brightness(1.08);
+}
+
+/* Bảng Học Chữ Số 0-20 & Tách Gộp */
+.num-detail-grid {
+  display: grid;
+  grid-template-columns: 220px 1fr;
+  gap: 16px;
+}
+.num-hero-box {
+  background: linear-gradient(145deg, #FEF3C7, #FFFFFF);
+  border: 2px solid #FDE68A;
+  border-radius: 22px;
+  padding: 20px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+.num-big-digit {
+  font-family: var(--font-display);
+  font-size: 4.5rem;
+  line-height: 1;
+  color: #EA580C;
+  font-weight: 900;
+}
+.num-big-word {
+  font-size: 1.15rem;
+  font-weight: 900;
+  color: #78350F;
+  margin-top: 6px;
+}
+.num-visual-box {
+  background: #F8FAFC;
+  border: 2px solid #E2E8F0;
+  border-radius: 22px;
+  padding: 18px;
+}
+.num-dots-wrap {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+}
+.split-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.split-chip-btn {
+  background: #FFFFFF;
+  border: 2px solid #38BDF8;
+  border-radius: 14px;
+  padding: 8px 14px;
+  font-family: inherit;
+  font-size: 0.96rem;
+  font-weight: 800;
+  color: #0369A1;
+  cursor: pointer;
+}
+.split-chip-btn:hover {
+  background: #E0F2FE;
+}
+@media (max-width: 768px) {
+  .tth-mode-switch,
+  .num-detail-grid {
+    grid-template-columns: 1fr !important;
+  }
+}

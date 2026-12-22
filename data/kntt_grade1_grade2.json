@@ -1,0 +1,404 @@
+{
+  "meta": {
+    "curriculum": "KetNoiTriThuc",
+    "region": "HaNoi",
+    "app": "BeHocVui",
+    "homeroom": "MeNam",
+    "version": "2026.12"
+  },
+  "lessons": [
+    {
+      "id": "g1-tv-01",
+      "grade": 1,
+      "week": 1,
+      "subject": "TiengViet",
+      "unit": "Chủ đề 1: Những bài học đầu tiên",
+      "title": "Âm a, cờ, dấu sắc, dấu huyền",
+      "objectives": [
+        "Nhận diện và đọc đúng âm a, chữ cái a, thanh sắc và thanh huyền.",
+        "Ghép tiếng đơn giản gắn với hình ảnh quen thuộc."
+      ],
+      "vocabulary_or_concepts": ["ba", "cá", "cà", "lá"],
+      "questions": [
+        {
+          "type": "mcq",
+          "prompt": "Tiếng nào có dấu sắc?",
+          "options": ["cà", "cá", "ba"],
+          "answer": "cá",
+          "explanation": "Tiếng 'cá' có thanh sắc (/)."
+        },
+        {
+          "type": "fill",
+          "prompt": "Điền âm còn thiếu: _a (con vật bơi dưới nước, thêm dấu sắc thành 'cá')",
+          "answer": "c",
+          "explanation": "Ghép c + a + sắc được 'cá'."
+        },
+        {
+          "type": "mcq",
+          "prompt": "Tiếng nào có dấu huyền?",
+          "options": ["cà", "cá", "lá"],
+          "answer": "cà",
+          "explanation": "Tiếng 'cà' có thanh huyền (\\)."
+        }
+      ]
+    },
+    {
+      "id": "g1-tv-02",
+      "grade": 1,
+      "week": 2,
+      "subject": "TiengViet",
+      "unit": "Chủ đề 1: Những bài học đầu tiên",
+      "title": "Âm b, o, ô, ơ và dấu hỏi, dấu nặng",
+      "objectives": [
+        "Đọc trơn các tiếng ghép từ âm b với o, ô, ơ.",
+        "Phân biệt dấu hỏi và dấu nặng trong tiếng quen thuộc."
+      ],
+      "vocabulary_or_concepts": ["bò", "bố", "bơ", "bỏ", "bộ"],
+      "questions": [
+        {
+          "type": "mcq",
+          "prompt": "Ghép âm 'b' với 'ô' và dấu sắc ta được tiếng nào?",
+          "options": ["bò", "bố", "bộ"],
+          "answer": "bố",
+          "explanation": "bờ - ô - bô - sắc - bố."
+        },
+        {
+          "type": "fill",
+          "prompt": "Điền âm đầu còn thiếu: _ò (con vật ăn cỏ cho sữa)",
+          "answer": "b",
+          "explanation": "Ghép b + o + huyền được 'bò'."
+        },
+        {
+          "type": "mcq",
+          "prompt": "Tiếng nào có dấu nặng?",
+          "options": ["bỏ", "bơ", "bộ"],
+          "answer": "bộ",
+          "explanation": "Tiếng 'bộ' có dấu chấm ở dưới chữ ô (dấu nặng)."
+        }
+      ]
+    },
+    {
+      "id": "g1-math-01",
+      "grade": 1,
+      "week": 1,
+      "subject": "Toan",
+      "unit": "Chủ đề 1: Các số đến 10",
+      "title": "Các số 1, 2, 3, 4, 5 và so sánh",
+      "objectives": [
+        "Đếm, đọc, viết số trong phạm vi 10.",
+        "So sánh số lượng nhiều hơn, ít hơn, bằng nhau."
+      ],
+      "vocabulary_or_concepts": ["đếm", "nhiều hơn", "ít hơn", "bằng nhau"],
+      "questions": [
+        {
+          "type": "mcq",
+          "prompt": "Có 4 quả táo và 2 quả cam. Loại nào nhiều hơn?",
+          "options": ["Táo", "Cam", "Bằng nhau"],
+          "answer": "Táo",
+          "explanation": "4 > 2 nên táo nhiều hơn."
+        },
+        {
+          "type": "mcq",
+          "prompt": "Số nào đứng ngay sau số 4?",
+          "options": ["3", "5", "6"],
+          "answer": "5",
+          "explanation": "Đếm xuôi: 1, 2, 3, 4, 5 nên liền sau số 4 là 5."
+        },
+        {
+          "type": "fill",
+          "prompt": "Điền số thích hợp vào chỗ chấm: 1, 2, 3, _, 5",
+          "answer": "4",
+          "explanation": "Giữa số 3 và số 5 là số 4."
+        }
+      ]
+    },
+    {
+      "id": "g1-math-02",
+      "grade": 1,
+      "week": 6,
+      "subject": "Toan",
+      "unit": "Chủ đề 3: Phép cộng, phép trừ trong phạm vi 10",
+      "title": "Phép cộng, phép trừ phạm vi 10 và tách gộp số",
+      "objectives": [
+        "Thực hiện tính nhẩm phép cộng và phép trừ trong phạm vi 10.",
+        "Vận dụng sơ đồ tách gộp số vào bài toán thực tế."
+      ],
+      "vocabulary_or_concepts": ["phép cộng", "phép trừ", "tách gộp", "bằng"],
+      "questions": [
+        {
+          "type": "mcq",
+          "prompt": "Tính nhẩm: 6 + 3 = ?",
+          "options": ["8", "9", "10"],
+          "answer": "9",
+          "explanation": "6 thêm 3 bằng 9."
+        },
+        {
+          "type": "fill",
+          "prompt": "Điền kết quả: 10 - 4 = _",
+          "answer": "6",
+          "explanation": "10 bớt 4 còn 6."
+        },
+        {
+          "type": "mcq",
+          "prompt": "Số 8 gồm 5 và mấy?",
+          "options": ["2", "3", "4"],
+          "answer": "3",
+          "explanation": "Vì 5 + 3 = 8 nên 8 gồm 5 và 3."
+        }
+      ]
+    },
+    {
+      "id": "g1-tnxh-01",
+      "grade": 1,
+      "week": 1,
+      "subject": "TNXH",
+      "unit": "Chủ đề 1: Gia đình",
+      "title": "Các thành viên và yêu thương trong gia đình",
+      "objectives": [
+        "Kể tên thành viên và việc làm thể hiện quan tâm trong gia đình.",
+        "Biết giữ an toàn cơ bản ở nhà."
+      ],
+      "vocabulary_or_concepts": ["ông bà", "bố mẹ", "anh chị em", "phụ giúp"],
+      "questions": [
+        {
+          "type": "mcq",
+          "prompt": "Việc nào nên làm để phụ giúp gia đình?",
+          "options": ["Cất đồ chơi sau khi chơi", "Vứt rác bừa bãi", "Trèo lên bàn ghế"],
+          "answer": "Cất đồ chơi sau khi chơi",
+          "explanation": "Cất đồ chơi gọn gàng giúp nhà sạch và an toàn."
+        },
+        {
+          "type": "mcq",
+          "prompt": "Khi ở nhà, đồ vật nào em KHÔNG được tự ý nghịch?",
+          "options": ["Ổ cắm điện và dao kéo sắc", "Gấu bông", "Sách tranh"],
+          "answer": "Ổ cắm điện và dao kéo sắc",
+          "explanation": "Ổ cắm điện và vật sắc nhọn rất dễ gây nguy hiểm."
+        }
+      ]
+    },
+    {
+      "id": "g1-en-01",
+      "grade": 1,
+      "week": 1,
+      "subject": "TiengAnh_GlobalSuccess",
+      "unit": "Unit 1: In the school playground",
+      "title": "Letter B & Playground words (ball, bike, book)",
+      "objectives": [
+        "Nhận biết âm /b/ và các từ quen thuộc trong sân trường.",
+        "Nói lời chào đơn giản: Hi, I'm..."
+      ],
+      "vocabulary_or_concepts": ["ball", "bike", "book", "Bill"],
+      "questions": [
+        {
+          "type": "mcq",
+          "prompt": "Từ tiếng Anh nào có nghĩa là 'quả bóng'?",
+          "options": ["ball", "book", "bike"],
+          "answer": "ball",
+          "explanation": "ball = quả bóng."
+        },
+        {
+          "type": "fill",
+          "prompt": "Điền chữ cái đầu còn thiếu: _ike (xe đạp)",
+          "answer": "b",
+          "explanation": "b-i-k-e = bike (xe đạp)."
+        }
+      ]
+    },
+    {
+      "id": "g2-tv-01",
+      "grade": 2,
+      "week": 1,
+      "subject": "TiengViet",
+      "unit": "Chủ đề 1: Em là búp măng non",
+      "title": "Đọc hiểu, từ chỉ sự vật, câu kể Ai là gì?",
+      "objectives": [
+        "Đọc trôi chảy đoạn văn ngắn, trả lời câu hỏi nội dung.",
+        "Nhận biết từ chỉ sự vật và đặt câu giới thiệu đơn giản."
+      ],
+      "vocabulary_or_concepts": ["từ chỉ sự vật", "câu giới thiệu", "dấu chấm"],
+      "questions": [
+        {
+          "type": "mcq",
+          "prompt": "Từ nào dưới đây là từ chỉ sự vật?",
+          "options": ["chạy", "quyển vở", "vui vẻ"],
+          "answer": "quyển vở",
+          "explanation": "'Quyển vở' là đồ vật nên là từ chỉ sự vật."
+        },
+        {
+          "type": "mcq",
+          "prompt": "Câu 'Em là học sinh lớp 2 ở Hà Nội.' thuộc kiểu câu nào?",
+          "options": ["Câu giới thiệu (Ai là gì?)", "Câu nêu hoạt động", "Câu nêu đặc điểm"],
+          "answer": "Câu giới thiệu (Ai là gì?)",
+          "explanation": "Câu có từ 'là' giới thiệu về em → Câu giới thiệu."
+        },
+        {
+          "type": "fill",
+          "prompt": "Điền âm đầu đúng (c hay k): _on kiến đang tha mồi.",
+          "answer": "c",
+          "explanation": "Trước âm 'o' ta viết 'c' → con kiến."
+        }
+      ]
+    },
+    {
+      "id": "g2-tv-02",
+      "grade": 2,
+      "week": 8,
+      "subject": "TiengViet",
+      "unit": "Chủ đề 3: Niềm vui tuổi thơ",
+      "title": "Từ chỉ hoạt động, đặc điểm & Chính tả r/d/gi, l/n",
+      "objectives": [
+        "Phân biệt từ chỉ hoạt động và từ chỉ đặc điểm.",
+        "Viết đúng chính tả l/n, r/d/gi trong bài kiểm tra HK1."
+      ],
+      "vocabulary_or_concepts": ["hoạt động", "đặc điểm", "chính tả l/n", "dấu phẩy"],
+      "questions": [
+        {
+          "type": "mcq",
+          "prompt": "Từ nào sau đây là từ chỉ ĐẶC ĐIỂM?",
+          "options": ["chăm chỉ", "đọc sách", "quyển vở"],
+          "answer": "chăm chỉ",
+          "explanation": "'Chăm chỉ' miêu tả tính nết nên là từ chỉ đặc điểm."
+        },
+        {
+          "type": "fill",
+          "prompt": "Điền l hay n: ánh _ắng ban mai",
+          "answer": "n",
+          "explanation": "Viết đúng chính tả là 'ánh nắng'."
+        },
+        {
+          "type": "mcq",
+          "prompt": "Câu 'Mùa thu Hà Nội thật dịu mát.' thuộc kiểu câu nào?",
+          "options": ["Câu nêu đặc điểm", "Câu giới thiệu", "Câu hỏi"],
+          "answer": "Câu nêu đặc điểm",
+          "explanation": "'dịu mát' nêu đặc điểm của mùa thu Hà Nội."
+        }
+      ]
+    },
+    {
+      "id": "g2-math-01",
+      "grade": 2,
+      "week": 1,
+      "subject": "Toan",
+      "unit": "Chủ đề 1: Ôn tập và bổ sung",
+      "title": "Số có hai chữ số, tia số và phép cộng/trừ có nhớ",
+      "objectives": [
+        "Đọc, viết, phân tích chục và đơn vị trong phạm vi 100.",
+        "Thực hiện phép cộng, trừ có nhớ trong phạm vi 100."
+      ],
+      "vocabulary_or_concepts": ["chục", "đơn vị", "tia số", "có nhớ"],
+      "questions": [
+        {
+          "type": "mcq",
+          "prompt": "Số 47 gồm mấy chục và mấy đơn vị?",
+          "options": ["4 chục 7 đơn vị", "7 chục 4 đơn vị", "40 chục 7 đơn vị"],
+          "answer": "4 chục 7 đơn vị",
+          "explanation": "Chữ số 4 ở hàng chục, chữ số 7 ở hàng đơn vị."
+        },
+        {
+          "type": "fill",
+          "prompt": "Tính: 38 + 27 = _",
+          "answer": "65",
+          "explanation": "8 + 7 = 15 viết 5 nhớ 1; 3 + 2 + 1 = 6 → 65."
+        },
+        {
+          "type": "mcq",
+          "prompt": "Số liền trước của 60 là số nào?",
+          "options": ["59", "61", "50"],
+          "answer": "59",
+          "explanation": "60 - 1 = 59."
+        }
+      ]
+    },
+    {
+      "id": "g2-math-02",
+      "grade": 2,
+      "week": 10,
+      "subject": "Toan",
+      "unit": "Chủ đề 4: Ki-lô-gam, Lít, Đường gấp khúc & Xem giờ",
+      "title": "Đơn vị đo kg, lít, độ dài đường gấp khúc & Ngày – Giờ",
+      "objectives": [
+        "Tính toán với đơn vị kg, lít và đổi dm sang cm.",
+        "Tính độ dài đường gấp khúc và xem đồng hồ, lịch tháng."
+      ],
+      "vocabulary_or_concepts": ["kg", "lít", "đường gấp khúc", "24 giờ"],
+      "questions": [
+        {
+          "type": "mcq",
+          "prompt": "Đường gấp khúc ABCD gồm 3 đoạn dài 5 cm, 4 cm và 6 cm. Độ dài là:",
+          "options": ["14 cm", "15 cm", "16 cm"],
+          "answer": "15 cm",
+          "explanation": "5 + 4 + 6 = 15 (cm)."
+        },
+        {
+          "type": "fill",
+          "prompt": "Đổi đơn vị: 53 cm - 4 dm = _ cm (chỉ điền số)",
+          "answer": "13",
+          "explanation": "4 dm = 40 cm → 53 - 40 = 13 cm."
+        },
+        {
+          "type": "mcq",
+          "prompt": "21 giờ còn được gọi là mấy giờ tối?",
+          "options": ["8 giờ tối", "9 giờ tối", "10 giờ tối"],
+          "answer": "9 giờ tối",
+          "explanation": "21 - 12 = 9 giờ tối."
+        }
+      ]
+    },
+    {
+      "id": "g2-tnxh-01",
+      "grade": 2,
+      "week": 1,
+      "subject": "TNXH",
+      "unit": "Chủ đề 1: Gia đình",
+      "title": "Nghề nghiệp của người thân và giữ gìn vệ sinh",
+      "objectives": [
+        "Nhận biết nghề nghiệp quen thuộc và đóng góp cho cộng đồng.",
+        "Thực hành thói quen vệ sinh cá nhân và giữ sạch môi trường."
+      ],
+      "vocabulary_or_concepts": ["nghề nghiệp", "cộng đồng", "vệ sinh"],
+      "questions": [
+        {
+          "type": "mcq",
+          "prompt": "Sau khi đi vệ sinh hoặc trước khi ăn, bé cần làm gì?",
+          "options": ["Rửa tay với xà phòng", "Lau tay vào áo", "Không cần rửa"],
+          "answer": "Rửa tay với xà phòng",
+          "explanation": "Rửa tay sạch giúp phòng bệnh."
+        },
+        {
+          "type": "mcq",
+          "prompt": "Khi đi tham quan Hồ Gươm (Hà Nội) cùng gia đình, em nên làm gì để giữ sạch môi trường?",
+          "options": ["Bỏ rác đúng nơi quy định", "Vứt vỏ bánh xuống hồ", "Bẻ cành hoa ven đường"],
+          "answer": "Bỏ rác đúng nơi quy định",
+          "explanation": "Bỏ rác đúng nơi quy định giúp Thủ đô luôn xanh – sạch – đẹp."
+        }
+      ]
+    },
+    {
+      "id": "g2-en-01",
+      "grade": 2,
+      "week": 1,
+      "subject": "TiengAnh_GlobalSuccess",
+      "unit": "Unit 1: At my birthday party",
+      "title": "Party vocabulary & simple phrases",
+      "objectives": [
+        "Nhận biết từ vựng chủ đề sinh nhật và mẫu câu ngắn."
+      ],
+      "vocabulary_or_concepts": ["cake", "gift", "card", "happy"],
+      "questions": [
+        {
+          "type": "mcq",
+          "prompt": "Hình chiếc bánh sinh nhật tương ứng từ nào?",
+          "options": ["cake", "gift", "card"],
+          "answer": "cake",
+          "explanation": "Cake = bánh kem/bánh sinh nhật."
+        },
+        {
+          "type": "fill",
+          "prompt": "Complete the word: p_zza (bánh pizza)",
+          "answer": "i",
+          "explanation": "p-i-z-z-a = pizza."
+        }
+      ]
+    }
+  ]
+}

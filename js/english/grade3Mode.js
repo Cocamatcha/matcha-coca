@@ -3,6 +3,7 @@
 import { renderMediaHtml, hydrateSprites, speakEnglish } from './mediaRenderer.js';
 import { loadTrackProgress, awardTrackStars } from './enStorage.js';
 import { sound } from '../audio.js';
+import { renderClayVisual } from '../clayIcons.js';
 
 const PRACTICE_MODES = [
   { id: 'p1', icon: '🃏', name: '1. Flashcards 2 mặt', desc: 'Lật thẻ nghe chuẩn IPA & nghĩa Việt' },
@@ -32,9 +33,30 @@ const GAMES_12 = [
 
 export function renderGrade3Track(container, trackMeta, data, { onProgressUpdate }) {
   const units = data.units || [];
-  const stories = data.stories || [];
   const allVocab = units.flatMap(u => (u.vocab || []).map(v => ({ ...v, unitLabel: u.label, unitNum: u.unit })));
   const allSentences = units.flatMap(u => (u.sample_sentences || []).map(s => ({ text: s, unitLabel: u.label })));
+  // Tự động tạo Story time cho các cấp chưa có sẵn mảng stories để cả 5 cấp đều có đầy đủ 6 chế độ
+  const stories = (data.stories && data.stories.length > 0)
+    ? data.stories
+    : units.map((u, i) => ({
+        id: `${trackMeta.id}_st_${i + 1}`,
+        title: `Story ${i + 1}: ${u.title_en} (${u.title_vi})`,
+        unit: u.label,
+        lines: (u.sample_sentences && u.sample_sentences.length ? u.sample_sentences : [`Let's learn ${u.title_en}!`]).map((s, si) => ({
+          speaker: si % 2 === 0 ? 'Matcha' : 'Coca',
+          en: s,
+          vi: `Mẫu câu ${u.label}: ${u.title_vi}`
+        })),
+        quiz: (u.vocab && u.vocab[0]) ? {
+          q: `Từ "${u.vocab[0].en}" trong ${u.label} có nghĩa là gì?`,
+          options: [
+            u.vocab[0].vi,
+            (u.vocab[1] && u.vocab[1].vi) || 'cái bàn',
+            (u.vocab[2] && u.vocab[2].vi) || 'quyển sách'
+          ],
+          answer: 0
+        } : null
+      }));
 
   let activeTab = 'units'; // units | practice | games | exam | stories | shadowing
   let activeUnitIdx = 0;
@@ -45,9 +67,9 @@ export function renderGrade3Track(container, trackMeta, data, { onProgressUpdate
     container.innerHTML = `
       <div class="en-track-header g3-header">
         <div class="en-track-title-group">
-          <span class="en-full-badge">🌟 Bộ dữ liệu đầy đủ • 11 Bài • 12 Game • 8 Luyện tập • 8 Story</span>
-          <h2 class="en-track-h2">🌟 ${(data.meta && data.meta.app_name) || data.title_en || trackMeta.title_en}</h2>
-          <p class="en-track-sub">${(data.meta && data.meta.curriculum) || data.title_vi || trackMeta.title_vi} • Kho riêng: <strong>⭐ ${prog.stars}</strong> • Đã xong <strong>${prog.completedUnitCodes.length}/${units.length}</strong> bài ${prog.bestExamScore !== null ? `• Thi tốt nhất: <strong>${prog.bestExamScore}/20</strong>` : ''}</p>
+          <span class="en-full-badge">🌟 Đầy đủ 6 chế độ • ${units.length} Bài • 12 Game • 8 Luyện tập • ${stories.length} Story</span>
+          <h2 class="en-track-h2">🌟 ${(data.meta && data.meta.app_name) || data.title_vi || trackMeta.level}</h2>
+          <p class="en-track-sub">${(data.meta && data.meta.curriculum) || trackMeta.title_vi || trackMeta.level} • Kho riêng: <strong>⭐ ${prog.stars}</strong> • Đã xong <strong>${prog.completedUnitCodes.length}/${units.length}</strong> bài ${prog.bestExamScore !== null ? `• Thi tốt nhất: <strong>${prog.bestExamScore}/20</strong>` : ''}</p>
         </div>
       </div>
 
@@ -173,11 +195,11 @@ export function renderGrade3Track(container, trackMeta, data, { onProgressUpdate
   // ===== TAB 2: 8 DẠNG LUYỆN TẬP =====
   function renderPracticeTab(stage) {
     stage.innerHTML = `
-      <div class="en-fc-meta">Chọn 1 trong 8 dạng luyện tập Tiếng Anh Lớp 3:</div>
+      <div class="en-fc-meta">Chọn 1 trong 8 dạng luyện tập Tiếng Anh (${trackMeta.level}):</div>
       <div class="g3-hub-grid">
         ${PRACTICE_MODES.map(m => `
           <button class="g3-hub-card" data-pid="${m.id}">
-            <span class="g3-hub-icon">${m.icon}</span>
+            <span class="g3-hub-icon">${renderClayVisual(m.icon, 'sm')}</span>
             <strong>${m.name}</strong>
             <small>${m.desc}</small>
           </button>
@@ -205,13 +227,13 @@ export function renderGrade3Track(container, trackMeta, data, { onProgressUpdate
   function renderGamesTab(stage) {
     const prog = loadTrackProgress(trackMeta.storage_key, trackMeta.id);
     stage.innerHTML = `
-      <div class="en-fc-meta">12 Trò chơi Tiếng Anh Alice Grade 3 (Đã chinh phục: ${prog.completedGames.length}/12)</div>
+      <div class="en-fc-meta">12 Trò chơi Tiếng Anh ${trackMeta.level} (Đã chinh phục: ${prog.completedGames.length}/12)</div>
       <div class="g3-hub-grid">
         ${GAMES_12.map(g => {
           const done = prog.completedGames.includes(g.id);
           return `
             <button class="g3-hub-card ${done ? 'done' : ''}" data-gid="${g.id}">
-              <span class="g3-hub-icon">${g.icon}</span>
+              <span class="g3-hub-icon">${renderClayVisual(g.icon, 'sm')}</span>
               <strong>${g.name}</strong>
               <small>${done ? '✅ Đã hoàn thành' : '▶️ Bấm để chơi ngay'}</small>
             </button>
@@ -225,9 +247,10 @@ export function renderGrade3Track(container, trackMeta, data, { onProgressUpdate
         sound.playClick();
         const g = GAMES_12.find(x => x.id === btn.dataset.gid);
         if (!g) return;
-        const pool = g.unitFilter
+        const filteredPool = g.unitFilter
           ? allVocab.filter(v => g.unitFilter.includes(v.unitNum))
           : allVocab;
+        const pool = filteredPool.length >= 4 ? filteredPool : allVocab;
         const back = () => renderGamesTab(stage);
         const onWin = () => addStars(2, { gameId: g.id });
 

@@ -76,13 +76,13 @@ class SoundManager {
     return 'Coca';
   }
 
-  cleanText(text, isVietnamese = true) {
+  cleanText(text, isVietnamese = true, keepOriginalBe = false) {
     let out = String(text || '')
       .replace(/[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}]/gu, ' ')
       .replace(/[❓✨🎉💡🔊⭐☆✓✕→←]/g, ' ')
       .replace(/\s+/g, ' ')
       .trim();
-    if (isVietnamese) {
+    if (isVietnamese && !keepOriginalBe) {
       const callName = this.getActiveChildCallName();
       // Thay thế chữ "bé" đứng độc lập bằng tên bé (Coca / Matcha) để không bao giờ bị đọc thành "Bơ"
       out = out.replace(/(^|[\s,.;:!?()"'“”])bé(?=$|[\s,.;:!?()"'“”])/gi, `$1${callName}`);
@@ -90,21 +90,17 @@ class SoundManager {
     return out;
   }
 
-  speak(text, lang = 'vi-VN', customRate = null) {
+  speak(text, lang = 'vi-VN', customRate = null, opts = {}) {
     if (this.muted) return;
     const shortLang = lang.toLowerCase().startsWith('en') ? 'en' : 'vi';
-    const clean = this.cleanText(text, shortLang === 'vi');
+    const clean = this.cleanText(text, shortLang === 'vi', Boolean(opts && opts.keepOriginalBe));
     if (!clean) return;
 
     this.stopSpeech();
 
     const rate = customRate !== null ? customRate : (shortLang === 'vi' ? 0.98 : 0.92);
 
-    // Ưu tiên 1: Nếu chạy local server có /api/tts thì phát Neural MP3; trên Netlify dùng ngay Web Speech API chuẩn mượt
-    if (!this.useLocalTtsProxy) {
-      this.speakFallbackWebSpeech(clean, lang, rate);
-      return;
-    }
+    // Ưu tiên 1: Phát giọng đọc Neural MP3 qua /api/tts (KHÔNG tắt vĩnh viễn khi gặp lỗi autoplay trước tương tác)
     try {
       const url = `./api/tts?lang=${shortLang}&text=${encodeURIComponent(clean)}`;
       const audio = new Audio(url);
@@ -114,14 +110,12 @@ class SoundManager {
       const playPromise = audio.play();
       if (playPromise && typeof playPromise.catch === 'function') {
         playPromise.catch(() => {
-          this.useLocalTtsProxy = false;
           if (this.currentAudio === audio) {
             this.speakFallbackWebSpeech(clean, lang, rate);
           }
         });
       }
       audio.onerror = () => {
-        this.useLocalTtsProxy = false;
         if (this.currentAudio === audio) {
           this.speakFallbackWebSpeech(clean, lang, rate);
         }
