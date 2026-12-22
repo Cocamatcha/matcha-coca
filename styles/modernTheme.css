@@ -1712,3 +1712,205 @@ html, body {
     grid-template-columns: 1fr !important;
   }
 }
+
+/* ==================== HÌNH VẼ TOÁN HỌC SVG + BẢNG NHÁP THẢ NỔI + TAB BÙ LỖ HỔNG ==================== */
+.remedial-tab-badge {
+  display: inline-block;
+  background: #FEF3C7;
+  color: #B45309;
+  font-size: 0.74rem;
+  font-weight: 900;
+  padding: 2px 7px;
+  border-radius: 999px;
+  margin-left: 4px;
+}
+.math-diagram-box {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background: #F8FAFC;
+  border: 2px dashed #CBD5E1;
+  border-radius: 18px;
+  padding: 12px;
+  margin: 12px 0;
+}
+.math-svg {
+  width: 100%;
+  max-width: 380px;
+  height: auto;
+  display: block;
+}
+.math-svg-clock {
+  width: 156px;
+  height: 156px;
+  display: block;
+}
+.clock-period-pill {
+  margin-top: 6px;
+  background: #FEF3C7;
+  color: #92400E;
+  font-weight: 900;
+  font-size: 0.85rem;
+  padding: 4px 12px;
+  border-radius: 999px;
+}
+.mini-cal-card {
+  background: #FFFFFF;
+  border: 2px solid #93C5FD;
+  border-radius: 14px;
+  overflow: hidden;
+  width: 100%;
+  max-width: 420px;
+}
+.mini-cal-head {
+  background: #2563EB;
+  color: #FFFFFF;
+  font-weight: 900;
+  font-size: 0.85rem;
+  padding: 6px 12px;
+  text-align: center;
+}
+.mini-cal-body {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  padding: 12px;
+}
+.mini-cal-badge {
+  background: #EFF6FF;
+  color: #1E3A8A;
+  padding: 6px 12px;
+  border-radius: 10px;
+  font-size: 0.88rem;
+  font-weight: 700;
+}
+.mini-cal-badge.target {
+  background: #FFF7ED;
+  color: #C2410C;
+}
+
+/* Bảng Nháp Thả Nổi (Icon 3D đất sét) */
+.scratchpad-fab {
+  position: fixed;
+  left: 16px;
+  bottom: 20px;
+  z-index: 96;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: linear-gradient(135deg, #FEF3C7, #FDE68A);
+  color: #78350F;
+  border: 2px solid #F59E0B;
+  border-bottom: 4px solid #D97706;
+  border-radius: 999px;
+  padding: 8px 16px 8px 10px;
+  min-height: 48px;
+  font-family: inherit;
+  font-weight: 900;
+  font-size: 0.9rem;
+  box-shadow: 0 10px 24px rgba(217, 119, 6, 0.28);
+  cursor: pointer;
+  transition: transform 0.15s ease;
+}
+.scratchpad-fab:hover {
+  transform: translateY(-2px);
+}
+.scratchpad-fab.hidden,
+.scratchpad-panel.hidden {
+  display: none;
+}
+.scratchpad-panel {
+  position: fixed;
+  left: 16px;
+  bottom: 78px;
+  z-index: 150;
+  width: min(540px, calc(100vw - 24px));
+  background: #FFFFFF;
+  border: 2px solid #F59E0B;
+  border-radius: 22px;
+  box-shadow: 0 24px 55px rgba(15, 23, 42, 0.22);
+  overflow: hidden;
+}
+.sp-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 14px;
+  background: linear-gradient(135deg, #FFFBEB, #FEF3C7);
+  border-bottom: 1px solid #FDE68A;
+  cursor: move;
+  user-select: none;
+  font-size: 0.9rem;
+  color: #78350F;
+}
+.sp-close-btn {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  border: none;
+  background: #FEE2E2;
+  color: #DC2626;
+  font-weight: 900;
+  cursor: pointer;
+}
+.sp-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 8px 12px;
+  background: #F8FAFC;
+  border-bottom: 1px solid #E2E8F0;
+}
+.sp-colors, .sp-tools {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.sp-color {
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  border: 3px solid transparent;
+  cursor: pointer;
+}
+.sp-color.active {
+  border-color: #F59E0B;
+  transform: scale(1.15);
+}
+.sp-tool-btn {
+  width: 36px;
+  height: 34px;
+  border-radius: 10px;
+  border: 2px solid #E2E8F0;
+  background: #FFFFFF;
+  font-size: 1rem;
+  cursor: pointer;
+}
+.sp-tool-btn.active {
+  border-color: #2563EB;
+  background: #EFF6FF;
+}
+.sp-canvas-wrap {
+  padding: 8px;
+  background: #F1F5F9;
+}
+#sp-canvas {
+  width: 100%;
+  height: auto;
+  display: block;
+  border-radius: 12px;
+  border: 1px solid #CBD5E1;
+  touch-action: none;
+  cursor: crosshair;
+}
+.sp-foot-hint {
+  padding: 6px 12px 10px;
+  font-size: 0.78rem;
+  color: #64748B;
+  font-weight: 700;
+  text-align: center;
+}

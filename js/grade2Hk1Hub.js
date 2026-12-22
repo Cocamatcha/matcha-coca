@@ -1,8 +1,59 @@
 // Trung tâm Ôn thi Cuối Học Kì 1 – Lớp 2 (Toán • Tiếng Việt • Tiếng Anh)
 import { grade2Hk1Data } from './data/grade2Hk1.js';
 import { sound } from './audio.js';
-import { recordLessonCompletion } from './storage.js';
+import { recordLessonCompletion, getActiveProfileId } from './storage.js';
 import { renderClayVisual } from './clayIcons.js';
+import { renderMathDiagram } from './mathDiagrams.js';
+import { setScratchpadVisible } from './scratchpad.js';
+
+let remedialCache = null;
+async function loadRemedialData() {
+  if (remedialCache) return remedialCache;
+  const res = await fetch('./data/math_grade2_remedial.json', { cache: 'no-cache' });
+  if (!res.ok) throw new Error(`HTTP ${res.status}`);
+  remedialCache = await res.json();
+  return remedialCache;
+}
+
+function getRemedialStorageKey() {
+  return `matcha_coca_math_remedial_${getActiveProfileId()}_v1`;
+}
+function loadRemedialProgress() {
+  try {
+    const raw = localStorage.getItem(getRemedialStorageKey());
+    if (raw) {
+      const p = JSON.parse(raw);
+      return {
+        correctIds: Array.isArray(p.correctIds) ? p.correctIds : [],
+        attempts: Number(p.attempts || 0),
+        lastAt: p.lastAt || null
+      };
+    }
+  } catch (e) {}
+  return { correctIds: [], attempts: 0, lastAt: null };
+}
+function saveRemedialProgress(prog) {
+  try {
+    localStorage.setItem(getRemedialStorageKey(), JSON.stringify(prog));
+  } catch (e) {}
+}
+
+function inferExamDiagram(prompt) {
+  const p = String(prompt || '').toLowerCase();
+  if (p.includes('5 cm, 4 cm và 6 cm')) {
+    return { kind: 'polyline', points: ['A', 'B', 'C', 'D'], labels: ['5 cm', '4 cm', '6 cm'] };
+  }
+  if (p.includes('8 giờ 30 phút')) {
+    return { kind: 'clock', hour: 8, minute: 30, period: '8 giờ 30 phút' };
+  }
+  if (p.includes('21 giờ')) {
+    return { kind: 'clock', hour: 9, minute: 0, period: '21 giờ (Buổi tối)' };
+  }
+  if (p.includes('90 cm') && p.includes('35 cm')) {
+    return { kind: 'rope-cut', total: '90 cm', cut: '35 cm', remain: '? cm' };
+  }
+  return null;
+}
 
 export function renderGrade2Hk1Hub(container, { onBack, onStarsChange }) {
   let activeSubject = 'math'; // 'math' | 'viet' | 'english'
@@ -17,6 +68,7 @@ export function renderGrade2Hk1Hub(container, { onBack, onStarsChange }) {
 
   function renderMain() {
     clearTimer();
+    setScratchpadVisible(true);
     container.innerHTML = `
       <div class="hk1-root">
         <div class="view-header">
@@ -29,7 +81,7 @@ export function renderGrade2Hk1Hub(container, { onBack, onStarsChange }) {
             <div class="hk1-kicker">🎯 BỘ ĐỀ ÔN THI CHÍNH THỨC • LỚP 2</div>
             <h1>${grade2Hk1Data.meta.title}</h1>
             <p>📅 <strong>Lịch thi của bé:</strong> 🇬🇧 Tiếng Anh <strong>28/12/2026</strong> • 🧮 Toán &amp; 📖 Tiếng Việt <strong>06/01/2027</strong></p>
-            <p style="margin-top:4px; opacity:0.92;">Tổng hợp chuẩn kiến thức 3 môn chính: <strong>6 Đề Toán</strong> • <strong>6 Đề Tiếng Việt</strong> • <strong>Đề cương Tiếng Anh (Unit 1–8)</strong></p>
+            <p style="margin-top:4px; opacity:0.92;">Tổng hợp chuẩn kiến thức 3 môn chính: <strong>6 Đề Toán</strong> • <strong>6 Đề Tiếng Việt</strong> • <strong>Đề cương Tiếng Anh (Unit 1–8)</strong> • <strong>Bù lỗ hổng Toán (30 câu)</strong></p>
           </div>
         </section>
 
@@ -37,6 +89,7 @@ export function renderGrade2Hk1Hub(container, { onBack, onStarsChange }) {
           <button class="hk1-tab ${activeSubject === 'math' ? 'active' : ''}" data-sub="math">🧮 Toán (6 Đề)</button>
           <button class="hk1-tab ${activeSubject === 'viet' ? 'active' : ''}" data-sub="viet">📖 Tiếng Việt (6 Đề)</button>
           <button class="hk1-tab ${activeSubject === 'english' ? 'active' : ''}" data-sub="english">🇬🇧 Tiếng Anh (Đề cương U1–8)</button>
+          <button class="hk1-tab ${activeSubject === 'remedial' ? 'active' : ''}" data-sub="remedial">🩺 Bù lỗ hổng Toán <span class="remedial-tab-badge">30 câu</span></button>
         </div>
 
         <div id="hk1-body"></div>
@@ -45,6 +98,7 @@ export function renderGrade2Hk1Hub(container, { onBack, onStarsChange }) {
 
     container.querySelector('#hk1-back').onclick = () => {
       clearTimer();
+      setScratchpadVisible(false);
       sound.playClick();
       if (onBack) onBack();
     };
@@ -61,6 +115,7 @@ export function renderGrade2Hk1Hub(container, { onBack, onStarsChange }) {
     const body = container.querySelector('#hk1-body');
     if (activeSubject === 'math') renderMathList(body);
     else if (activeSubject === 'viet') renderVietList(body);
+    else if (activeSubject === 'remedial') renderMathRemedial(body);
     else renderEnglishOutline(body);
   }
 
@@ -116,6 +171,7 @@ export function renderGrade2Hk1Hub(container, { onBack, onStarsChange }) {
             ${exam.mcQuestions.map((q, qi) => `
               <div class="hk1-q-card">
                 <div class="hk1-q-prompt"><strong>Câu ${qi + 1}.</strong> ${q.prompt}</div>
+                ${renderMathDiagram(q.diagram || inferExamDiagram(q.prompt))}
                 <div class="hk1-opt-grid">
                   ${q.options.map((op, oi) => {
                     let cls = 'hk1-opt-btn';
@@ -593,6 +649,207 @@ export function renderGrade2Hk1Hub(container, { onBack, onStarsChange }) {
       renderInner();
     }
     draw();
+  }
+
+  // ===================== 4. TAB "BÙ LỖ HỔNG TOÁN" (30 CÂU • ĐỀ 8, ĐỀ 12, TUẦN 15) =====================
+  async function renderMathRemedial(body) {
+    body.innerHTML = `<div class="hk1-paper"><p style="font-weight:700; color:#64748B;">⏳ Đang nạp 30 câu Bù lỗ hổng Toán...</p></div>`;
+    let data;
+    try {
+      data = await loadRemedialData();
+    } catch (err) {
+      body.innerHTML = `<div class="hk1-paper"><p style="color:#DC2626; font-weight:800;">⚠️ Không tải được data/math_grade2_remedial.json (${err.message})</p></div>`;
+      return;
+    }
+
+    const groups = data.groups || [];
+    let selectedGroupId = 'all';
+    let qIdx = 0;
+    let showHint = false;
+    let answered = false;
+
+    function getPool() {
+      if (selectedGroupId === 'all') {
+        return groups.flatMap(g => (g.questions || []).map(q => ({ ...q, groupTitle: g.title, groupTip: g.tip })));
+      }
+      const g = groups.find(x => x.id === selectedGroupId) || groups[0];
+      return (g.questions || []).map(q => ({ ...q, groupTitle: g.title, groupTip: g.tip }));
+    }
+
+    function drawRemedial() {
+      const prog = loadRemedialProgress();
+      const pool = getPool();
+      const totalAll = groups.reduce((s, g) => s + (g.questions || []).length, 0);
+      if (qIdx >= pool.length) qIdx = 0;
+      const q = pool[qIdx];
+      answered = false;
+      showHint = false;
+
+      const lastDateStr = prog.lastAt
+        ? new Date(prog.lastAt).toLocaleString('vi-VN', { hour: '2-digit', minute: '2-digit', day: '2-digit', month: '2-digit' })
+        : 'Chưa làm';
+
+      body.innerHTML = `
+        <div class="hk1-paper">
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:12px;">
+            <div>
+              <h2 class="hk1-paper-title" style="margin:0;">🩺 Bù Lỗ Hổng Toán Lớp 2 (Đề 8 • Đề 12 • Tuần 15)</h2>
+              <p style="font-size:0.86rem; color:#64748B; font-weight:700; margin-top:4px;">
+                Đã làm đúng: <strong style="color:#059669;">${prog.correctIds.length}/${totalAll}</strong> câu • Lần gần nhất: <strong>${lastDateStr}</strong> • Mở nút <strong>Bảng nháp</strong> góc trái dưới để đặt tính!
+              </p>
+            </div>
+            <button class="btn-secondary" id="rem-reset" style="padding:7px 12px; font-size:0.82rem;">🔄 Làm lại tiến độ</button>
+          </div>
+
+          <div class="char-filter-bar" style="margin-bottom:16px;">
+            <button class="char-filter-btn ${selectedGroupId === 'all' ? 'active' : ''}" data-gid="all">Tất cả (${totalAll})</button>
+            ${groups.map((g, gi) => `
+              <button class="char-filter-btn ${selectedGroupId === g.id ? 'active' : ''}" data-gid="${g.id}">
+                Dạng ${gi + 1} (${(g.questions || []).length})
+              </button>
+            `).join('')}
+          </div>
+
+          <div class="hk1-q-card">
+            <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:10px;">
+              <span class="wb-char-pill" style="background:#EFF6FF; color:#1D4ED8;">${q.groupTitle}</span>
+              <span style="font-weight:900; color:#475569; font-size:0.88rem;">
+                Câu ${qIdx + 1}/${pool.length} ${prog.correctIds.includes(q.id) ? '✅ Đã đúng' : ''}
+              </span>
+            </div>
+
+            <div class="prompt-row" style="margin-bottom:10px;">
+              <button class="btn-speak" id="rem-speak" title="Nghe đọc câu hỏi">🔊</button>
+              <div class="hk1-q-prompt" style="margin:0; font-size:1.12rem;">${q.prompt}</div>
+            </div>
+
+            ${renderMathDiagram(q.diagram)}
+
+            <div style="margin:10px 0 14px;">
+              <button class="btn-secondary" id="rem-hint-btn" style="padding:7px 14px; font-size:0.88rem;">💡 Xem Gợi ý làm bài</button>
+              <div id="rem-hint-box" class="hidden" style="margin-top:8px; padding:10px 14px; background:#FFFBEB; border:2px solid #FDE68A; border-radius:14px; color:#92400E; font-weight:700; font-size:0.9rem;">
+                💡 <strong>Mẹo nhanh:</strong> ${q.groupTip}
+              </div>
+            </div>
+
+            ${q.type === 'fill' ? `
+              <div style="display:flex; gap:10px; flex-wrap:wrap; margin:12px 0;">
+                <input type="text" id="rem-fill-in" class="form-input" placeholder="Nhập kết quả..." style="flex:1; min-width:180px; font-size:1.15rem; font-weight:800;" autocomplete="off" />
+                <button class="btn-primary en-touch-btn" id="rem-fill-check">Kiểm tra ✓</button>
+              </div>
+            ` : `
+              <div class="hk1-opt-grid">
+                ${(q.options || []).map((opt, oi) => `
+                  <button class="hk1-opt-btn rem-opt-btn" style="min-height:52px; font-size:1.02rem;" data-val="${String(opt).replace(/"/g, '&quot;')}">
+                    <strong>${['A', 'B', 'C', 'D'][oi] || oi + 1}.</strong> ${opt}
+                  </button>
+                `).join('')}
+              </div>
+            `}
+
+            <div class="feedback-banner hidden" id="rem-fb" style="margin-top:14px;"></div>
+
+            <div style="display:flex; justify-content:space-between; gap:10px; margin-top:16px;">
+              <button class="btn-secondary" id="rem-prev" ${qIdx === 0 ? 'disabled' : ''}>← Câu trước</button>
+              <button class="btn-primary" id="rem-next">${qIdx + 1 < pool.length ? 'Câu tiếp theo →' : 'Quay về câu 1 ↻'}</button>
+            </div>
+          </div>
+        </div>
+      `;
+
+      body.querySelectorAll('[data-gid]').forEach(btn => {
+        btn.onclick = () => {
+          sound.playClick();
+          selectedGroupId = btn.dataset.gid;
+          qIdx = 0;
+          drawRemedial();
+        };
+      });
+
+      body.querySelector('#rem-reset').onclick = () => {
+        if (confirm('Đặt lại tiến độ Bù lỗ hổng Toán của bé hiện tại?')) {
+          saveRemedialProgress({ correctIds: [], attempts: 0, lastAt: null });
+          qIdx = 0;
+          drawRemedial();
+        }
+      };
+
+      body.querySelector('#rem-speak').onclick = () => sound.speak(q.prompt, 'vi-VN');
+      body.querySelector('#rem-hint-btn').onclick = () => {
+        sound.playClick();
+        showHint = !showHint;
+        body.querySelector('#rem-hint-box').classList.toggle('hidden', !showHint);
+      };
+
+      const fb = body.querySelector('#rem-fb');
+      function markResult(isRight) {
+        answered = true;
+        const p = loadRemedialProgress();
+        p.attempts = (p.attempts || 0) + 1;
+        p.lastAt = new Date().toISOString();
+        if (isRight) {
+          sound.playCorrect();
+          if (!p.correctIds.includes(q.id)) p.correctIds.push(q.id);
+          if (p.correctIds.length >= totalAll) {
+            recordLessonCompletion('g2-math-remedial', 3, 'primary');
+            if (onStarsChange) onStarsChange();
+          }
+        } else {
+          sound.playWrong();
+        }
+        saveRemedialProgress(p);
+
+        fb.className = `feedback-banner ${isRight ? 'success' : 'info'}`;
+        fb.innerHTML = `
+          <div class="fb-text">
+            <strong>${isRight ? '🎉 Chính xác!' : `📘 Đáp án đúng: "${q.answer}" —`}</strong> ${q.explanation}
+          </div>
+        `;
+      }
+
+      if (q.type === 'fill') {
+        const inp = body.querySelector('#rem-fill-in');
+        const checkBtn = body.querySelector('#rem-fill-check');
+        const doCheck = () => {
+          if (answered) return;
+          const val = inp.value.trim().toLowerCase();
+          if (!val) return;
+          const ok = val === String(q.answer).trim().toLowerCase();
+          inp.disabled = true;
+          checkBtn.disabled = true;
+          markResult(ok);
+        };
+        checkBtn.onclick = doCheck;
+        inp.addEventListener('keydown', e => { if (e.key === 'Enter') doCheck(); });
+      } else {
+        body.querySelectorAll('.rem-opt-btn').forEach(btn => {
+          btn.onclick = () => {
+            if (answered) return;
+            const chosen = btn.dataset.val;
+            const ok = chosen === String(q.answer);
+            if (ok) btn.classList.add('right');
+            else {
+              btn.classList.add('wrong');
+              body.querySelectorAll('.rem-opt-btn').forEach(b => {
+                if (b.dataset.val === String(q.answer)) b.classList.add('right');
+              });
+            }
+            markResult(ok);
+          };
+        });
+      }
+
+      body.querySelector('#rem-prev').onclick = () => {
+        if (qIdx > 0) { sound.playClick(); qIdx--; drawRemedial(); }
+      };
+      body.querySelector('#rem-next').onclick = () => {
+        sound.playClick();
+        qIdx = (qIdx + 1) % pool.length;
+        drawRemedial();
+      };
+    }
+
+    drawRemedial();
   }
 
   renderMain();

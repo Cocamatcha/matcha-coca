@@ -1,0 +1,197 @@
+{
+  "meta": {
+    "app": "Matcha - Coca",
+    "grade": 2,
+    "semester": "HK1",
+    "module": "math_remedial",
+    "sources": ["Đề số 8", "Đề số 12", "Tuần 15"],
+    "total_questions": 30,
+    "questions_per_type": 6,
+    "deduplicated": true,
+    "version": "2026.12-remedial-30"
+  },
+  "groups": [
+    {
+      "id": "geom-segments-quads",
+      "title": "Dạng 1: Đếm đoạn thẳng & hình tứ giác",
+      "tip": "Đánh số 1, 2, 3... cho từng mảnh nhỏ rồi đếm mảnh đơn, sau đó ghép 2–3 mảnh liền nhau.",
+      "questions": [
+        {
+          "id": "g1",
+          "type": "mcq",
+          "prompt": "Trên đường thẳng có 4 điểm A, B, C, D theo thứ tự. Số đoạn thẳng tạo thành là:",
+          "diagram": { "kind": "segments", "points": ["A", "B", "C", "D"] },
+          "options": ["3", "4", "5", "6"],
+          "answer": "6",
+          "explanation": "Gồm các đoạn đơn AB, BC, CD (3 đoạn), đoạn ghép đôi AC, BD (2 đoạn) và đoạn lớn AD (1 đoạn) → tổng 6 đoạn."
+        },
+        {
+          "id": "g2",
+          "type": "mcq",
+          "prompt": "Hình chữ nhật có 1 đường chéo chia thành 2 tam giác. Tổng số tứ giác trong hình là:",
+          "diagram": { "kind": "rect-diag" },
+          "options": ["0", "1", "2", "3"],
+          "answer": "1",
+          "explanation": "Hai hình nhỏ bên trong là hình tam giác (3 cạnh). Chỉ có 1 tứ giác là chính hình chữ nhật lớn ban đầu."
+        },
+        {
+          "id": "g3",
+          "type": "fill",
+          "prompt": "Đường gấp khúc gồm 3 đoạn thẳng nối tiếp nhau có mấy đỉnh (kể cả 2 đầu mút)?",
+          "diagram": { "kind": "polyline", "points": ["A", "B", "C", "D"], "labels": ["", "", ""] },
+          "answer": "4",
+          "explanation": "3 đoạn thẳng nối tiếp nhau (AB, BC, CD) đi qua đúng 4 điểm/đỉnh: A, B, C và D."
+        },
+        {
+          "id": "g4",
+          "type": "mcq",
+          "prompt": "Quan sát các hình sau — hình nào KHÔNG phải là hình tứ giác?",
+          "diagram": { "kind": "quad-compare" },
+          "options": ["Hình vuông", "Hình chữ nhật", "Hình tam giác", "Hình thang"],
+          "answer": "Hình tam giác",
+          "explanation": "Hình tam giác chỉ có 3 cạnh, còn hình tứ giác phải có đủ 4 cạnh."
+        },
+        {
+          "id": "g5",
+          "type": "mcq",
+          "prompt": "Hai mảnh tứ giác nhỏ ghép lại thành 1 tứ giác lớn (tổng 3 hình). Nếu đếm nhầm mảnh ghép là 2 hình thì kết quả bị:",
+          "diagram": { "kind": "two-quads" },
+          "options": ["Thiếu 1", "Thừa 1", "Đúng", "Thiếu 2"],
+          "answer": "Thừa 1",
+          "explanation": "Gồm mảnh (1), mảnh (2) và mảnh ghép (1+2) là 1 hình lớn. Đếm nhầm mảnh ghép thành 2 sẽ bị thừa 1."
+        },
+        {
+          "id": "g6",
+          "type": "fill",
+          "prompt": "Trên đoạn thẳng MN lấy thêm 1 điểm P ở giữa. Tổng số đoạn thẳng là:",
+          "diagram": { "kind": "segments", "points": ["M", "P", "N"] },
+          "answer": "3",
+          "explanation": "Gồm 3 đoạn thẳng: MP, PN và MN."
+        }
+      ]
+    },
+    {
+      "id": "clock-calendar",
+      "title": "Dạng 2: Đọc giờ đồng hồ & Lịch ngày – thứ",
+      "tip": "Giờ chiều/tối = giờ kim ngắn + 12. Khoảng cách ngày chia cho 7 để tìm thứ.",
+      "questions": [
+        {
+          "id": "c1",
+          "type": "mcq",
+          "prompt": "Quan sát đồng hồ (kim ngắn chỉ 1, kim dài chỉ 12). Buổi chiều là mấy giờ?",
+          "diagram": { "kind": "clock", "hour": 1, "minute": 0, "period": "Buổi chiều" },
+          "options": ["1 giờ", "11 giờ", "13 giờ", "15 giờ"],
+          "answer": "13 giờ",
+          "explanation": "1 + 12 = 13 giờ."
+        },
+        {
+          "id": "c2",
+          "type": "mcq",
+          "prompt": "Quan sát đồng hồ (kim ngắn chỉ 9, kim dài chỉ 12). Buổi tối là mấy giờ?",
+          "diagram": { "kind": "clock", "hour": 9, "minute": 0, "period": "Buổi tối" },
+          "options": ["9 giờ", "19 giờ", "21 giờ", "22 giờ"],
+          "answer": "21 giờ",
+          "explanation": "9 + 12 = 21 giờ."
+        },
+        {
+          "id": "c3",
+          "type": "mcq",
+          "prompt": "Ngày 5 của tháng là Thứ Tư. Hỏi ngày 26 cùng tháng là thứ mấy?",
+          "diagram": { "kind": "calendar", "startDay": 5, "startWeekday": "Thứ Tư", "targetDay": 26 },
+          "options": ["Thứ Ba", "Thứ Tư", "Thứ Năm", "Thứ Sáu"],
+          "answer": "Thứ Tư",
+          "explanation": "26 - 5 = 21 ngày (đúng 3 tuần tròn: 5 → 12 → 19 → 26), nên vẫn là Thứ Tư."
+        },
+        {
+          "id": "c4",
+          "type": "mcq",
+          "prompt": "Thứ Hai tuần này là ngày 13. Thứ Tư tuần sau là ngày nào?",
+          "diagram": { "kind": "calendar", "startDay": 13, "startWeekday": "Thứ Hai", "targetLabel": "Thứ Tư tuần sau" },
+          "options": ["20", "21", "22", "23"],
+          "answer": "22",
+          "explanation": "Thứ Hai tuần sau là 13 + 7 = 20; thêm 2 ngày nữa (Thứ Ba: 21, Thứ Tư: 22) → ngày 22."
+        },
+        {
+          "id": "c5",
+          "type": "fill",
+          "prompt": "15 giờ chiều tương ứng với mấy giờ trên mặt đồng hồ 12 số?",
+          "diagram": { "kind": "clock", "hour": 3, "minute": 0, "period": "15:00 chiều" },
+          "answer": "3",
+          "explanation": "15 - 12 = 3 giờ."
+        },
+        {
+          "id": "c6",
+          "type": "mcq",
+          "prompt": "Hôm nay là Chủ nhật ngày 10. Hôm qua là:",
+          "diagram": { "kind": "calendar", "startDay": 10, "startWeekday": "Chủ nhật", "targetLabel": "Hôm qua" },
+          "options": ["Thứ Sáu ngày 9", "Thứ Bảy ngày 9", "Thứ Hai ngày 11", "Thứ Bảy ngày 11"],
+          "answer": "Thứ Bảy ngày 9",
+          "explanation": "Lùi 1 ngày từ Chủ nhật ngày 10 là Thứ Bảy ngày 9."
+        }
+      ]
+    },
+    {
+      "id": "parts-and-signs",
+      "title": "Dạng 3: Thành phần phép tính & Điền dấu",
+      "tip": "Số trừ = Số bị trừ - Hiệu. Khi điền 2 dấu, thử tính từng bước từ trái sang phải.",
+      "questions": [
+        { "id": "p1", "type": "mcq", "prompt": "Số bị trừ là 84, hiệu là 39. Số trừ là:", "options": ["45", "55", "123", "43"], "answer": "45", "explanation": "Số trừ = 84 - 39 = 45." },
+        { "id": "p2", "type": "mcq", "prompt": "Tổng hai số là 72, một số hạng là 28. Số hạng kia là:", "options": ["44", "54", "100", "46"], "answer": "44", "explanation": "Số hạng kia = 72 - 28 = 44." },
+        { "id": "p3", "type": "mcq", "prompt": "Điền dấu thích hợp: 40 ... 15 ... 10 = 35", "options": ["- và -", "+ và -", "- và +", "+ và +"], "answer": "- và +", "explanation": "Tính từ trái sang phải: 40 - 15 = 25; 25 + 10 = 35." },
+        { "id": "p4", "type": "fill", "prompt": "Tìm x biết: 100 - x = 27", "answer": "73", "explanation": "x = 100 - 27 = 73." },
+        { "id": "p5", "type": "mcq", "prompt": "Trong phép trừ 91 - 36 = 55, số 36 gọi là:", "options": ["Số bị trừ", "Số trừ", "Hiệu", "Tổng"], "answer": "Số trừ", "explanation": "36 đứng sau dấu trừ nên gọi là Số trừ." },
+        { "id": "p6", "type": "mcq", "prompt": "Hiệu của số nhỏ nhất có 3 chữ số và 19 là:", "options": ["71", "81", "91", "119"], "answer": "81", "explanation": "Số nhỏ nhất có 3 chữ số là 100 → 100 - 19 = 81." }
+      ]
+    },
+    {
+      "id": "word-problems",
+      "title": "Dạng 4: Toán có lời văn & Quy đổi chục/đơn vị",
+      "tip": "Đổi 'chục' ra số (3 chục = 30) trước khi tính để tránh nhầm lẫn.",
+      "questions": [
+        { "id": "w1", "type": "mcq", "prompt": "Rổ có 6 chục quả cam, đã bán 2 chục quả. Còn lại bao nhiêu quả?", "options": ["4 quả", "40 quả", "80 quả", "20 quả"], "answer": "40 quả", "explanation": "6 chục = 60, 2 chục = 20 → 60 - 20 = 40 quả." },
+        { "id": "w2", "type": "mcq", "prompt": "Chị 16 tuổi, em kém chị 7 tuổi. Em bao nhiêu tuổi?", "options": ["23 tuổi", "9 tuổi", "11 tuổi", "8 tuổi"], "answer": "9 tuổi", "explanation": "16 - 7 = 9 tuổi." },
+        { "id": "w3", "type": "fill", "prompt": "Thùng lớn có 45 lít nước, thùng nhỏ ít hơn 18 lít. Thùng nhỏ có ... lít?", "answer": "27", "explanation": "45 - 18 = 27 lít." },
+        { "id": "w4", "type": "mcq", "prompt": "Lớp 2A có 38 bạn, chuyển đến thêm 4 bạn. Lớp có tất cả:", "options": ["34 bạn", "42 bạn", "41 bạn", "78 bạn"], "answer": "42 bạn", "explanation": "38 + 4 = 42 bạn." },
+        { "id": "w5", "type": "mcq", "prompt": "Bể cá có 25 con cá vàng và 15 con cá bảy màu. Tổng số cá là:", "options": ["10 con", "30 con", "40 con", "50 con"], "answer": "40 con", "explanation": "25 + 15 = 40 con." },
+        { "id": "w6", "type": "fill", "prompt": "Lan đọc được 29 trang sách, Minh đọc nhiều hơn Lan 13 trang. Minh đọc được ... trang?", "answer": "42", "explanation": "29 + 13 = 42 trang." }
+      ]
+    },
+    {
+      "id": "length-polyline",
+      "title": "Dạng 5: Độ dài dm – cm & Đường gấp khúc",
+      "tip": "Đưa về cùng đơn vị (cm hoặc dm) rồi mới cộng/trừ.",
+      "questions": [
+        { "id": "l1", "type": "mcq", "prompt": "7 dm + 18 dm - 9 dm bằng:", "options": ["16 dm", "25 dm", "34 dm", "14 dm"], "answer": "16 dm", "explanation": "7 + 18 = 25; 25 - 9 = 16 dm." },
+        {
+          "id": "l2",
+          "type": "mcq",
+          "prompt": "Đường gấp khúc ABCD có 3 đoạn: 25 cm, 15 cm, 30 cm. Độ dài là:",
+          "diagram": { "kind": "polyline", "points": ["A", "B", "C", "D"], "labels": ["25 cm", "15 cm", "30 cm"] },
+          "options": ["60 cm", "70 cm", "80 cm", "55 cm"],
+          "answer": "70 cm",
+          "explanation": "25 + 15 + 30 = 70 cm."
+        },
+        { "id": "l3", "type": "fill", "prompt": "6 dm = ... cm", "answer": "60", "explanation": "1 dm = 10 cm nên 6 dm = 60 cm." },
+        {
+          "id": "l4",
+          "type": "mcq",
+          "prompt": "Sợi dây dài 1 m (100 cm), cắt đi 35 cm. Phần còn lại dài:",
+          "diagram": { "kind": "rope-cut", "total": "1 m (100 cm)", "cut": "35 cm", "remain": "? cm" },
+          "options": ["65 cm", "75 cm", "55 cm", "135 cm"],
+          "answer": "65 cm",
+          "explanation": "100 - 35 = 65 cm."
+        },
+        {
+          "id": "l5",
+          "type": "mcq",
+          "prompt": "Đoạn AB dài 3 dm, đoạn BC dài 24 cm. Tổng độ dài đường gấp khúc ABC là:",
+          "diagram": { "kind": "polyline", "points": ["A", "B", "C"], "labels": ["3 dm", "24 cm"] },
+          "options": ["27 cm", "54 cm", "54 dm", "6 cm"],
+          "answer": "54 cm",
+          "explanation": "Đổi 3 dm = 30 cm → 30 + 24 = 54 cm."
+        },
+        { "id": "l6", "type": "fill", "prompt": "90 cm = ... dm", "answer": "9", "explanation": "90 : 10 = 9 dm." }
+      ]
+    }
+  ]
+}
