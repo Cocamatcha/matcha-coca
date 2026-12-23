@@ -4,8 +4,16 @@
     "curriculum": "Tiếng Anh 3 · Global Success · Tập 1",
     "source_url": "https://alicegs3demo.netlify.app/",
     "target_profiles": [
-      { "name": "Coca", "age": 4, "level": "preschool_home" },
-      { "name": "Matcha", "age": 7, "level": "grade_3_home" }
+      {
+        "name": "Coca",
+        "age": 4,
+        "level": "preschool_home"
+      },
+      {
+        "name": "Matcha",
+        "age": 7,
+        "level": "grade_3_home"
+      }
     ],
     "homeroom_teacher": "Mẹ Nấm",
     "sprite_sheets": [
@@ -29,16 +37,98 @@
       "title_en": "Numbers",
       "title_vi": "Số đếm",
       "icon": "🔢",
-      "sample_sentences": [],
+      "sample_sentences": [
+
+      ],
       "vocab": [
-        { "id": "u0_w0", "en": "one", "ipa": "/wʌn/", "vi": "số một (1)", "media": { "type": "emoji_or_text", "value": "1" } },
-        { "id": "u0_w1", "en": "two", "ipa": "/tuː/", "vi": "số hai (2)", "media": { "type": "emoji_or_text", "value": "2" } },
-        { "id": "u0_w2", "en": "three", "ipa": "/θriː/", "vi": "số ba (3)", "media": { "type": "emoji_or_text", "value": "3" } },
-        { "id": "u0_w3", "en": "four", "ipa": "/fɔː(r)/", "vi": "số bốn (4)", "media": { "type": "emoji_or_text", "value": "4" } },
-        { "id": "u0_w4", "en": "five", "ipa": "/faɪv/", "vi": "số năm (5)", "media": { "type": "emoji_or_text", "value": "5" } },
-        { "id": "u0_w5", "en": "six", "ipa": "/sɪks/", "vi": "số sáu (6)", "media": { "type": "emoji_or_text", "value": "6" } },
-        { "id": "u0_w6", "en": "seven", "ipa": "/ˈsevn/", "vi": "số bảy (7)", "media": { "type": "emoji_or_text", "value": "7" } },
-        { "id": "u0_w7", "en": "eight", "ipa": "/eɪt/", "vi": "số tám (8)", "media": { "type": "emoji_or_text", "value": "8" } }
+        {
+          "id": "u0_w0",
+          "en": "one",
+          "ipa": "/wʌn/",
+          "vi": "số một (1)",
+          "media": {
+            "type": "emoji_or_text",
+            "value": "1"
+          },
+          "read": "uăn"
+        },
+        {
+          "id": "u0_w1",
+          "en": "two",
+          "ipa": "/tuː/",
+          "vi": "số hai (2)",
+          "media": {
+            "type": "emoji_or_text",
+            "value": "2"
+          },
+          "read": "tu"
+        },
+        {
+          "id": "u0_w2",
+          "en": "three",
+          "ipa": "/θriː/",
+          "vi": "số ba (3)",
+          "media": {
+            "type": "emoji_or_text",
+            "value": "3"
+          },
+          "read": "thri"
+        },
+        {
+          "id": "u0_w3",
+          "en": "four",
+          "ipa": "/fɔː(r)/",
+          "vi": "số bốn (4)",
+          "media": {
+            "type": "emoji_or_text",
+            "value": "4"
+          },
+          "read": "pho"
+        },
+        {
+          "id": "u0_w4",
+          "en": "five",
+          "ipa": "/faɪv/",
+          "vi": "số năm (5)",
+          "media": {
+            "type": "emoji_or_text",
+            "value": "5"
+          },
+          "read": "phai-v"
+        },
+        {
+          "id": "u0_w5",
+          "en": "six",
+          "ipa": "/sɪks/",
+          "vi": "số sáu (6)",
+          "media": {
+            "type": "emoji_or_text",
+            "value": "6"
+          },
+          "read": "xíc-x"
+        },
+        {
+          "id": "u0_w6",
+          "en": "seven",
+          "ipa": "/ˈsevn/",
+          "vi": "số bảy (7)",
+          "media": {
+            "type": "emoji_or_text",
+            "value": "7"
+          },
+          "read": "xe-vần"
+        },
+        {
+          "id": "u0_w7",
+          "en": "eight",
+          "ipa": "/eɪt/",
+          "vi": "số tám (8)",
+          "media": {
+            "type": "emoji_or_text",
+            "value": "8"
+          },
+          "read": "ây-t"
+        }
       ]
     },
     {
@@ -48,17 +138,165 @@
       "title_en": "Hello",
       "title_vi": "Chào hỏi",
       "icon": "👋",
-      "sample_sentences": ["Hello. I’m Mai.", "How are you?", "Fine, thank you."],
+      "sample_sentences": [
+        "Hello. I’m Mai.",
+        "How are you?",
+        "Fine, thank you."
+      ],
       "vocab": [
-        { "id": "u1_w0", "en": "bye", "ipa": "/baɪ/", "vi": "chào tạm biệt", "media": { "type": "sprite", "sheet": "images/art-4.png", "index": 0, "cols": 4, "rows": 4, "x": 0, "y": 0, "fallback": "👋" } },
-        { "id": "u1_w1", "en": "fine", "ipa": "/faɪn/", "vi": "khoẻ, tốt", "media": { "type": "sprite", "sheet": "images/art-4.png", "index": 1, "cols": 4, "rows": 4, "x": 1, "y": 0, "fallback": "👍" } },
-        { "id": "u1_w2", "en": "goodbye", "ipa": "/ˌgʊdˈbaɪ/", "vi": "chào tạm biệt", "media": { "type": "sprite", "sheet": "images/art-4.png", "index": 0, "cols": 4, "rows": 4, "x": 0, "y": 0, "fallback": "🙋" } },
-        { "id": "u1_w3", "en": "hello", "ipa": "/həˈləʊ/", "vi": "xin chào", "media": { "type": "sprite", "sheet": "images/art-4.png", "index": 2, "cols": 4, "rows": 4, "x": 2, "y": 0, "fallback": "👋" } },
-        { "id": "u1_w4", "en": "hi", "ipa": "/haɪ/", "vi": "xin chào", "media": { "type": "sprite", "sheet": "images/art-4.png", "index": 2, "cols": 4, "rows": 4, "x": 2, "y": 0, "fallback": "👋" } },
-        { "id": "u1_w5", "en": "how", "ipa": "/haʊ/", "vi": "như thế nào", "media": { "type": "sprite", "sheet": "images/art-4.png", "index": 3, "cols": 4, "rows": 4, "x": 3, "y": 0, "fallback": "❓" } },
-        { "id": "u1_w6", "en": "I", "ipa": "/aɪ/", "vi": "tôi", "media": { "type": "sprite", "sheet": "images/art-4.png", "index": 4, "cols": 4, "rows": 4, "x": 0, "y": 1, "fallback": "🧒" } },
-        { "id": "u1_w7", "en": "thank you", "ipa": "/ˈθæŋk juː/", "vi": "cảm ơn", "media": { "type": "sprite", "sheet": "images/art-4.png", "index": 5, "cols": 4, "rows": 4, "x": 1, "y": 1, "fallback": "🙏" } },
-        { "id": "u1_w8", "en": "you", "ipa": "/ju/", "vi": "bạn, các bạn", "media": { "type": "sprite", "sheet": "images/art-4.png", "index": 6, "cols": 4, "rows": 4, "x": 2, "y": 1, "fallback": "👉" } }
+        {
+          "id": "u1_w0",
+          "en": "bye",
+          "ipa": "/baɪ/",
+          "vi": "chào tạm biệt",
+          "media": {
+            "type": "sprite",
+            "sheet": "images/art-4.png",
+            "index": 0,
+            "cols": 4,
+            "rows": 4,
+            "x": 0,
+            "y": 0,
+            "fallback": "👋"
+          },
+          "read": "bai"
+        },
+        {
+          "id": "u1_w1",
+          "en": "fine",
+          "ipa": "/faɪn/",
+          "vi": "khoẻ, tốt",
+          "media": {
+            "type": "sprite",
+            "sheet": "images/art-4.png",
+            "index": 1,
+            "cols": 4,
+            "rows": 4,
+            "x": 1,
+            "y": 0,
+            "fallback": "👍"
+          },
+          "read": "phai-n"
+        },
+        {
+          "id": "u1_w2",
+          "en": "goodbye",
+          "ipa": "/ˌgʊdˈbaɪ/",
+          "vi": "chào tạm biệt",
+          "media": {
+            "type": "sprite",
+            "sheet": "images/art-4.png",
+            "index": 0,
+            "cols": 4,
+            "rows": 4,
+            "x": 0,
+            "y": 0,
+            "fallback": "🙋"
+          },
+          "read": "gút-bai"
+        },
+        {
+          "id": "u1_w3",
+          "en": "hello",
+          "ipa": "/həˈləʊ/",
+          "vi": "xin chào",
+          "media": {
+            "type": "sprite",
+            "sheet": "images/art-4.png",
+            "index": 2,
+            "cols": 4,
+            "rows": 4,
+            "x": 2,
+            "y": 0,
+            "fallback": "👋"
+          },
+          "read": "hơ-lâu"
+        },
+        {
+          "id": "u1_w4",
+          "en": "hi",
+          "ipa": "/haɪ/",
+          "vi": "xin chào",
+          "media": {
+            "type": "sprite",
+            "sheet": "images/art-4.png",
+            "index": 2,
+            "cols": 4,
+            "rows": 4,
+            "x": 2,
+            "y": 0,
+            "fallback": "👋"
+          },
+          "read": "hai"
+        },
+        {
+          "id": "u1_w5",
+          "en": "how",
+          "ipa": "/haʊ/",
+          "vi": "như thế nào",
+          "media": {
+            "type": "sprite",
+            "sheet": "images/art-4.png",
+            "index": 3,
+            "cols": 4,
+            "rows": 4,
+            "x": 3,
+            "y": 0,
+            "fallback": "❓"
+          },
+          "read": "hao"
+        },
+        {
+          "id": "u1_w6",
+          "en": "I",
+          "ipa": "/aɪ/",
+          "vi": "tôi",
+          "media": {
+            "type": "sprite",
+            "sheet": "images/art-4.png",
+            "index": 4,
+            "cols": 4,
+            "rows": 4,
+            "x": 0,
+            "y": 1,
+            "fallback": "🧒"
+          },
+          "read": "ai"
+        },
+        {
+          "id": "u1_w7",
+          "en": "thank you",
+          "ipa": "/ˈθæŋk juː/",
+          "vi": "cảm ơn",
+          "media": {
+            "type": "sprite",
+            "sheet": "images/art-4.png",
+            "index": 5,
+            "cols": 4,
+            "rows": 4,
+            "x": 1,
+            "y": 1,
+            "fallback": "🙏"
+          },
+          "read": "thenk diu"
+        },
+        {
+          "id": "u1_w8",
+          "en": "you",
+          "ipa": "/ju/",
+          "vi": "bạn, các bạn",
+          "media": {
+            "type": "sprite",
+            "sheet": "images/art-4.png",
+            "index": 6,
+            "cols": 4,
+            "rows": 4,
+            "x": 2,
+            "y": 1,
+            "fallback": "👉"
+          },
+          "read": "diu"
+        }
       ]
     },
     {
@@ -68,13 +306,98 @@
       "title_en": "Our names",
       "title_vi": "Tên của em",
       "icon": "🏷️",
-      "sample_sentences": ["What’s your name?", "My name’s Ben.", "How old are you?", "I’m eight years old."],
+      "sample_sentences": [
+        "What’s your name?",
+        "My name’s Ben.",
+        "How old are you?",
+        "I’m eight years old."
+      ],
       "vocab": [
-        { "id": "u2_w0", "en": "my", "ipa": "/maɪ/", "vi": "của tôi", "media": { "type": "sprite", "sheet": "images/art-4.png", "index": 7, "cols": 4, "rows": 4, "x": 3, "y": 1, "fallback": "❤️" } },
-        { "id": "u2_w1", "en": "name", "ipa": "/neɪm/", "vi": "tên", "media": { "type": "sprite", "sheet": "images/art-4.png", "index": 8, "cols": 4, "rows": 4, "x": 0, "y": 2, "fallback": "🏷️" } },
-        { "id": "u2_w2", "en": "old", "ipa": "/əʊld/", "vi": "già", "media": { "type": "sprite", "sheet": "images/art-4.png", "index": 9, "cols": 4, "rows": 4, "x": 1, "y": 2, "fallback": "🎂" } },
-        { "id": "u2_w3", "en": "what", "ipa": "/wɒt/", "vi": "gì", "media": { "type": "sprite", "sheet": "images/art-4.png", "index": 10, "cols": 4, "rows": 4, "x": 2, "y": 2, "fallback": "🤔" } },
-        { "id": "u2_w4", "en": "your", "ipa": "/jɔː/", "vi": "của bạn, của các bạn", "media": { "type": "sprite", "sheet": "images/art-4.png", "index": 11, "cols": 4, "rows": 4, "x": 3, "y": 2, "fallback": "🎁" } }
+        {
+          "id": "u2_w0",
+          "en": "my",
+          "ipa": "/maɪ/",
+          "vi": "của tôi",
+          "media": {
+            "type": "sprite",
+            "sheet": "images/art-4.png",
+            "index": 7,
+            "cols": 4,
+            "rows": 4,
+            "x": 3,
+            "y": 1,
+            "fallback": "❤️"
+          },
+          "read": "mai"
+        },
+        {
+          "id": "u2_w1",
+          "en": "name",
+          "ipa": "/neɪm/",
+          "vi": "tên",
+          "media": {
+            "type": "sprite",
+            "sheet": "images/art-4.png",
+            "index": 8,
+            "cols": 4,
+            "rows": 4,
+            "x": 0,
+            "y": 2,
+            "fallback": "🏷️"
+          },
+          "read": "nêm"
+        },
+        {
+          "id": "u2_w2",
+          "en": "old",
+          "ipa": "/əʊld/",
+          "vi": "già",
+          "media": {
+            "type": "sprite",
+            "sheet": "images/art-4.png",
+            "index": 9,
+            "cols": 4,
+            "rows": 4,
+            "x": 1,
+            "y": 2,
+            "fallback": "🎂"
+          },
+          "read": "âu-l"
+        },
+        {
+          "id": "u2_w3",
+          "en": "what",
+          "ipa": "/wɒt/",
+          "vi": "gì",
+          "media": {
+            "type": "sprite",
+            "sheet": "images/art-4.png",
+            "index": 10,
+            "cols": 4,
+            "rows": 4,
+            "x": 2,
+            "y": 2,
+            "fallback": "🤔"
+          },
+          "read": "uót"
+        },
+        {
+          "id": "u2_w4",
+          "en": "your",
+          "ipa": "/jɔː/",
+          "vi": "của bạn, của các bạn",
+          "media": {
+            "type": "sprite",
+            "sheet": "images/art-4.png",
+            "index": 11,
+            "cols": 4,
+            "rows": 4,
+            "x": 3,
+            "y": 2,
+            "fallback": "🎁"
+          },
+          "read": "do"
+        }
       ]
     },
     {
@@ -84,16 +407,131 @@
       "title_en": "Our friends",
       "title_vi": "Bạn bè",
       "icon": "👫",
-      "sample_sentences": ["This is Mai.", "That’s Ben.", "Is this Mai?", "Yes, it is."],
+      "sample_sentences": [
+        "This is Mai.",
+        "That’s Ben.",
+        "Is this Mai?",
+        "Yes, it is."
+      ],
       "vocab": [
-        { "id": "u3_w0", "en": "friend", "ipa": "/frend/", "vi": "bạn, bạn bè", "media": { "type": "sprite", "sheet": "images/art-3.png", "index": 3, "cols": 4, "rows": 4, "x": 3, "y": 0, "fallback": "👫" } },
-        { "id": "u3_w1", "en": "it", "ipa": "/ɪt/", "vi": "nó, cái đó, điều đó", "media": { "type": "emoji_or_text", "value": "👉📦" } },
-        { "id": "u3_w2", "en": "Mr", "ipa": "/ˈmɪstə/", "vi": "ông", "media": { "type": "sprite", "sheet": "images/art-4.png", "index": 12, "cols": 4, "rows": 4, "x": 0, "y": 3, "fallback": "👨" } },
-        { "id": "u3_w3", "en": "Mrs", "ipa": "/ˈmɪsɪz/", "vi": "bà, cô", "media": { "type": "sprite", "sheet": "images/art-4.png", "index": 13, "cols": 4, "rows": 4, "x": 1, "y": 3, "fallback": "👩" } },
-        { "id": "u3_w4", "en": "no", "ipa": "/nəʊ/", "vi": "không", "media": { "type": "sprite", "sheet": "images/art-4.png", "index": 14, "cols": 4, "rows": 4, "x": 2, "y": 3, "fallback": "🙅" } },
-        { "id": "u3_w5", "en": "teacher", "ipa": "/ˈtiːtʃə/", "vi": "giáo viên", "media": { "type": "sprite", "sheet": "images/art-2.png", "index": 15, "cols": 4, "rows": 4, "x": 3, "y": 3, "fallback": "👩‍🏫" } },
-        { "id": "u3_w6", "en": "that", "ipa": "/ðæt/", "vi": "đó, kia", "media": { "type": "emoji_or_text", "value": "👉 🏫" } },
-        { "id": "u3_w7", "en": "this", "ipa": "/ðɪs/", "vi": "đây", "media": { "type": "emoji_or_text", "value": "👉📖" } }
+        {
+          "id": "u3_w0",
+          "en": "friend",
+          "ipa": "/frend/",
+          "vi": "bạn, bạn bè",
+          "media": {
+            "type": "sprite",
+            "sheet": "images/art-3.png",
+            "index": 3,
+            "cols": 4,
+            "rows": 4,
+            "x": 3,
+            "y": 0,
+            "fallback": "👫"
+          },
+          "read": "phren"
+        },
+        {
+          "id": "u3_w1",
+          "en": "it",
+          "ipa": "/ɪt/",
+          "vi": "nó, cái đó, điều đó",
+          "media": {
+            "type": "emoji_or_text",
+            "value": "👉📦"
+          },
+          "read": "ít"
+        },
+        {
+          "id": "u3_w2",
+          "en": "Mr",
+          "ipa": "/ˈmɪstə/",
+          "vi": "ông",
+          "media": {
+            "type": "sprite",
+            "sheet": "images/art-4.png",
+            "index": 12,
+            "cols": 4,
+            "rows": 4,
+            "x": 0,
+            "y": 3,
+            "fallback": "👨"
+          },
+          "read": "mít-tơ"
+        },
+        {
+          "id": "u3_w3",
+          "en": "Mrs",
+          "ipa": "/ˈmɪsɪz/",
+          "vi": "bà, cô",
+          "media": {
+            "type": "sprite",
+            "sheet": "images/art-4.png",
+            "index": 13,
+            "cols": 4,
+            "rows": 4,
+            "x": 1,
+            "y": 3,
+            "fallback": "👩"
+          },
+          "read": "mít-xiz"
+        },
+        {
+          "id": "u3_w4",
+          "en": "no",
+          "ipa": "/nəʊ/",
+          "vi": "không",
+          "media": {
+            "type": "sprite",
+            "sheet": "images/art-4.png",
+            "index": 14,
+            "cols": 4,
+            "rows": 4,
+            "x": 2,
+            "y": 3,
+            "fallback": "🙅"
+          },
+          "read": "nâu"
+        },
+        {
+          "id": "u3_w5",
+          "en": "teacher",
+          "ipa": "/ˈtiːtʃə/",
+          "vi": "giáo viên",
+          "media": {
+            "type": "sprite",
+            "sheet": "images/art-2.png",
+            "index": 15,
+            "cols": 4,
+            "rows": 4,
+            "x": 3,
+            "y": 3,
+            "fallback": "👩‍🏫"
+          },
+          "read": "ti-chơ"
+        },
+        {
+          "id": "u3_w6",
+          "en": "that",
+          "ipa": "/ðæt/",
+          "vi": "đó, kia",
+          "media": {
+            "type": "emoji_or_text",
+            "value": "👉 🏫"
+          },
+          "read": "đét"
+        },
+        {
+          "id": "u3_w7",
+          "en": "this",
+          "ipa": "/ðɪs/",
+          "vi": "đây",
+          "media": {
+            "type": "emoji_or_text",
+            "value": "👉📖"
+          },
+          "read": "đít-x"
+        }
       ]
     },
     {
@@ -103,16 +541,149 @@
       "title_en": "Our bodies",
       "title_vi": "Cơ thể",
       "icon": "👂",
-      "sample_sentences": ["What’s this?", "It’s an ear.", "Touch your hair!", "Open your mouth!"],
+      "sample_sentences": [
+        "What’s this?",
+        "It’s an ear.",
+        "Touch your hair!",
+        "Open your mouth!"
+      ],
       "vocab": [
-        { "id": "u4_w0", "en": "ear", "ipa": "/ɪə/", "vi": "tai", "media": { "type": "sprite", "sheet": "images/art-0.png", "index": 0, "cols": 4, "rows": 4, "x": 0, "y": 0, "fallback": "👂" } },
-        { "id": "u4_w1", "en": "eye", "ipa": "/aɪ/", "vi": "mắt", "media": { "type": "sprite", "sheet": "images/art-0.png", "index": 1, "cols": 4, "rows": 4, "x": 1, "y": 0, "fallback": "👁️" } },
-        { "id": "u4_w2", "en": "face", "ipa": "/feɪs/", "vi": "mặt", "media": { "type": "sprite", "sheet": "images/art-0.png", "index": 2, "cols": 4, "rows": 4, "x": 2, "y": 0, "fallback": "😊" } },
-        { "id": "u4_w3", "en": "hair", "ipa": "/heə/", "vi": "tóc", "media": { "type": "sprite", "sheet": "images/art-0.png", "index": 3, "cols": 4, "rows": 4, "x": 3, "y": 0, "fallback": "💇" } },
-        { "id": "u4_w4", "en": "hand", "ipa": "/hænd/", "vi": "bàn tay", "media": { "type": "sprite", "sheet": "images/art-0.png", "index": 4, "cols": 4, "rows": 4, "x": 0, "y": 1, "fallback": "✋" } },
-        { "id": "u4_w5", "en": "mouth", "ipa": "/maʊθ/", "vi": "miệng", "media": { "type": "sprite", "sheet": "images/art-0.png", "index": 5, "cols": 4, "rows": 4, "x": 1, "y": 1, "fallback": "👄" } },
-        { "id": "u4_w6", "en": "open", "ipa": "/ˈəʊpən/", "vi": "mở, há (miệng)", "media": { "type": "sprite", "sheet": "images/art-0.png", "index": 6, "cols": 4, "rows": 4, "x": 2, "y": 1, "fallback": "😮" } },
-        { "id": "u4_w7", "en": "touch", "ipa": "/tʌtʃ/", "vi": "chạm", "media": { "type": "sprite", "sheet": "images/art-0.png", "index": 7, "cols": 4, "rows": 4, "x": 3, "y": 1, "fallback": "👆" } }
+        {
+          "id": "u4_w0",
+          "en": "ear",
+          "ipa": "/ɪə/",
+          "vi": "tai",
+          "media": {
+            "type": "sprite",
+            "sheet": "images/art-0.png",
+            "index": 0,
+            "cols": 4,
+            "rows": 4,
+            "x": 0,
+            "y": 0,
+            "fallback": "👂"
+          },
+          "read": "ia"
+        },
+        {
+          "id": "u4_w1",
+          "en": "eye",
+          "ipa": "/aɪ/",
+          "vi": "mắt",
+          "media": {
+            "type": "sprite",
+            "sheet": "images/art-0.png",
+            "index": 1,
+            "cols": 4,
+            "rows": 4,
+            "x": 1,
+            "y": 0,
+            "fallback": "👁️"
+          },
+          "read": "ai"
+        },
+        {
+          "id": "u4_w2",
+          "en": "face",
+          "ipa": "/feɪs/",
+          "vi": "mặt",
+          "media": {
+            "type": "sprite",
+            "sheet": "images/art-0.png",
+            "index": 2,
+            "cols": 4,
+            "rows": 4,
+            "x": 2,
+            "y": 0,
+            "fallback": "😊"
+          },
+          "read": "phây-x"
+        },
+        {
+          "id": "u4_w3",
+          "en": "hair",
+          "ipa": "/heə/",
+          "vi": "tóc",
+          "media": {
+            "type": "sprite",
+            "sheet": "images/art-0.png",
+            "index": 3,
+            "cols": 4,
+            "rows": 4,
+            "x": 3,
+            "y": 0,
+            "fallback": "💇"
+          },
+          "read": "he-ơ"
+        },
+        {
+          "id": "u4_w4",
+          "en": "hand",
+          "ipa": "/hænd/",
+          "vi": "bàn tay",
+          "media": {
+            "type": "sprite",
+            "sheet": "images/art-0.png",
+            "index": 4,
+            "cols": 4,
+            "rows": 4,
+            "x": 0,
+            "y": 1,
+            "fallback": "✋"
+          },
+          "read": "hen"
+        },
+        {
+          "id": "u4_w5",
+          "en": "mouth",
+          "ipa": "/maʊθ/",
+          "vi": "miệng",
+          "media": {
+            "type": "sprite",
+            "sheet": "images/art-0.png",
+            "index": 5,
+            "cols": 4,
+            "rows": 4,
+            "x": 1,
+            "y": 1,
+            "fallback": "👄"
+          },
+          "read": "mao-th"
+        },
+        {
+          "id": "u4_w6",
+          "en": "open",
+          "ipa": "/ˈəʊpən/",
+          "vi": "mở, há (miệng)",
+          "media": {
+            "type": "sprite",
+            "sheet": "images/art-0.png",
+            "index": 6,
+            "cols": 4,
+            "rows": 4,
+            "x": 2,
+            "y": 1,
+            "fallback": "😮"
+          },
+          "read": "âu-pần"
+        },
+        {
+          "id": "u4_w7",
+          "en": "touch",
+          "ipa": "/tʌtʃ/",
+          "vi": "chạm",
+          "media": {
+            "type": "sprite",
+            "sheet": "images/art-0.png",
+            "index": 7,
+            "cols": 4,
+            "rows": 4,
+            "x": 3,
+            "y": 1,
+            "fallback": "👆"
+          },
+          "read": "tắt-ch"
+        }
       ]
     },
     {
@@ -122,16 +693,148 @@
       "title_en": "My hobbies",
       "title_vi": "Sở thích",
       "icon": "🎨",
-      "sample_sentences": ["What’s your hobby?", "It’s dancing.", "I like swimming."],
+      "sample_sentences": [
+        "What’s your hobby?",
+        "It’s dancing.",
+        "I like swimming."
+      ],
       "vocab": [
-        { "id": "u5_w0", "en": "cook", "ipa": "/kʊk/", "vi": "nấu ăn", "media": { "type": "sprite", "sheet": "images/art-0.png", "index": 8, "cols": 4, "rows": 4, "x": 0, "y": 2, "fallback": "🍳" } },
-        { "id": "u5_w1", "en": "dance", "ipa": "/dɑːns/", "vi": "nhảy, múa", "media": { "type": "sprite", "sheet": "images/art-0.png", "index": 9, "cols": 4, "rows": 4, "x": 1, "y": 2, "fallback": "💃" } },
-        { "id": "u5_w2", "en": "draw", "ipa": "/drɔː/", "vi": "vẽ", "media": { "type": "sprite", "sheet": "images/art-0.png", "index": 10, "cols": 4, "rows": 4, "x": 2, "y": 2, "fallback": "✏️" } },
-        { "id": "u5_w3", "en": "paint", "ipa": "/peɪnt/", "vi": "vẽ, tô vẽ", "media": { "type": "sprite", "sheet": "images/art-0.png", "index": 11, "cols": 4, "rows": 4, "x": 3, "y": 2, "fallback": "🎨" } },
-        { "id": "u5_w4", "en": "run", "ipa": "/rʌn/", "vi": "chạy", "media": { "type": "sprite", "sheet": "images/art-0.png", "index": 12, "cols": 4, "rows": 4, "x": 0, "y": 3, "fallback": "🏃" } },
-        { "id": "u5_w5", "en": "sing", "ipa": "/sɪŋ/", "vi": "hát", "media": { "type": "sprite", "sheet": "images/art-0.png", "index": 13, "cols": 4, "rows": 4, "x": 1, "y": 3, "fallback": "🎤" } },
-        { "id": "u5_w6", "en": "swim", "ipa": "/swɪm/", "vi": "bơi", "media": { "type": "sprite", "sheet": "images/art-0.png", "index": 14, "cols": 4, "rows": 4, "x": 2, "y": 3, "fallback": "🏊" } },
-        { "id": "u5_w7", "en": "walk", "ipa": "/wɔːk/", "vi": "đi, đi bộ", "media": { "type": "sprite", "sheet": "images/art-0.png", "index": 15, "cols": 4, "rows": 4, "x": 3, "y": 3, "fallback": "🚶" } }
+        {
+          "id": "u5_w0",
+          "en": "cook",
+          "ipa": "/kʊk/",
+          "vi": "nấu ăn",
+          "media": {
+            "type": "sprite",
+            "sheet": "images/art-0.png",
+            "index": 8,
+            "cols": 4,
+            "rows": 4,
+            "x": 0,
+            "y": 2,
+            "fallback": "🍳"
+          },
+          "read": "cúc"
+        },
+        {
+          "id": "u5_w1",
+          "en": "dance",
+          "ipa": "/dɑːns/",
+          "vi": "nhảy, múa",
+          "media": {
+            "type": "sprite",
+            "sheet": "images/art-0.png",
+            "index": 9,
+            "cols": 4,
+            "rows": 4,
+            "x": 1,
+            "y": 2,
+            "fallback": "💃"
+          },
+          "read": "đan-x"
+        },
+        {
+          "id": "u5_w2",
+          "en": "draw",
+          "ipa": "/drɔː/",
+          "vi": "vẽ",
+          "media": {
+            "type": "sprite",
+            "sheet": "images/art-0.png",
+            "index": 10,
+            "cols": 4,
+            "rows": 4,
+            "x": 2,
+            "y": 2,
+            "fallback": "✏️"
+          },
+          "read": "đro"
+        },
+        {
+          "id": "u5_w3",
+          "en": "paint",
+          "ipa": "/peɪnt/",
+          "vi": "vẽ, tô vẽ",
+          "media": {
+            "type": "sprite",
+            "sheet": "images/art-0.png",
+            "index": 11,
+            "cols": 4,
+            "rows": 4,
+            "x": 3,
+            "y": 2,
+            "fallback": "🎨"
+          },
+          "read": "pên-t"
+        },
+        {
+          "id": "u5_w4",
+          "en": "run",
+          "ipa": "/rʌn/",
+          "vi": "chạy",
+          "media": {
+            "type": "sprite",
+            "sheet": "images/art-0.png",
+            "index": 12,
+            "cols": 4,
+            "rows": 4,
+            "x": 0,
+            "y": 3,
+            "fallback": "🏃"
+          },
+          "read": "răn"
+        },
+        {
+          "id": "u5_w5",
+          "en": "sing",
+          "ipa": "/sɪŋ/",
+          "vi": "hát",
+          "media": {
+            "type": "sprite",
+            "sheet": "images/art-0.png",
+            "index": 13,
+            "cols": 4,
+            "rows": 4,
+            "x": 1,
+            "y": 3,
+            "fallback": "🎤"
+          },
+          "read": "xing"
+        },
+        {
+          "id": "u5_w6",
+          "en": "swim",
+          "ipa": "/swɪm/",
+          "vi": "bơi",
+          "media": {
+            "type": "sprite",
+            "sheet": "images/art-0.png",
+            "index": 14,
+            "cols": 4,
+            "rows": 4,
+            "x": 2,
+            "y": 3,
+            "fallback": "🏊"
+          },
+          "read": "x-uim"
+        },
+        {
+          "id": "u5_w7",
+          "en": "walk",
+          "ipa": "/wɔːk/",
+          "vi": "đi, đi bộ",
+          "media": {
+            "type": "sprite",
+            "sheet": "images/art-0.png",
+            "index": 15,
+            "cols": 4,
+            "rows": 4,
+            "x": 3,
+            "y": 3,
+            "fallback": "🚶"
+          },
+          "read": "uôk"
+        }
       ]
     },
     {
@@ -141,16 +844,149 @@
       "title_en": "Our school",
       "title_vi": "Trường học",
       "icon": "🏫",
-      "sample_sentences": ["Is this our school?", "Yes, it is.", "Let’s go to the art room.", "OK, let’s go."],
+      "sample_sentences": [
+        "Is this our school?",
+        "Yes, it is.",
+        "Let’s go to the art room.",
+        "OK, let’s go."
+      ],
       "vocab": [
-        { "id": "u6_w0", "en": "art room", "ipa": "/ˈɑːt ruːm/", "vi": "phòng mĩ thuật", "media": { "type": "sprite", "sheet": "images/art-1.png", "index": 0, "cols": 4, "rows": 4, "x": 0, "y": 0, "fallback": "🎨" } },
-        { "id": "u6_w1", "en": "classroom", "ipa": "/ˈklɑːsruːm/", "vi": "lớp học", "media": { "type": "sprite", "sheet": "images/art-1.png", "index": 1, "cols": 4, "rows": 4, "x": 1, "y": 0, "fallback": "🪑" } },
-        { "id": "u6_w2", "en": "computer room", "ipa": "/kəmˈpjuːtə ruːm/", "vi": "phòng tin học", "media": { "type": "sprite", "sheet": "images/art-1.png", "index": 2, "cols": 4, "rows": 4, "x": 2, "y": 0, "fallback": "💻" } },
-        { "id": "u6_w3", "en": "gym", "ipa": "/dʒɪm/", "vi": "nhà thể chất", "media": { "type": "sprite", "sheet": "images/art-1.png", "index": 3, "cols": 4, "rows": 4, "x": 3, "y": 0, "fallback": "🏀" } },
-        { "id": "u6_w4", "en": "library", "ipa": "/ˈlaɪ.brər.i/", "vi": "thư viện", "media": { "type": "sprite", "sheet": "images/art-1.png", "index": 4, "cols": 4, "rows": 4, "x": 0, "y": 1, "fallback": "📚" } },
-        { "id": "u6_w5", "en": "music room", "ipa": "/ˈmjuːzɪk ruːm/", "vi": "phòng âm nhạc", "media": { "type": "sprite", "sheet": "images/art-1.png", "index": 5, "cols": 4, "rows": 4, "x": 1, "y": 1, "fallback": "🎵" } },
-        { "id": "u6_w6", "en": "playground", "ipa": "/ˈpleɪɡraʊnd/", "vi": "sân chơi", "media": { "type": "sprite", "sheet": "images/art-1.png", "index": 6, "cols": 4, "rows": 4, "x": 2, "y": 1, "fallback": "🛝" } },
-        { "id": "u6_w7", "en": "school", "ipa": "/skuːl/", "vi": "trường học", "media": { "type": "sprite", "sheet": "images/art-1.png", "index": 7, "cols": 4, "rows": 4, "x": 3, "y": 1, "fallback": "🏫" } }
+        {
+          "id": "u6_w0",
+          "en": "art room",
+          "ipa": "/ˈɑːt ruːm/",
+          "vi": "phòng mĩ thuật",
+          "media": {
+            "type": "sprite",
+            "sheet": "images/art-1.png",
+            "index": 0,
+            "cols": 4,
+            "rows": 4,
+            "x": 0,
+            "y": 0,
+            "fallback": "🎨"
+          },
+          "read": "át rum"
+        },
+        {
+          "id": "u6_w1",
+          "en": "classroom",
+          "ipa": "/ˈklɑːsruːm/",
+          "vi": "lớp học",
+          "media": {
+            "type": "sprite",
+            "sheet": "images/art-1.png",
+            "index": 1,
+            "cols": 4,
+            "rows": 4,
+            "x": 1,
+            "y": 0,
+            "fallback": "🪑"
+          },
+          "read": "clát-rum"
+        },
+        {
+          "id": "u6_w2",
+          "en": "computer room",
+          "ipa": "/kəmˈpjuːtə ruːm/",
+          "vi": "phòng tin học",
+          "media": {
+            "type": "sprite",
+            "sheet": "images/art-1.png",
+            "index": 2,
+            "cols": 4,
+            "rows": 4,
+            "x": 2,
+            "y": 0,
+            "fallback": "💻"
+          },
+          "read": "cơm-piu-tơ rum"
+        },
+        {
+          "id": "u6_w3",
+          "en": "gym",
+          "ipa": "/dʒɪm/",
+          "vi": "nhà thể chất",
+          "media": {
+            "type": "sprite",
+            "sheet": "images/art-1.png",
+            "index": 3,
+            "cols": 4,
+            "rows": 4,
+            "x": 3,
+            "y": 0,
+            "fallback": "🏀"
+          },
+          "read": "dim"
+        },
+        {
+          "id": "u6_w4",
+          "en": "library",
+          "ipa": "/ˈlaɪ.brər.i/",
+          "vi": "thư viện",
+          "media": {
+            "type": "sprite",
+            "sheet": "images/art-1.png",
+            "index": 4,
+            "cols": 4,
+            "rows": 4,
+            "x": 0,
+            "y": 1,
+            "fallback": "📚"
+          },
+          "read": "lai-brơ-ri"
+        },
+        {
+          "id": "u6_w5",
+          "en": "music room",
+          "ipa": "/ˈmjuːzɪk ruːm/",
+          "vi": "phòng âm nhạc",
+          "media": {
+            "type": "sprite",
+            "sheet": "images/art-1.png",
+            "index": 5,
+            "cols": 4,
+            "rows": 4,
+            "x": 1,
+            "y": 1,
+            "fallback": "🎵"
+          },
+          "read": "miu-zíc rum"
+        },
+        {
+          "id": "u6_w6",
+          "en": "playground",
+          "ipa": "/ˈpleɪɡraʊnd/",
+          "vi": "sân chơi",
+          "media": {
+            "type": "sprite",
+            "sheet": "images/art-1.png",
+            "index": 6,
+            "cols": 4,
+            "rows": 4,
+            "x": 2,
+            "y": 1,
+            "fallback": "🛝"
+          },
+          "read": "plây-grao-n"
+        },
+        {
+          "id": "u6_w7",
+          "en": "school",
+          "ipa": "/skuːl/",
+          "vi": "trường học",
+          "media": {
+            "type": "sprite",
+            "sheet": "images/art-1.png",
+            "index": 7,
+            "cols": 4,
+            "rows": 4,
+            "x": 3,
+            "y": 1,
+            "fallback": "🏫"
+          },
+          "read": "x-cul"
+        }
       ]
     },
     {
@@ -160,14 +996,114 @@
       "title_en": "Classroom instructions",
       "title_vi": "Trong lớp",
       "icon": "🙋",
-      "sample_sentences": ["Open your books, please!", "May I go out?", "Yes, you can."],
+      "sample_sentences": [
+        "Open your books, please!",
+        "May I go out?",
+        "Yes, you can."
+      ],
       "vocab": [
-        { "id": "u7_w0", "en": "close", "ipa": "/kləʊz/", "vi": "đóng, gấp (sách)", "media": { "type": "sprite", "sheet": "images/art-2.png", "index": 0, "cols": 4, "rows": 4, "x": 0, "y": 0, "fallback": "📕" } },
-        { "id": "u7_w1", "en": "come in", "ipa": "/kʌm ɪn/", "vi": "đi vào", "media": { "type": "sprite", "sheet": "images/art-2.png", "index": 1, "cols": 4, "rows": 4, "x": 1, "y": 0, "fallback": "🚪" } },
-        { "id": "u7_w2", "en": "go out", "ipa": "/gəʊ ˈaʊt/", "vi": "đi ra", "media": { "type": "sprite", "sheet": "images/art-2.png", "index": 2, "cols": 4, "rows": 4, "x": 2, "y": 0, "fallback": "🚶" } },
-        { "id": "u7_w3", "en": "sit down", "ipa": "/sɪt ˈdaʊn/", "vi": "ngồi xuống", "media": { "type": "sprite", "sheet": "images/art-2.png", "index": 3, "cols": 4, "rows": 4, "x": 3, "y": 0, "fallback": "🪑" } },
-        { "id": "u7_w4", "en": "speak", "ipa": "/spiːk/", "vi": "nói", "media": { "type": "sprite", "sheet": "images/art-2.png", "index": 4, "cols": 4, "rows": 4, "x": 0, "y": 1, "fallback": "🗣️" } },
-        { "id": "u7_w5", "en": "stand up", "ipa": "/stænd ˈʌp/", "vi": "đứng lên", "media": { "type": "sprite", "sheet": "images/art-2.png", "index": 5, "cols": 4, "rows": 4, "x": 1, "y": 1, "fallback": "🧍" } }
+        {
+          "id": "u7_w0",
+          "en": "close",
+          "ipa": "/kləʊz/",
+          "vi": "đóng, gấp (sách)",
+          "media": {
+            "type": "sprite",
+            "sheet": "images/art-2.png",
+            "index": 0,
+            "cols": 4,
+            "rows": 4,
+            "x": 0,
+            "y": 0,
+            "fallback": "📕"
+          },
+          "read": "clâu-z"
+        },
+        {
+          "id": "u7_w1",
+          "en": "come in",
+          "ipa": "/kʌm ɪn/",
+          "vi": "đi vào",
+          "media": {
+            "type": "sprite",
+            "sheet": "images/art-2.png",
+            "index": 1,
+            "cols": 4,
+            "rows": 4,
+            "x": 1,
+            "y": 0,
+            "fallback": "🚪"
+          },
+          "read": "căm in"
+        },
+        {
+          "id": "u7_w2",
+          "en": "go out",
+          "ipa": "/gəʊ ˈaʊt/",
+          "vi": "đi ra",
+          "media": {
+            "type": "sprite",
+            "sheet": "images/art-2.png",
+            "index": 2,
+            "cols": 4,
+            "rows": 4,
+            "x": 2,
+            "y": 0,
+            "fallback": "🚶"
+          },
+          "read": "gâu ao-t"
+        },
+        {
+          "id": "u7_w3",
+          "en": "sit down",
+          "ipa": "/sɪt ˈdaʊn/",
+          "vi": "ngồi xuống",
+          "media": {
+            "type": "sprite",
+            "sheet": "images/art-2.png",
+            "index": 3,
+            "cols": 4,
+            "rows": 4,
+            "x": 3,
+            "y": 0,
+            "fallback": "🪑"
+          },
+          "read": "xít đao-n"
+        },
+        {
+          "id": "u7_w4",
+          "en": "speak",
+          "ipa": "/spiːk/",
+          "vi": "nói",
+          "media": {
+            "type": "sprite",
+            "sheet": "images/art-2.png",
+            "index": 4,
+            "cols": 4,
+            "rows": 4,
+            "x": 0,
+            "y": 1,
+            "fallback": "🗣️"
+          },
+          "read": "x-pík"
+        },
+        {
+          "id": "u7_w5",
+          "en": "stand up",
+          "ipa": "/stænd ˈʌp/",
+          "vi": "đứng lên",
+          "media": {
+            "type": "sprite",
+            "sheet": "images/art-2.png",
+            "index": 5,
+            "cols": 4,
+            "rows": 4,
+            "x": 1,
+            "y": 1,
+            "fallback": "🧍"
+          },
+          "read": "x-ten ắp"
+        }
       ]
     },
     {
@@ -177,16 +1113,148 @@
       "title_en": "My school things",
       "title_vi": "Đồ dùng học tập",
       "icon": "🎒",
-      "sample_sentences": ["I have a pen.", "Do you have a ruler?", "No, I don’t."],
+      "sample_sentences": [
+        "I have a pen.",
+        "Do you have a ruler?",
+        "No, I don’t."
+      ],
       "vocab": [
-        { "id": "u8_w0", "en": "book", "ipa": "/bʊk/", "vi": "quyển sách", "media": { "type": "sprite", "sheet": "images/art-1.png", "index": 8, "cols": 4, "rows": 4, "x": 0, "y": 2, "fallback": "📖" } },
-        { "id": "u8_w1", "en": "eraser", "ipa": "/ɪˈreɪzə/", "vi": "cục tẩy", "media": { "type": "sprite", "sheet": "images/art-1.png", "index": 9, "cols": 4, "rows": 4, "x": 1, "y": 2, "fallback": "🧽" } },
-        { "id": "u8_w2", "en": "notebook", "ipa": "/ˈnəʊtbʊk/", "vi": "vở viết", "media": { "type": "sprite", "sheet": "images/art-1.png", "index": 10, "cols": 4, "rows": 4, "x": 2, "y": 2, "fallback": "📓" } },
-        { "id": "u8_w3", "en": "pen", "ipa": "/pen/", "vi": "bút", "media": { "type": "sprite", "sheet": "images/art-1.png", "index": 11, "cols": 4, "rows": 4, "x": 3, "y": 2, "fallback": "🖊️" } },
-        { "id": "u8_w4", "en": "pencil", "ipa": "/ˈpensl/", "vi": "bút chì", "media": { "type": "sprite", "sheet": "images/art-1.png", "index": 12, "cols": 4, "rows": 4, "x": 0, "y": 3, "fallback": "✏️" } },
-        { "id": "u8_w5", "en": "pencil case", "ipa": "/ˈpensl keɪs/", "vi": "hộp bút", "media": { "type": "sprite", "sheet": "images/art-1.png", "index": 13, "cols": 4, "rows": 4, "x": 1, "y": 3, "fallback": "🧰" } },
-        { "id": "u8_w6", "en": "ruler", "ipa": "/ˈruːlə/", "vi": "thước kẻ", "media": { "type": "sprite", "sheet": "images/art-1.png", "index": 14, "cols": 4, "rows": 4, "x": 2, "y": 3, "fallback": "📏" } },
-        { "id": "u8_w7", "en": "school bag", "ipa": "/ˈskuːl bæg/", "vi": "cặp sách", "media": { "type": "sprite", "sheet": "images/art-1.png", "index": 15, "cols": 4, "rows": 4, "x": 3, "y": 3, "fallback": "🎒" } }
+        {
+          "id": "u8_w0",
+          "en": "book",
+          "ipa": "/bʊk/",
+          "vi": "quyển sách",
+          "media": {
+            "type": "sprite",
+            "sheet": "images/art-1.png",
+            "index": 8,
+            "cols": 4,
+            "rows": 4,
+            "x": 0,
+            "y": 2,
+            "fallback": "📖"
+          },
+          "read": "búc"
+        },
+        {
+          "id": "u8_w1",
+          "en": "eraser",
+          "ipa": "/ɪˈreɪzə/",
+          "vi": "cục tẩy",
+          "media": {
+            "type": "sprite",
+            "sheet": "images/art-1.png",
+            "index": 9,
+            "cols": 4,
+            "rows": 4,
+            "x": 1,
+            "y": 2,
+            "fallback": "🧽"
+          },
+          "read": "i-rây-zơ"
+        },
+        {
+          "id": "u8_w2",
+          "en": "notebook",
+          "ipa": "/ˈnəʊtbʊk/",
+          "vi": "vở viết",
+          "media": {
+            "type": "sprite",
+            "sheet": "images/art-1.png",
+            "index": 10,
+            "cols": 4,
+            "rows": 4,
+            "x": 2,
+            "y": 2,
+            "fallback": "📓"
+          },
+          "read": "nâu-t búc"
+        },
+        {
+          "id": "u8_w3",
+          "en": "pen",
+          "ipa": "/pen/",
+          "vi": "bút",
+          "media": {
+            "type": "sprite",
+            "sheet": "images/art-1.png",
+            "index": 11,
+            "cols": 4,
+            "rows": 4,
+            "x": 3,
+            "y": 2,
+            "fallback": "🖊️"
+          },
+          "read": "pen"
+        },
+        {
+          "id": "u8_w4",
+          "en": "pencil",
+          "ipa": "/ˈpensl/",
+          "vi": "bút chì",
+          "media": {
+            "type": "sprite",
+            "sheet": "images/art-1.png",
+            "index": 12,
+            "cols": 4,
+            "rows": 4,
+            "x": 0,
+            "y": 3,
+            "fallback": "✏️"
+          },
+          "read": "pen-xồ"
+        },
+        {
+          "id": "u8_w5",
+          "en": "pencil case",
+          "ipa": "/ˈpensl keɪs/",
+          "vi": "hộp bút",
+          "media": {
+            "type": "sprite",
+            "sheet": "images/art-1.png",
+            "index": 13,
+            "cols": 4,
+            "rows": 4,
+            "x": 1,
+            "y": 3,
+            "fallback": "🧰"
+          },
+          "read": "pen-xồ kây-x"
+        },
+        {
+          "id": "u8_w6",
+          "en": "ruler",
+          "ipa": "/ˈruːlə/",
+          "vi": "thước kẻ",
+          "media": {
+            "type": "sprite",
+            "sheet": "images/art-1.png",
+            "index": 14,
+            "cols": 4,
+            "rows": 4,
+            "x": 2,
+            "y": 3,
+            "fallback": "📏"
+          },
+          "read": "ru-lơ"
+        },
+        {
+          "id": "u8_w7",
+          "en": "school bag",
+          "ipa": "/ˈskuːl bæg/",
+          "vi": "cặp sách",
+          "media": {
+            "type": "sprite",
+            "sheet": "images/art-1.png",
+            "index": 15,
+            "cols": 4,
+            "rows": 4,
+            "x": 3,
+            "y": 3,
+            "fallback": "🎒"
+          },
+          "read": "x-cul bég"
+        }
       ]
     },
     {
@@ -196,18 +1264,135 @@
       "title_en": "Colours",
       "title_vi": "Màu sắc",
       "icon": "🌈",
-      "sample_sentences": ["What colour is it?", "It’s red.", "What colour are they?", "They’re green."],
+      "sample_sentences": [
+        "What colour is it?",
+        "It’s red.",
+        "What colour are they?",
+        "They’re green."
+      ],
       "vocab": [
-        { "id": "u9_w0", "en": "black", "ipa": "/blæk/", "vi": "màu đen", "media": { "type": "color", "value": "black" } },
-        { "id": "u9_w1", "en": "blue", "ipa": "/bluː/", "vi": "màu xanh da trời", "media": { "type": "color", "value": "blue" } },
-        { "id": "u9_w2", "en": "brown", "ipa": "/braʊn/", "vi": "màu nâu", "media": { "type": "color", "value": "#925337" } },
-        { "id": "u9_w3", "en": "colour", "ipa": "/ˈkʌlə/", "vi": "màu sắc", "media": { "type": "sprite", "sheet": "images/art-3.png", "index": 9, "cols": 4, "rows": 4, "x": 1, "y": 2, "fallback": "🌈" } },
-        { "id": "u9_w4", "en": "green", "ipa": "/ɡriːn/", "vi": "màu xanh lá cây", "media": { "type": "color", "value": "green" } },
-        { "id": "u9_w5", "en": "orange", "ipa": "/ˈɒrɪndʒ/", "vi": "màu da cam", "media": { "type": "color", "value": "orange" } },
-        { "id": "u9_w6", "en": "red", "ipa": "/red/", "vi": "màu đỏ", "media": { "type": "color", "value": "red" } },
-        { "id": "u9_w7", "en": "they", "ipa": "/ðeɪ/", "vi": "họ, chúng nó", "media": { "type": "sprite", "sheet": "images/art-4.png", "index": 15, "cols": 4, "rows": 4, "x": 3, "y": 3, "fallback": "👨‍👩‍👧" } },
-        { "id": "u9_w8", "en": "white", "ipa": "/waɪt/", "vi": "màu trắng", "media": { "type": "color", "value": "white" } },
-        { "id": "u9_w9", "en": "yellow", "ipa": "/ˈjeləʊ/", "vi": "màu vàng", "media": { "type": "color", "value": "#ffde00" } }
+        {
+          "id": "u9_w0",
+          "en": "black",
+          "ipa": "/blæk/",
+          "vi": "màu đen",
+          "media": {
+            "type": "color",
+            "value": "black"
+          },
+          "read": "bléc"
+        },
+        {
+          "id": "u9_w1",
+          "en": "blue",
+          "ipa": "/bluː/",
+          "vi": "màu xanh da trời",
+          "media": {
+            "type": "color",
+            "value": "blue"
+          },
+          "read": "blu"
+        },
+        {
+          "id": "u9_w2",
+          "en": "brown",
+          "ipa": "/braʊn/",
+          "vi": "màu nâu",
+          "media": {
+            "type": "color",
+            "value": "#925337"
+          },
+          "read": "brao-n"
+        },
+        {
+          "id": "u9_w3",
+          "en": "colour",
+          "ipa": "/ˈkʌlə/",
+          "vi": "màu sắc",
+          "media": {
+            "type": "sprite",
+            "sheet": "images/art-3.png",
+            "index": 9,
+            "cols": 4,
+            "rows": 4,
+            "x": 1,
+            "y": 2,
+            "fallback": "🌈"
+          },
+          "read": "ca-lơ"
+        },
+        {
+          "id": "u9_w4",
+          "en": "green",
+          "ipa": "/ɡriːn/",
+          "vi": "màu xanh lá cây",
+          "media": {
+            "type": "color",
+            "value": "green"
+          },
+          "read": "grin"
+        },
+        {
+          "id": "u9_w5",
+          "en": "orange",
+          "ipa": "/ˈɒrɪndʒ/",
+          "vi": "màu da cam",
+          "media": {
+            "type": "color",
+            "value": "orange"
+          },
+          "read": "o-rin-j"
+        },
+        {
+          "id": "u9_w6",
+          "en": "red",
+          "ipa": "/red/",
+          "vi": "màu đỏ",
+          "media": {
+            "type": "color",
+            "value": "red"
+          },
+          "read": "rét"
+        },
+        {
+          "id": "u9_w7",
+          "en": "they",
+          "ipa": "/ðeɪ/",
+          "vi": "họ, chúng nó",
+          "media": {
+            "type": "sprite",
+            "sheet": "images/art-4.png",
+            "index": 15,
+            "cols": 4,
+            "rows": 4,
+            "x": 3,
+            "y": 3,
+            "fallback": "👨‍👩‍👧"
+          },
+          "read": "đây"
+        },
+        {
+          "id": "u9_w8",
+          "en": "white",
+          "ipa": "/waɪt/",
+          "vi": "màu trắng",
+          "media": {
+            "type": "color",
+            "value": "white"
+          },
+          "read": "uai-t"
+        },
+        {
+          "id": "u9_w9",
+          "en": "yellow",
+          "ipa": "/ˈjeləʊ/",
+          "vi": "màu vàng",
+          "media": {
+            "type": "color",
+            "value": "#ffde00"
+          },
+          "read": "de-lâu"
+        }
       ]
     },
     {
@@ -217,16 +1402,148 @@
       "title_en": "Our break time activities",
       "title_vi": "Giờ ra chơi",
       "icon": "🏸",
-      "sample_sentences": ["I play volleyball at break time.", "What do you do at break time?", "I play football."],
+      "sample_sentences": [
+        "I play volleyball at break time.",
+        "What do you do at break time?",
+        "I play football."
+      ],
       "vocab": [
-        { "id": "u10_w0", "en": "break time", "ipa": "/ˈbreɪk taɪm/", "vi": "giờ ra chơi, giờ giải lao", "media": { "type": "sprite", "sheet": "images/art-2.png", "index": 6, "cols": 4, "rows": 4, "x": 2, "y": 1, "fallback": "⏰" } },
-        { "id": "u10_w1", "en": "chat", "ipa": "/tʃæt/", "vi": "nói chuyện", "media": { "type": "sprite", "sheet": "images/art-2.png", "index": 7, "cols": 4, "rows": 4, "x": 3, "y": 1, "fallback": "💬" } },
-        { "id": "u10_w2", "en": "do word puzzles", "ipa": "/duː ˈwɜːd pʌzlz/", "vi": "chơi trò chơi ô chữ", "media": { "type": "sprite", "sheet": "images/art-2.png", "index": 8, "cols": 4, "rows": 4, "x": 0, "y": 2, "fallback": "🧩" } },
-        { "id": "u10_w3", "en": "play badminton", "ipa": "/pleɪ ˈbædmɪntən/", "vi": "chơi cầu lông", "media": { "type": "sprite", "sheet": "images/art-2.png", "index": 9, "cols": 4, "rows": 4, "x": 1, "y": 2, "fallback": "🏸" } },
-        { "id": "u10_w4", "en": "play chess", "ipa": "/pleɪ tʃes/", "vi": "chơi cờ", "media": { "type": "sprite", "sheet": "images/art-2.png", "index": 10, "cols": 4, "rows": 4, "x": 2, "y": 2, "fallback": "♟️" } },
-        { "id": "u10_w5", "en": "play football", "ipa": "/pleɪ ˈfʊtbɔːl/", "vi": "chơi bóng đá", "media": { "type": "sprite", "sheet": "images/art-2.png", "index": 11, "cols": 4, "rows": 4, "x": 3, "y": 2, "fallback": "⚽" } },
-        { "id": "u10_w6", "en": "play table tennis", "ipa": "/pleɪ ˈteɪbl tenɪs/", "vi": "chơi bóng bàn", "media": { "type": "sprite", "sheet": "images/art-2.png", "index": 12, "cols": 4, "rows": 4, "x": 0, "y": 3, "fallback": "🏓" } },
-        { "id": "u10_w7", "en": "play volleyball", "ipa": "/pleɪ ˈvɒlibɔːl/", "vi": "chơi bóng chuyền", "media": { "type": "sprite", "sheet": "images/art-2.png", "index": 13, "cols": 4, "rows": 4, "x": 1, "y": 3, "fallback": "🏐" } }
+        {
+          "id": "u10_w0",
+          "en": "break time",
+          "ipa": "/ˈbreɪk taɪm/",
+          "vi": "giờ ra chơi, giờ giải lao",
+          "media": {
+            "type": "sprite",
+            "sheet": "images/art-2.png",
+            "index": 6,
+            "cols": 4,
+            "rows": 4,
+            "x": 2,
+            "y": 1,
+            "fallback": "⏰"
+          },
+          "read": "brâyk taim"
+        },
+        {
+          "id": "u10_w1",
+          "en": "chat",
+          "ipa": "/tʃæt/",
+          "vi": "nói chuyện",
+          "media": {
+            "type": "sprite",
+            "sheet": "images/art-2.png",
+            "index": 7,
+            "cols": 4,
+            "rows": 4,
+            "x": 3,
+            "y": 1,
+            "fallback": "💬"
+          },
+          "read": "chét"
+        },
+        {
+          "id": "u10_w2",
+          "en": "do word puzzles",
+          "ipa": "/duː ˈwɜːd pʌzlz/",
+          "vi": "chơi trò chơi ô chữ",
+          "media": {
+            "type": "sprite",
+            "sheet": "images/art-2.png",
+            "index": 8,
+            "cols": 4,
+            "rows": 4,
+            "x": 0,
+            "y": 2,
+            "fallback": "🧩"
+          },
+          "read": "đu uớt pơ-zồz"
+        },
+        {
+          "id": "u10_w3",
+          "en": "play badminton",
+          "ipa": "/pleɪ ˈbædmɪntən/",
+          "vi": "chơi cầu lông",
+          "media": {
+            "type": "sprite",
+            "sheet": "images/art-2.png",
+            "index": 9,
+            "cols": 4,
+            "rows": 4,
+            "x": 1,
+            "y": 2,
+            "fallback": "🏸"
+          },
+          "read": "plây bét-min-tần"
+        },
+        {
+          "id": "u10_w4",
+          "en": "play chess",
+          "ipa": "/pleɪ tʃes/",
+          "vi": "chơi cờ",
+          "media": {
+            "type": "sprite",
+            "sheet": "images/art-2.png",
+            "index": 10,
+            "cols": 4,
+            "rows": 4,
+            "x": 2,
+            "y": 2,
+            "fallback": "♟️"
+          },
+          "read": "plây chét-x"
+        },
+        {
+          "id": "u10_w5",
+          "en": "play football",
+          "ipa": "/pleɪ ˈfʊtbɔːl/",
+          "vi": "chơi bóng đá",
+          "media": {
+            "type": "sprite",
+            "sheet": "images/art-2.png",
+            "index": 11,
+            "cols": 4,
+            "rows": 4,
+            "x": 3,
+            "y": 2,
+            "fallback": "⚽"
+          },
+          "read": "plây phút-bôl"
+        },
+        {
+          "id": "u10_w6",
+          "en": "play table tennis",
+          "ipa": "/pleɪ ˈteɪbl tenɪs/",
+          "vi": "chơi bóng bàn",
+          "media": {
+            "type": "sprite",
+            "sheet": "images/art-2.png",
+            "index": 12,
+            "cols": 4,
+            "rows": 4,
+            "x": 0,
+            "y": 3,
+            "fallback": "🏓"
+          },
+          "read": "plây tây-bồ te-nít"
+        },
+        {
+          "id": "u10_w7",
+          "en": "play volleyball",
+          "ipa": "/pleɪ ˈvɒlibɔːl/",
+          "vi": "chơi bóng chuyền",
+          "media": {
+            "type": "sprite",
+            "sheet": "images/art-2.png",
+            "index": 13,
+            "cols": 4,
+            "rows": 4,
+            "x": 1,
+            "y": 3,
+            "fallback": "🏐"
+          },
+          "read": "plây vo-li-bôl"
+        }
       ]
     }
   ],
@@ -236,7 +1553,10 @@
       "unit": 2,
       "title": "Hello, Mai!",
       "scene_id": 0,
-      "speakers": ["Ben", "Mai"],
+      "speakers": [
+        "Ben",
+        "Mai"
+      ],
       "lines": [
         "Hello! I’m Ben. What’s your name?",
         "Hi, Ben! My name’s Mai.",
@@ -248,9 +1568,24 @@
       ],
       "hint": "How old · Bao nhiêu tuổi?",
       "quiz": [
-        { "prompt": "Mai is ___ years old.", "answer": "eight", "distractor": "seven", "evidence_line_index": 3 },
-        { "prompt": "Ben is seven.", "answer": "No", "distractor": "Yes", "evidence_line_index": 4 },
-        { "prompt": "“My name’s Mai.”", "answer": "Mai", "distractor": "Ben", "evidence_line_index": 1 }
+        {
+          "prompt": "Mai is ___ years old.",
+          "answer": "eight",
+          "distractor": "seven",
+          "evidence_line_index": 3
+        },
+        {
+          "prompt": "Ben is seven.",
+          "answer": "No",
+          "distractor": "Yes",
+          "evidence_line_index": 4
+        },
+        {
+          "prompt": "“My name’s Mai.”",
+          "answer": "Mai",
+          "distractor": "Ben",
+          "evidence_line_index": 1
+        }
       ]
     },
     {
@@ -258,7 +1593,10 @@
       "unit": 3,
       "title": "Is that Ben?",
       "scene_id": 1,
-      "speakers": ["Mai", "Nam"],
+      "speakers": [
+        "Mai",
+        "Nam"
+      ],
       "lines": [
         "This is my friend, Ben.",
         "Is that Ben?",
@@ -272,9 +1610,24 @@
       ],
       "hint": "friend · bạn  /  teacher · giáo viên",
       "quiz": [
-        { "prompt": "Mai’s friend is ___.", "answer": "Ben", "distractor": "Minh", "evidence_line_index": 0 },
-        { "prompt": "“No, it isn’t. It’s ___.”", "answer": "Bill", "distractor": "Nam", "evidence_line_index": 2 },
-        { "prompt": "Is Mr Long a teacher?", "answer": "Yes", "distractor": "No", "evidence_line_index": 8 }
+        {
+          "prompt": "Mai’s friend is ___.",
+          "answer": "Ben",
+          "distractor": "Minh",
+          "evidence_line_index": 0
+        },
+        {
+          "prompt": "“No, it isn’t. It’s ___.”",
+          "answer": "Bill",
+          "distractor": "Nam",
+          "evidence_line_index": 2
+        },
+        {
+          "prompt": "Is Mr Long a teacher?",
+          "answer": "Yes",
+          "distractor": "No",
+          "evidence_line_index": 8
+        }
       ]
     },
     {
@@ -282,7 +1635,10 @@
       "unit": 4,
       "title": "Touch your nose!",
       "scene_id": 2,
-      "speakers": ["Ben", "Mai"],
+      "speakers": [
+        "Ben",
+        "Mai"
+      ],
       "lines": [
         "Touch your hair! Touch your ear!",
         "My ear?",
@@ -297,9 +1653,24 @@
       ],
       "hint": "touch · chạm  /  open · mở",
       "quiz": [
-        { "prompt": "Touch your ___! Touch your ear!", "answer": "hair", "distractor": "mouth", "evidence_line_index": 0 },
-        { "prompt": "Open your ___!", "answer": "mouth", "distractor": "ear", "evidence_line_index": 4 },
-        { "prompt": "“No, Ben! That’s your ___!”", "answer": "ear", "distractor": "nose", "evidence_line_index": 9 }
+        {
+          "prompt": "Touch your ___! Touch your ear!",
+          "answer": "hair",
+          "distractor": "mouth",
+          "evidence_line_index": 0
+        },
+        {
+          "prompt": "Open your ___!",
+          "answer": "mouth",
+          "distractor": "ear",
+          "evidence_line_index": 4
+        },
+        {
+          "prompt": "“No, Ben! That’s your ___!”",
+          "answer": "ear",
+          "distractor": "nose",
+          "evidence_line_index": 9
+        }
       ]
     },
     {
@@ -307,7 +1678,10 @@
       "unit": 5,
       "title": "What’s your hobby?",
       "scene_id": 3,
-      "speakers": ["Ben", "Mai"],
+      "speakers": [
+        "Ben",
+        "Mai"
+      ],
       "lines": [
         "What’s your hobby, Mai?",
         "I like painting. What’s your hobby, Ben?",
@@ -320,9 +1694,24 @@
       ],
       "hint": "painting · vẽ bằng màu  /  dancing · nhảy",
       "quiz": [
-        { "prompt": "Mai: I like ___.", "answer": "painting", "distractor": "singing", "evidence_line_index": 1 },
-        { "prompt": "Ben: I like singing.", "answer": "No", "distractor": "Yes", "evidence_line_index": 2 },
-        { "prompt": "Mai: Dancing! One, two, ___!", "answer": "three", "distractor": "five", "evidence_line_index": 7 }
+        {
+          "prompt": "Mai: I like ___.",
+          "answer": "painting",
+          "distractor": "singing",
+          "evidence_line_index": 1
+        },
+        {
+          "prompt": "Ben: I like singing.",
+          "answer": "No",
+          "distractor": "Yes",
+          "evidence_line_index": 2
+        },
+        {
+          "prompt": "Mai: Dancing! One, two, ___!",
+          "answer": "three",
+          "distractor": "five",
+          "evidence_line_index": 7
+        }
       ]
     },
     {
@@ -330,7 +1719,10 @@
       "unit": 6,
       "title": "Let’s go!",
       "scene_id": 4,
-      "speakers": ["Mai", "Ben"],
+      "speakers": [
+        "Mai",
+        "Ben"
+      ],
       "lines": [
         "Let’s go to the music room!",
         "OK, let’s go! Is this our music room?",
@@ -342,9 +1734,24 @@
       ],
       "hint": "library · thư viện  /  gym · nhà thể chất",
       "quiz": [
-        { "prompt": "Let’s go to the ___!", "answer": "music room", "distractor": "art room", "evidence_line_index": 0 },
-        { "prompt": "“No, it isn’t. It’s our ___.”", "answer": "library", "distractor": "classroom", "evidence_line_index": 2 },
-        { "prompt": "“No, it’s our ___!”", "answer": "gym", "distractor": "playground", "evidence_line_index": 4 }
+        {
+          "prompt": "Let’s go to the ___!",
+          "answer": "music room",
+          "distractor": "art room",
+          "evidence_line_index": 0
+        },
+        {
+          "prompt": "“No, it isn’t. It’s our ___.”",
+          "answer": "library",
+          "distractor": "classroom",
+          "evidence_line_index": 2
+        },
+        {
+          "prompt": "“No, it’s our ___!”",
+          "answer": "gym",
+          "distractor": "playground",
+          "evidence_line_index": 4
+        }
       ]
     },
     {
@@ -352,7 +1759,10 @@
       "unit": 8,
       "title": "May I come in?",
       "scene_id": 6,
-      "speakers": ["Ben", "Mr Long"],
+      "speakers": [
+        "Ben",
+        "Mr Long"
+      ],
       "lines": [
         "May I come in, Mr Long?",
         "Yes, you can. Sit down, please.",
@@ -365,9 +1775,24 @@
       ],
       "hint": "come in · vào lớp  /  go out · đi ra",
       "quiz": [
-        { "prompt": "Ben: May I come in?", "answer": "Yes", "distractor": "No", "evidence_line_index": 1 },
-        { "prompt": "Open your ___, please.", "answer": "book", "distractor": "pencil case", "evidence_line_index": 3 },
-        { "prompt": "Ben: May I go out?", "answer": "No", "distractor": "Yes", "evidence_line_index": 7 }
+        {
+          "prompt": "Ben: May I come in?",
+          "answer": "Yes",
+          "distractor": "No",
+          "evidence_line_index": 1
+        },
+        {
+          "prompt": "Open your ___, please.",
+          "answer": "book",
+          "distractor": "pencil case",
+          "evidence_line_index": 3
+        },
+        {
+          "prompt": "Ben: May I go out?",
+          "answer": "No",
+          "distractor": "Yes",
+          "evidence_line_index": 7
+        }
       ]
     },
     {
@@ -375,7 +1800,9 @@
       "unit": 9,
       "title": "My school bag",
       "scene_id": 7,
-      "speakers": ["Mai"],
+      "speakers": [
+        "Mai"
+      ],
       "lines": [
         "Hi! I’m Mai. I have a school bag.",
         "What colour is it? It’s red.",
@@ -385,9 +1812,24 @@
       ],
       "hint": "school bag · cặp sách  /  ruler · thước kẻ",
       "quiz": [
-        { "prompt": "The school bag is ___.", "answer": "red", "distractor": "yellow", "evidence_line_index": 1 },
-        { "prompt": "The ruler is blue.", "answer": "No", "distractor": "Yes", "evidence_line_index": 2 },
-        { "prompt": "What colour is the pen?", "answer": "blue", "distractor": "red", "evidence_line_index": 3 }
+        {
+          "prompt": "The school bag is ___.",
+          "answer": "red",
+          "distractor": "yellow",
+          "evidence_line_index": 1
+        },
+        {
+          "prompt": "The ruler is blue.",
+          "answer": "No",
+          "distractor": "Yes",
+          "evidence_line_index": 2
+        },
+        {
+          "prompt": "What colour is the pen?",
+          "answer": "blue",
+          "distractor": "red",
+          "evidence_line_index": 3
+        }
       ]
     },
     {
@@ -395,7 +1837,10 @@
       "unit": 10,
       "title": "At break time",
       "scene_id": 5,
-      "speakers": ["Ben", "Mai"],
+      "speakers": [
+        "Ben",
+        "Mai"
+      ],
       "lines": [
         "What do you do at break time, Mai?",
         "I play badminton. What do you do at break time?",
@@ -407,9 +1852,24 @@
       ],
       "hint": "break time · giờ ra chơi  /  playground · sân chơi",
       "quiz": [
-        { "prompt": "Mai: I ___.", "answer": "play badminton", "distractor": "play football", "evidence_line_index": 1 },
-        { "prompt": "Ben: I play chess.", "answer": "No", "distractor": "Yes", "evidence_line_index": 2 },
-        { "prompt": "Let’s go to the ___!", "answer": "playground", "distractor": "library", "evidence_line_index": 6 }
+        {
+          "prompt": "Mai: I ___.",
+          "answer": "play badminton",
+          "distractor": "play football",
+          "evidence_line_index": 1
+        },
+        {
+          "prompt": "Ben: I play chess.",
+          "answer": "No",
+          "distractor": "Yes",
+          "evidence_line_index": 2
+        },
+        {
+          "prompt": "Let’s go to the ___!",
+          "answer": "playground",
+          "distractor": "library",
+          "evidence_line_index": 6
+        }
       ]
     }
   ]

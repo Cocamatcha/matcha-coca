@@ -845,6 +845,7 @@ h1, h2, h3, .brand-name, .level-title, .hero-title, .section-heading {
 .clay-veh { background-image: url('../images/clay-vehicles-toys.png'); background-size: 400% 400%; }
 .clay-nat { background-image: url('../images/clay-food-nature.png'); background-size: 400% 400%; }
 .clay-sch { background-image: url('../images/clay-school-daily.png'); background-size: 400% 400%; }
+.clay-en { background-image: url('../images/clay-english-extra.png'); background-size: 400% 400%; }
 
 /* Bộ chuyển đổi 2 bé hiện cả 2 icon Colt (Coca) & Jessie (Matcha) */
 .dual-profile-switcher {

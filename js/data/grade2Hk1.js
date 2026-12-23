@@ -356,80 +356,80 @@ export const grade2Hk1Data = {
       {
         unit: 1, title: 'Unit 1: At my birthday party',
         vocab: [
-          { en: 'pasta', vi: 'mì ống', icon: '🍝' },
-          { en: 'popcorn', vi: 'bắp rang', icon: '🍿' },
-          { en: 'pizza', vi: 'bánh pizza', icon: '🍕' },
-          { en: 'birthday', vi: 'sinh nhật', icon: '🎂' },
-          { en: 'party', vi: 'bữa tiệc', icon: '🎉' }
+          { en: 'pasta', ipa: '/ˈpæstə/', read: 'pát-tơ', vi: 'mì ống', icon: '🍝' },
+          { en: 'popcorn', ipa: '/ˈpɒpkɔːn/', read: 'póp-con', vi: 'bắp rang', icon: '🍿' },
+          { en: 'pizza', ipa: '/ˈpiːtsə/', read: 'pít-zơ', vi: 'bánh pizza', icon: '🍕' },
+          { en: 'birthday', ipa: '/ˈbɜːθdeɪ/', read: 'bớt-đây', vi: 'sinh nhật', icon: '🎂' },
+          { en: 'party', ipa: '/ˈpɑːti/', read: 'pa-ti', vi: 'bữa tiệc', icon: '🎉' }
         ],
         structures: ['The pizza is yummy.', 'I like pasta.', "It's my birthday party."]
       },
       {
         unit: 2, title: 'Unit 2: In the backyard',
         vocab: [
-          { en: 'kite', vi: 'diều', icon: '🪁' },
-          { en: 'bike', vi: 'xe đạp', icon: '🚲' },
-          { en: 'kitten', vi: 'mèo con', icon: '🐱' },
-          { en: 'backyard', vi: 'sân sau', icon: '🏡' }
+          { en: 'kite', ipa: '/kaɪt/', read: 'kai-t', vi: 'diều', icon: '🪁' },
+          { en: 'bike', ipa: '/baɪk/', read: 'baik', vi: 'xe đạp', icon: '🚲' },
+          { en: 'kitten', ipa: '/ˈkɪtn/', read: 'kít-tần', vi: 'mèo con', icon: '🐱' },
+          { en: 'backyard', ipa: '/ˌbækˈjɑːd/', read: 'béc-dát', vi: 'sân sau', icon: '🏡' }
         ],
         structures: ['Is she flying a kite? → Yes, she is.', "Is he riding a bike? → No, he isn't.", 'He is playing with a kitten.']
       },
       {
         unit: 3, title: 'Unit 3: At the seaside',
         vocab: [
-          { en: 'sail', vi: 'cánh buồm', icon: '⛵' },
-          { en: 'sand', vi: 'cát', icon: '🏖️' },
-          { en: 'sea', vi: 'biển', icon: '🌊' },
-          { en: 'seaside', vi: 'bờ biển', icon: '🏝️' }
+          { en: 'sail', ipa: '/seɪl/', read: 'xây-l', vi: 'cánh buồm', icon: '⛵' },
+          { en: 'sand', ipa: '/sænd/', read: 'xen-đ', vi: 'cát', icon: '🏖️' },
+          { en: 'sea', ipa: '/siː/', read: 'xi', vi: 'biển', icon: '🌊' },
+          { en: 'seaside', ipa: '/ˈsiːsaɪd/', read: 'xi-xai-đ', vi: 'bờ biển', icon: '🏝️' }
         ],
         structures: ["Let's look at the sand.", 'I can see the sea.', "We're at the seaside."]
       },
       {
         unit: 4, title: 'Unit 4: In the countryside',
         vocab: [
-          { en: 'rainbow', vi: 'cầu vồng', icon: '🌈' },
-          { en: 'river', vi: 'sông', icon: '🏞️' },
-          { en: 'road', vi: 'con đường', icon: '🛣️' },
-          { en: 'countryside', vi: 'vùng nông thôn', icon: '🌾' }
+          { en: 'rainbow', ipa: '/ˈreɪnbəʊ/', read: 'rên-bâu', vi: 'cầu vồng', icon: '🌈' },
+          { en: 'river', ipa: '/ˈrɪvə/', read: 'ri-vơ', vi: 'sông', icon: '🏞️' },
+          { en: 'road', ipa: '/rəʊd/', read: 'râu-đ', vi: 'con đường', icon: '🛣️' },
+          { en: 'countryside', ipa: '/ˈkʌntrisaɪd/', read: 'căn-tri-xai-đ', vi: 'vùng nông thôn', icon: '🌾' }
         ],
         structures: ['What can you see? → I can see a rainbow.', "Let's look at the river."]
       },
       {
         unit: 5, title: 'Unit 5: In the classroom',
         vocab: [
-          { en: 'question', vi: 'câu hỏi', icon: '❓' },
-          { en: 'square', vi: 'hình vuông', icon: '🟦' },
-          { en: 'quiz', vi: 'bài đố', icon: '📝' },
-          { en: 'classroom', vi: 'lớp học', icon: '🏫' }
+          { en: 'question', ipa: '/ˈkwestʃən/', read: 'quét-chần', vi: 'câu hỏi', icon: '❓' },
+          { en: 'square', ipa: '/skweə/', read: 'x-que-ơ', vi: 'hình vuông', icon: '🟦' },
+          { en: 'quiz', ipa: '/kwɪz/', read: 'quít-z', vi: 'bài đố', icon: '📝' },
+          { en: 'classroom', ipa: '/ˈklɑːsruːm/', read: 'clát-rum', vi: 'lớp học', icon: '🏫' }
         ],
         structures: ["What's he doing? → He's doing a quiz.", "He's colouring a square.", "She's answering a question."]
       },
       {
         unit: 6, title: 'Unit 6: On the farm',
         vocab: [
-          { en: 'fox', vi: 'con cáo', icon: '🦊' },
-          { en: 'ox', vi: 'bò đực', icon: '🐂' },
-          { en: 'box', vi: 'cái hộp', icon: '📦' },
-          { en: 'farm', vi: 'nông trại', icon: '🚜' }
+          { en: 'fox', ipa: '/fɒks/', read: 'phóc-x', vi: 'con cáo', icon: '🦊' },
+          { en: 'ox', ipa: '/ɒks/', read: 'óc-x', vi: 'bò đực', icon: '🐂' },
+          { en: 'box', ipa: '/bɒks/', read: 'bóc-x', vi: 'cái hộp', icon: '📦' },
+          { en: 'farm', ipa: '/fɑːm/', read: 'pham', vi: 'nông trại', icon: '🚜' }
         ],
         structures: ['Is there a fox? → Yes, there is. / No, there isn’t.', 'There is a fox.', 'This is a farm.']
       },
       {
         unit: 7, title: 'Unit 7: In the kitchen',
         vocab: [
-          { en: 'juice', vi: 'nước ép', icon: '🧃' },
-          { en: 'jelly', vi: 'thạch', icon: '🍮' },
-          { en: 'jam', vi: 'mứt', icon: '🍓' },
-          { en: 'kitchen', vi: 'nhà bếp', icon: '🍳' }
+          { en: 'juice', ipa: '/dʒuːs/', read: 'du-x', vi: 'nước ép', icon: '🧃' },
+          { en: 'jelly', ipa: '/ˈdʒeli/', read: 'de-li', vi: 'thạch', icon: '🍮' },
+          { en: 'jam', ipa: '/dʒæm/', read: 'dem', vi: 'mứt', icon: '🍓' },
+          { en: 'kitchen', ipa: '/ˈkɪtʃɪn/', read: 'kít-chần', vi: 'nhà bếp', icon: '🍳' }
         ],
         structures: ['Pass me the jam, please.', 'Here you are.', 'I like juice.']
       },
       {
         unit: 8, title: 'Unit 8: In the village',
         vocab: [
-          { en: 'village', vi: 'ngôi làng', icon: '🏘️' },
-          { en: 'van', vi: 'xe tải nhỏ', icon: '🚐' },
-          { en: 'volleyball', vi: 'bóng chuyền', icon: '🏐' }
+          { en: 'village', ipa: '/ˈvɪlɪdʒ/', read: 'vi-lịt-j', vi: 'ngôi làng', icon: '🏘️' },
+          { en: 'van', ipa: '/væn/', read: 'ven', vi: 'xe tải nhỏ', icon: '🚐' },
+          { en: 'volleyball', ipa: '/ˈvɒlibɔːl/', read: 'vo-li-bôl', vi: 'bóng chuyền', icon: '🏐' }
         ],
         structures: ["Can you draw a village? → Yes, I can. / No, I can't.", 'This is a van.']
       }
@@ -456,16 +456,16 @@ export const grade2Hk1Data = {
       { prompt: 'Pass me the jam, ____.', options: ['please', 'yummy', 'there', 'near'], answerIndex: 0, explanation: 'Mẫu câu lịch sự Unit 7: "Pass me the jam, please."' }
     ],
     missingLetters: [
-      { masked: 'p _ z z a', answer: 'i', full: 'pizza', vi: 'bánh pizza', icon: '🍕' },
-      { masked: 'k _ t e', answer: 'i', full: 'kite', vi: 'cánh diều', icon: '🪁' },
-      { masked: 's _ a', answer: 'e', full: 'sea', vi: 'biển', icon: '🌊' },
-      { masked: 'r _ v e r', answer: 'i', full: 'river', vi: 'dòng sông', icon: '🏞️' },
-      { masked: 'q u _ z', answer: 'i', full: 'quiz', vi: 'bài đố', icon: '📝' },
-      { masked: 'f _ x', answer: 'o', full: 'fox', vi: 'con cáo', icon: '🦊' },
-      { masked: 'j _ l l y', answer: 'e', full: 'jelly', vi: 'thạch', icon: '🍮' },
-      { masked: 'v _ n', answer: 'a', full: 'van', vi: 'xe tải nhỏ', icon: '🚐' },
-      { masked: 's _ n d', answer: 'a', full: 'sand', vi: 'cát', icon: '🏖️' },
-      { masked: 'p a s _ a', answer: 't', full: 'pasta', vi: 'mì ống', icon: '🍝' }
+      { masked: 'p _ z z a', answer: 'i', full: 'pizza', ipa: '/ˈpiːtsə/', read: 'pít-zơ', vi: 'bánh pizza', icon: '🍕' },
+      { masked: 'k _ t e', answer: 'i', full: 'kite', ipa: '/kaɪt/', read: 'kai-t', vi: 'cánh diều', icon: '🪁' },
+      { masked: 's _ a', answer: 'e', full: 'sea', ipa: '/siː/', read: 'xi', vi: 'biển', icon: '🌊' },
+      { masked: 'r _ v e r', answer: 'i', full: 'river', ipa: '/ˈrɪvə/', read: 'ri-vơ', vi: 'dòng sông', icon: '🏞️' },
+      { masked: 'q u _ z', answer: 'i', full: 'quiz', ipa: '/kwɪz/', read: 'quít-z', vi: 'bài đố', icon: '📝' },
+      { masked: 'f _ x', answer: 'o', full: 'fox', ipa: '/fɒks/', read: 'phóc-x', vi: 'con cáo', icon: '🦊' },
+      { masked: 'j _ l l y', answer: 'e', full: 'jelly', ipa: '/ˈdʒeli/', read: 'de-li', vi: 'thạch', icon: '🍮' },
+      { masked: 'v _ n', answer: 'a', full: 'van', ipa: '/væn/', read: 'ven', vi: 'xe tải nhỏ', icon: '🚐' },
+      { masked: 's _ n d', answer: 'a', full: 'sand', ipa: '/sænd/', read: 'xen-đ', vi: 'cát', icon: '🏖️' },
+      { masked: 'p a s _ a', answer: 't', full: 'pasta', ipa: '/ˈpæstə/', read: 'pát-tơ', vi: 'mì ống', icon: '🍝' }
     ],
     reorderSentences: [
       { words: ['kite', 'flying', 'is', 'a', 'She', '.'], answer: 'She is flying a kite .' },

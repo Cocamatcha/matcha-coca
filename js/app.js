@@ -14,6 +14,7 @@ import { renderParentView } from './parent.js';
 import { renderEnglishHub } from './english/englishHub.js';
 import { renderExamArena } from './examArena/arenaHub.js';
 import { renderGrade2Hk1Hub } from './grade2Hk1Hub.js';
+import { setScratchpadVisible } from './scratchpad.js';
 import { mountPreprimaryBookHub } from './preprimaryBooks.js';
 import { mountKnttSection, renderKnttLessonPlayer } from './knttHub.js';
 import {
@@ -103,6 +104,7 @@ function renderStarsBadge(lessonId, completedLessons) {
 
 // Trang chủ: Chọn 3 cấp độ học tập
 function renderHome() {
+  setScratchpadVisible(false);
   currentView = { name: 'home' };
   const state = loadState();
   const completedCount = Object.keys(state.completedLessons).length;

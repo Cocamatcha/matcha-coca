@@ -11,13 +11,68 @@
       "title_en": "Colours",
       "title_vi": "Màu sắc",
       "icon": "🌈",
-      "sample_sentences": ["Red!", "Blue!", "Yellow!", "Green!"],
+      "sample_sentences": [
+        "Red!",
+        "Blue!",
+        "Yellow!",
+        "Green!"
+      ],
       "vocab": [
-        { "id": "pre_c0", "en": "red", "ipa": "/red/", "vi": "màu đỏ", "media": { "type": "color", "value": "red" } },
-        { "id": "pre_c1", "en": "blue", "ipa": "/bluː/", "vi": "màu xanh dương", "media": { "type": "color", "value": "blue" } },
-        { "id": "pre_c2", "en": "yellow", "ipa": "/ˈjeləʊ/", "vi": "màu vàng", "media": { "type": "color", "value": "#ffde00" } },
-        { "id": "pre_c3", "en": "green", "ipa": "/ɡriːn/", "vi": "màu xanh lá", "media": { "type": "color", "value": "#2E7D32" } },
-        { "id": "pre_c4", "en": "orange", "ipa": "/ˈɒrɪndʒ/", "vi": "màu cam", "media": { "type": "color", "value": "#FB8C00" } }
+        {
+          "id": "pre_c0",
+          "en": "red",
+          "ipa": "/red/",
+          "vi": "màu đỏ",
+          "media": {
+            "type": "color",
+            "value": "red"
+          },
+          "read": "rét"
+        },
+        {
+          "id": "pre_c1",
+          "en": "blue",
+          "ipa": "/bluː/",
+          "vi": "màu xanh dương",
+          "media": {
+            "type": "color",
+            "value": "blue"
+          },
+          "read": "blu"
+        },
+        {
+          "id": "pre_c2",
+          "en": "yellow",
+          "ipa": "/ˈjeləʊ/",
+          "vi": "màu vàng",
+          "media": {
+            "type": "color",
+            "value": "#ffde00"
+          },
+          "read": "de-lâu"
+        },
+        {
+          "id": "pre_c3",
+          "en": "green",
+          "ipa": "/ɡriːn/",
+          "vi": "màu xanh lá",
+          "media": {
+            "type": "color",
+            "value": "#2E7D32"
+          },
+          "read": "grin"
+        },
+        {
+          "id": "pre_c4",
+          "en": "orange",
+          "ipa": "/ˈɒrɪndʒ/",
+          "vi": "màu cam",
+          "media": {
+            "type": "color",
+            "value": "#FB8C00"
+          },
+          "read": "o-rin-j"
+        }
       ]
     },
     {
@@ -27,13 +82,67 @@
       "title_en": "Animals",
       "title_vi": "Con vật quanh bé",
       "icon": "🐶",
-      "sample_sentences": ["Hello, cat!", "A big dog!", "Cute duck!"],
+      "sample_sentences": [
+        "Hello, cat!",
+        "A big dog!",
+        "Cute duck!"
+      ],
       "vocab": [
-        { "id": "pre_a0", "en": "cat", "ipa": "/kæt/", "vi": "con mèo", "media": { "type": "emoji_or_text", "value": "🐱" } },
-        { "id": "pre_a1", "en": "dog", "ipa": "/dɒɡ/", "vi": "con chó", "media": { "type": "emoji_or_text", "value": "🐶" } },
-        { "id": "pre_a2", "en": "duck", "ipa": "/dʌk/", "vi": "con vịt", "media": { "type": "emoji_or_text", "value": "🦆" } },
-        { "id": "pre_a3", "en": "fish", "ipa": "/fɪʃ/", "vi": "con cá", "media": { "type": "emoji_or_text", "value": "🐟" } },
-        { "id": "pre_a4", "en": "bird", "ipa": "/bɜːd/", "vi": "con chim", "media": { "type": "emoji_or_text", "value": "🐦" } }
+        {
+          "id": "pre_a0",
+          "en": "cat",
+          "ipa": "/kæt/",
+          "vi": "con mèo",
+          "media": {
+            "type": "emoji_or_text",
+            "value": "🐱"
+          },
+          "read": "két"
+        },
+        {
+          "id": "pre_a1",
+          "en": "dog",
+          "ipa": "/dɒɡ/",
+          "vi": "con chó",
+          "media": {
+            "type": "emoji_or_text",
+            "value": "🐶"
+          },
+          "read": "đóc"
+        },
+        {
+          "id": "pre_a2",
+          "en": "duck",
+          "ipa": "/dʌk/",
+          "vi": "con vịt",
+          "media": {
+            "type": "emoji_or_text",
+            "value": "🦆"
+          },
+          "read": "đắc"
+        },
+        {
+          "id": "pre_a3",
+          "en": "fish",
+          "ipa": "/fɪʃ/",
+          "vi": "con cá",
+          "media": {
+            "type": "emoji_or_text",
+            "value": "🐟"
+          },
+          "read": "phít-sh"
+        },
+        {
+          "id": "pre_a4",
+          "en": "bird",
+          "ipa": "/bɜːd/",
+          "vi": "con chim",
+          "media": {
+            "type": "emoji_or_text",
+            "value": "🐦"
+          },
+          "read": "bớt"
+        }
       ]
     },
     {
@@ -43,13 +152,66 @@
       "title_en": "Yummy Fruits",
       "title_vi": "Hoa quả ngon",
       "icon": "🍎",
-      "sample_sentences": ["Yummy apple!", "I like banana!"],
+      "sample_sentences": [
+        "Yummy apple!",
+        "I like banana!"
+      ],
       "vocab": [
-        { "id": "pre_f0", "en": "apple", "ipa": "/ˈæpl/", "vi": "quả táo", "media": { "type": "emoji_or_text", "value": "🍎" } },
-        { "id": "pre_f1", "en": "banana", "ipa": "/bəˈnɑːnə/", "vi": "quả chuối", "media": { "type": "emoji_or_text", "value": "🍌" } },
-        { "id": "pre_f2", "en": "grapes", "ipa": "/ɡreɪps/", "vi": "chùm nho", "media": { "type": "emoji_or_text", "value": "🍇" } },
-        { "id": "pre_f3", "en": "mango", "ipa": "/ˈmæŋɡəʊ/", "vi": "quả xoài", "media": { "type": "emoji_or_text", "value": "🥭" } },
-        { "id": "pre_f4", "en": "melon", "ipa": "/ˈmelən/", "vi": "quả dưa", "media": { "type": "emoji_or_text", "value": "🍉" } }
+        {
+          "id": "pre_f0",
+          "en": "apple",
+          "ipa": "/ˈæpl/",
+          "vi": "quả táo",
+          "media": {
+            "type": "emoji_or_text",
+            "value": "🍎"
+          },
+          "read": "ép-pồ"
+        },
+        {
+          "id": "pre_f1",
+          "en": "banana",
+          "ipa": "/bəˈnɑːnə/",
+          "vi": "quả chuối",
+          "media": {
+            "type": "emoji_or_text",
+            "value": "🍌"
+          },
+          "read": "bơ-na-nơ"
+        },
+        {
+          "id": "pre_f2",
+          "en": "grapes",
+          "ipa": "/ɡreɪps/",
+          "vi": "chùm nho",
+          "media": {
+            "type": "emoji_or_text",
+            "value": "🍇"
+          },
+          "read": "grây-p-x"
+        },
+        {
+          "id": "pre_f3",
+          "en": "mango",
+          "ipa": "/ˈmæŋɡəʊ/",
+          "vi": "quả xoài",
+          "media": {
+            "type": "emoji_or_text",
+            "value": "🥭"
+          },
+          "read": "meng-gâu"
+        },
+        {
+          "id": "pre_f4",
+          "en": "melon",
+          "ipa": "/ˈmelən/",
+          "vi": "quả dưa",
+          "media": {
+            "type": "emoji_or_text",
+            "value": "🍉"
+          },
+          "read": "me-lần"
+        }
       ]
     },
     {
@@ -59,13 +221,66 @@
       "title_en": "My Family",
       "title_vi": "Gia đình của bé",
       "icon": "👨‍👩‍👧",
-      "sample_sentences": ["I love Mom!", "I love Dad!"],
+      "sample_sentences": [
+        "I love Mom!",
+        "I love Dad!"
+      ],
       "vocab": [
-        { "id": "pre_fm0", "en": "mom", "ipa": "/mɒm/", "vi": "mẹ", "media": { "type": "emoji_or_text", "value": "👩" } },
-        { "id": "pre_fm1", "en": "dad", "ipa": "/dæd/", "vi": "bố", "media": { "type": "emoji_or_text", "value": "👨" } },
-        { "id": "pre_fm2", "en": "baby", "ipa": "/ˈbeɪbi/", "vi": "em bé", "media": { "type": "emoji_or_text", "value": "👶" } },
-        { "id": "pre_fm3", "en": "grandma", "ipa": "/ˈɡrænmɑː/", "vi": "bà", "media": { "type": "emoji_or_text", "value": "👵" } },
-        { "id": "pre_fm4", "en": "grandpa", "ipa": "/ˈɡrænpɑː/", "vi": "ông", "media": { "type": "emoji_or_text", "value": "👴" } }
+        {
+          "id": "pre_fm0",
+          "en": "mom",
+          "ipa": "/mɒm/",
+          "vi": "mẹ",
+          "media": {
+            "type": "emoji_or_text",
+            "value": "👩"
+          },
+          "read": "mom"
+        },
+        {
+          "id": "pre_fm1",
+          "en": "dad",
+          "ipa": "/dæd/",
+          "vi": "bố",
+          "media": {
+            "type": "emoji_or_text",
+            "value": "👨"
+          },
+          "read": "đét"
+        },
+        {
+          "id": "pre_fm2",
+          "en": "baby",
+          "ipa": "/ˈbeɪbi/",
+          "vi": "em bé",
+          "media": {
+            "type": "emoji_or_text",
+            "value": "👶"
+          },
+          "read": "bây-bi"
+        },
+        {
+          "id": "pre_fm3",
+          "en": "grandma",
+          "ipa": "/ˈɡrænmɑː/",
+          "vi": "bà",
+          "media": {
+            "type": "emoji_or_text",
+            "value": "👵"
+          },
+          "read": "gren-ma"
+        },
+        {
+          "id": "pre_fm4",
+          "en": "grandpa",
+          "ipa": "/ˈɡrænpɑː/",
+          "vi": "ông",
+          "media": {
+            "type": "emoji_or_text",
+            "value": "👴"
+          },
+          "read": "gren-pa"
+        }
       ]
     }
   ]

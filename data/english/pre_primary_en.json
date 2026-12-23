@@ -11,12 +11,56 @@
       "title_en": "Greetings",
       "title_vi": "Chào hỏi lễ phép",
       "icon": "👋",
-      "sample_sentences": ["Hello! I'm Coca.", "Good morning!", "Goodbye!"],
+      "sample_sentences": [
+        "Hello! I'm Coca.",
+        "Good morning!",
+        "Goodbye!"
+      ],
       "vocab": [
-        { "id": "prep_g0", "en": "hello", "ipa": "/həˈləʊ/", "vi": "xin chào", "media": { "type": "emoji_or_text", "value": "👋" } },
-        { "id": "prep_g1", "en": "goodbye", "ipa": "/ˌɡʊdˈbaɪ/", "vi": "tạm biệt", "media": { "type": "emoji_or_text", "value": "🙋" } },
-        { "id": "prep_g2", "en": "please", "ipa": "/pliːz/", "vi": "làm ơn", "media": { "type": "emoji_or_text", "value": "🙏" } },
-        { "id": "prep_g3", "en": "sorry", "ipa": "/ˈsɒri/", "vi": "xin lỗi", "media": { "type": "emoji_or_text", "value": "🙇" } }
+        {
+          "id": "prep_g0",
+          "en": "hello",
+          "ipa": "/həˈləʊ/",
+          "vi": "xin chào",
+          "media": {
+            "type": "emoji_or_text",
+            "value": "👋"
+          },
+          "read": "hơ-lâu"
+        },
+        {
+          "id": "prep_g1",
+          "en": "goodbye",
+          "ipa": "/ˌɡʊdˈbaɪ/",
+          "vi": "tạm biệt",
+          "media": {
+            "type": "emoji_or_text",
+            "value": "🙋"
+          },
+          "read": "gút-bai"
+        },
+        {
+          "id": "prep_g2",
+          "en": "please",
+          "ipa": "/pliːz/",
+          "vi": "làm ơn",
+          "media": {
+            "type": "emoji_or_text",
+            "value": "🙏"
+          },
+          "read": "pli-z"
+        },
+        {
+          "id": "prep_g3",
+          "en": "sorry",
+          "ipa": "/ˈsɒri/",
+          "vi": "xin lỗi",
+          "media": {
+            "type": "emoji_or_text",
+            "value": "🙇"
+          },
+          "read": "xo-ri"
+        }
       ]
     },
     {
@@ -26,13 +70,67 @@
       "title_en": "Numbers & Counting",
       "title_vi": "Số đếm 1–5",
       "icon": "🔢",
-      "sample_sentences": ["One apple.", "Three balls.", "Five stars."],
+      "sample_sentences": [
+        "One apple.",
+        "Three balls.",
+        "Five stars."
+      ],
       "vocab": [
-        { "id": "prep_n0", "en": "one", "ipa": "/wʌn/", "vi": "số một", "media": { "type": "emoji_or_text", "value": "1️⃣" } },
-        { "id": "prep_n1", "en": "two", "ipa": "/tuː/", "vi": "số hai", "media": { "type": "emoji_or_text", "value": "2️⃣" } },
-        { "id": "prep_n2", "en": "three", "ipa": "/θriː/", "vi": "số ba", "media": { "type": "emoji_or_text", "value": "3️⃣" } },
-        { "id": "prep_n3", "en": "four", "ipa": "/fɔː/", "vi": "số bốn", "media": { "type": "emoji_or_text", "value": "4️⃣" } },
-        { "id": "prep_n4", "en": "five", "ipa": "/faɪv/", "vi": "số năm", "media": { "type": "emoji_or_text", "value": "5️⃣" } }
+        {
+          "id": "prep_n0",
+          "en": "one",
+          "ipa": "/wʌn/",
+          "vi": "số một",
+          "media": {
+            "type": "emoji_or_text",
+            "value": "1️⃣"
+          },
+          "read": "uăn"
+        },
+        {
+          "id": "prep_n1",
+          "en": "two",
+          "ipa": "/tuː/",
+          "vi": "số hai",
+          "media": {
+            "type": "emoji_or_text",
+            "value": "2️⃣"
+          },
+          "read": "tu"
+        },
+        {
+          "id": "prep_n2",
+          "en": "three",
+          "ipa": "/θriː/",
+          "vi": "số ba",
+          "media": {
+            "type": "emoji_or_text",
+            "value": "3️⃣"
+          },
+          "read": "thri"
+        },
+        {
+          "id": "prep_n3",
+          "en": "four",
+          "ipa": "/fɔː/",
+          "vi": "số bốn",
+          "media": {
+            "type": "emoji_or_text",
+            "value": "4️⃣"
+          },
+          "read": "pho"
+        },
+        {
+          "id": "prep_n4",
+          "en": "five",
+          "ipa": "/faɪv/",
+          "vi": "số năm",
+          "media": {
+            "type": "emoji_or_text",
+            "value": "5️⃣"
+          },
+          "read": "phai-v"
+        }
       ]
     },
     {
@@ -42,12 +140,55 @@
       "title_en": "School Bag",
       "title_vi": "Đồ dùng vào Lớp 1",
       "icon": "🎒",
-      "sample_sentences": ["It's a book.", "It's a pencil."],
+      "sample_sentences": [
+        "It's a book.",
+        "It's a pencil."
+      ],
       "vocab": [
-        { "id": "prep_s0", "en": "book", "ipa": "/bʊk/", "vi": "quyển sách", "media": { "type": "emoji_or_text", "value": "📖" } },
-        { "id": "prep_s1", "en": "pencil", "ipa": "/ˈpensl/", "vi": "bút chì", "media": { "type": "emoji_or_text", "value": "✏️" } },
-        { "id": "prep_s2", "en": "bag", "ipa": "/bæɡ/", "vi": "cặp sách", "media": { "type": "emoji_or_text", "value": "🎒" } },
-        { "id": "prep_s3", "en": "crayon", "ipa": "/ˈkreɪən/", "vi": "bút sáp màu", "media": { "type": "emoji_or_text", "value": "🖍️" } }
+        {
+          "id": "prep_s0",
+          "en": "book",
+          "ipa": "/bʊk/",
+          "vi": "quyển sách",
+          "media": {
+            "type": "emoji_or_text",
+            "value": "📖"
+          },
+          "read": "búc"
+        },
+        {
+          "id": "prep_s1",
+          "en": "pencil",
+          "ipa": "/ˈpensl/",
+          "vi": "bút chì",
+          "media": {
+            "type": "emoji_or_text",
+            "value": "✏️"
+          },
+          "read": "pen-xồ"
+        },
+        {
+          "id": "prep_s2",
+          "en": "bag",
+          "ipa": "/bæɡ/",
+          "vi": "cặp sách",
+          "media": {
+            "type": "emoji_or_text",
+            "value": "🎒"
+          },
+          "read": "bég"
+        },
+        {
+          "id": "prep_s3",
+          "en": "crayon",
+          "ipa": "/ˈkreɪən/",
+          "vi": "bút sáp màu",
+          "media": {
+            "type": "emoji_or_text",
+            "value": "🖍️"
+          },
+          "read": "crây-ơn"
+        }
       ]
     },
     {
@@ -57,12 +198,55 @@
       "title_en": "Fun Shapes",
       "title_vi": "Hình khối vui",
       "icon": "🔺",
-      "sample_sentences": ["It's a circle.", "Look at the star!"],
+      "sample_sentences": [
+        "It's a circle.",
+        "Look at the star!"
+      ],
       "vocab": [
-        { "id": "prep_sh0", "en": "circle", "ipa": "/ˈsɜːkl/", "vi": "hình tròn", "media": { "type": "emoji_or_text", "value": "🔴" } },
-        { "id": "prep_sh1", "en": "square", "ipa": "/skweə/", "vi": "hình vuông", "media": { "type": "emoji_or_text", "value": "🟦" } },
-        { "id": "prep_sh2", "en": "triangle", "ipa": "/ˈtraɪæŋɡl/", "vi": "hình tam giác", "media": { "type": "emoji_or_text", "value": "🔺" } },
-        { "id": "prep_sh3", "en": "star", "ipa": "/stɑː/", "vi": "ngôi sao", "media": { "type": "emoji_or_text", "value": "⭐" } }
+        {
+          "id": "prep_sh0",
+          "en": "circle",
+          "ipa": "/ˈsɜːkl/",
+          "vi": "hình tròn",
+          "media": {
+            "type": "emoji_or_text",
+            "value": "🔴"
+          },
+          "read": "xơ-cồ"
+        },
+        {
+          "id": "prep_sh1",
+          "en": "square",
+          "ipa": "/skweə/",
+          "vi": "hình vuông",
+          "media": {
+            "type": "emoji_or_text",
+            "value": "🟦"
+          },
+          "read": "x-que-ơ"
+        },
+        {
+          "id": "prep_sh2",
+          "en": "triangle",
+          "ipa": "/ˈtraɪæŋɡl/",
+          "vi": "hình tam giác",
+          "media": {
+            "type": "emoji_or_text",
+            "value": "🔺"
+          },
+          "read": "trai-eng-gồ"
+        },
+        {
+          "id": "prep_sh3",
+          "en": "star",
+          "ipa": "/stɑː/",
+          "vi": "ngôi sao",
+          "media": {
+            "type": "emoji_or_text",
+            "value": "⭐"
+          },
+          "read": "x-ta"
+        }
       ]
     }
   ]

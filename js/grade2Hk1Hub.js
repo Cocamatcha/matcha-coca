@@ -482,6 +482,8 @@ export function renderGrade2Hk1Hub(container, { onBack, onStarsChange }) {
             <button class="g3-vocab-card" data-say="${v.en}">
               <div style="display:flex; justify-content:center; align-items:center; min-height:64px;">${renderClayVisual(v.icon, 'md')}</div>
               <div class="g3-v-en">${v.en}</div>
+              ${v.ipa ? `<div class="g3-v-ipa">${v.ipa}</div>` : ''}
+              ${v.read ? `<div class="g3-v-read">Đọc: ${v.read}</div>` : ''}
               <div class="g3-v-vi">${v.vi}</div>
               <span class="g3-v-spk">🔊 Nghe</span>
             </button>
@@ -573,7 +575,9 @@ export function renderGrade2Hk1Hub(container, { onBack, onStarsChange }) {
       stage.innerHTML = `
         <div class="en-fc-wrap">
           <div class="en-fc-meta">Complete the missing letter • Từ ${idx + 1}/${list.length}</div>
-          <div style="font-size:3.5rem;">${item.icon}</div>
+          <div style="display:flex; justify-content:center; align-items:center; min-height:84px;">${renderClayVisual(item.icon, 'lg')}</div>
+          ${item.ipa ? `<div class="g3-v-ipa">${item.ipa}</div>` : ''}
+          ${item.read ? `<div class="g3-v-read">Đọc: ${item.read}</div>` : ''}
           <div class="en-fc-vi">${item.vi}</div>
           <div class="missing-word">${item.masked}</div>
           <div class="en-fc-controls">

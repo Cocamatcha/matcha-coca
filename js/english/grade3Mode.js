@@ -134,7 +134,7 @@ export function renderGrade3Track(container, trackMeta, data, { onProgressUpdate
       <div class="en-unit-pills">
         ${units.map((u, idx) => `
           <button class="en-unit-pill ${idx === activeUnitIdx ? 'active' : ''} ${prog.completedUnitCodes.includes(u.code) ? 'done' : ''}" data-u="${idx}">
-            <span>${u.icon}</span>
+            <span>${renderClayVisual(u.icon, 'xs')}</span>
             <span>${u.label}</span>
           </button>
         `).join('')}
@@ -142,7 +142,7 @@ export function renderGrade3Track(container, trackMeta, data, { onProgressUpdate
 
       <div class="g3-unit-banner">
         <div>
-          <h3>${unit.icon} ${unit.label}: ${unit.title_en}</h3>
+          <h3>${renderClayVisual(unit.icon, 'xs')} <span>${unit.label}: ${unit.title_en}</span></h3>
           <p>${unit.title_vi}</p>
         </div>
         <button class="btn-primary en-touch-btn" id="btn-mark-unit">✅ Hoàn thành ${unit.label} (+2 ⭐)</button>
@@ -153,7 +153,8 @@ export function renderGrade3Track(container, trackMeta, data, { onProgressUpdate
           <button class="g3-vocab-card" data-say="${v.en}">
             ${renderMediaHtml(v.media, v.en, 'md')}
             <div class="g3-v-en">${v.en}</div>
-            <div class="g3-v-ipa">${v.ipa || ''}</div>
+            ${v.ipa ? `<div class="g3-v-ipa">${v.ipa}</div>` : ''}
+            ${v.read ? `<div class="g3-v-read">Đọc: ${v.read}</div>` : ''}
             <div class="g3-v-vi">${v.vi}</div>
             <span class="g3-v-spk">🔊 Nghe</span>
           </button>
@@ -550,6 +551,7 @@ export function renderGrade3Track(container, trackMeta, data, { onProgressUpdate
             ${renderMediaHtml(w.media, w.en, 'lg')}
             <div class="en-fc-word">${w.en}</div>
             <div class="en-fc-ipa">${w.ipa || ''}</div>
+            ${w.read ? `<div class="en-fc-read">Đọc: ${w.read}</div>` : ''}
             ${flip ? `<div class="en-fc-vi">${w.vi}</div>` : `<div class="en-fc-hint">Chạm để lật nghĩa</div>`}
           </button>
           <div class="en-fc-controls">

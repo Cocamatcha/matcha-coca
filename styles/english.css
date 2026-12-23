@@ -552,9 +552,65 @@
 }
 
 .g3-v-en { font-size: 1.15rem; font-weight: 900; color: #0F172A; margin-top: 4px; }
-.g3-v-ipa { font-size: 0.82rem; color: #64748B; font-weight: 700; }
+.g3-v-ipa { font-size: 0.84rem; color: #475569; font-weight: 700; }
+.g3-v-read {
+  font-size: 0.78rem;
+  font-weight: 800;
+  color: #B45309;
+  background: #FEF3C7;
+  border: 1px solid #FDE68A;
+  padding: 2px 9px;
+  border-radius: 999px;
+  margin-top: 1px;
+}
+.en-fc-read {
+  font-size: 0.92rem;
+  font-weight: 800;
+  color: #B45309;
+  background: #FEF3C7;
+  border: 1.5px solid #FDE68A;
+  padding: 3px 12px;
+  border-radius: 999px;
+  margin-top: 4px;
+}
 .g3-v-vi { font-size: 0.92rem; font-weight: 800; color: #0F766E; }
 .g3-v-spk { font-size: 0.78rem; font-weight: 800; color: #2563EB; margin-top: 4px; }
+
+.en-unit-pill .clay-icon,
+.en-unit-pill .clay-svg-icon,
+.en-unit-pill .clay-num-badge {
+  width: 22px;
+  height: 22px;
+  font-size: 0.82rem;
+  vertical-align: middle;
+}
+.g3-unit-banner h3 {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.en-media-clay {
+  background: transparent;
+  border: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.en-media-clay .clay-icon,
+.en-media-clay .clay-svg-icon {
+  width: 68px;
+  height: 68px;
+}
+.en-media-sm.en-media-clay .clay-icon,
+.en-media-sm.en-media-clay .clay-svg-icon {
+  width: 48px;
+  height: 48px;
+}
+.en-media-lg.en-media-clay .clay-icon,
+.en-media-lg.en-media-clay .clay-svg-icon {
+  width: 96px;
+  height: 96px;
+}
 
 .g3-hub-grid {
   display: grid;

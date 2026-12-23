@@ -150,7 +150,41 @@ const OBJECT_EMOJI_MAP = {
   '👀': { sheet: 'clay-wb', pos: 'wb-pos-0-0' },
   '🖼️': { sheet: 'clay-tabs', pos: 'clay-pos-1-1' },
   '🇻🇳': { sheet: 'clay-main', pos: 'clay-pos-0-1' },
-  '🔊': { sheet: 'clay-tabs', pos: 'clay-pos-2-1' }
+  '🔊': { sheet: 'clay-tabs', pos: 'clay-pos-2-1' },
+
+  // Bảng 6: clay-english-extra.png (16 icon gia đình, chào hỏi & đồ dùng Tiếng Anh 3D đất sét)
+  '👩': { sheet: 'clay-en', pos: 'obj-0-0' },
+  '👨': { sheet: 'clay-en', pos: 'obj-1-0' },
+  '👶': { sheet: 'clay-en', pos: 'obj-2-0' },
+  '👵': { sheet: 'clay-en', pos: 'obj-3-0' },
+  '👴': { sheet: 'clay-en', pos: 'obj-0-1' },
+  '👋': { sheet: 'clay-en', pos: 'obj-1-1' },
+  '🙋': { sheet: 'clay-en', pos: 'obj-2-1' },
+  '🙏': { sheet: 'clay-en', pos: 'obj-3-1' },
+  '🙇': { sheet: 'clay-en', pos: 'obj-0-2' },
+  '☕': { sheet: 'clay-en', pos: 'obj-1-2' },
+  '👒': { sheet: 'clay-en', pos: 'obj-2-2' },
+  '🥫': { sheet: 'clay-en', pos: 'obj-3-2' },
+  '👜': { sheet: 'clay-en', pos: 'obj-0-3' },
+  '🛏️': { sheet: 'clay-en', pos: 'obj-1-3' },
+  '🪑': { sheet: 'clay-en', pos: 'obj-2-3' },
+  '🚪': { sheet: 'clay-en', pos: 'obj-3-3' },
+
+  // Đồng bộ thêm các emoji còn lại trong lộ trình Tiếng Anh 5 cấp & Đề cương Lớp 2
+  '🍰': { sheet: 'clay-veh', pos: 'obj-3-2' },
+  '🍽️': { sheet: 'clay-veh', pos: 'obj-2-3' },
+  '🍳': { sheet: 'clay-art0', pos: 'obj-0-2' },
+  '🏝️': { sheet: 'clay-nat', pos: 'obj-2-3' },
+  '🌾': { sheet: 'clay-nat', pos: 'obj-1-2' },
+  '🏘️': { sheet: 'clay-nat', pos: 'obj-1-2' },
+  '👨‍👩‍👧': { sheet: 'clay-en', pos: 'obj-0-0' },
+  '🏷️': { sheet: 'clay-tabs', pos: 'clay-pos-2-0' },
+  '👫': { sheet: 'clay-en', pos: 'obj-2-1' },
+  '👂': { sheet: 'clay-art0', pos: 'obj-0-0' },
+  '🏸': { sheet: 'clay-art2', pos: 'obj-3-2' },
+  '👉📦': { sheet: 'clay-sch', pos: 'obj-2-2' },
+  '👉 🏫': { sheet: 'clay-sch', pos: 'obj-0-0' },
+  '👉📖': { sheet: 'clay-sch', pos: 'obj-1-0' }
 };
 
 function makeClaySphereSvg(color1, color2, label) {
@@ -213,6 +247,16 @@ const SVG_EMOJI_MAP = {
   '8️⃣': () => makeClayNumberSvg('8'),
   '9️⃣': () => makeClayNumberSvg('9'),
   '🔟': () => makeClayNumberSvg('10'),
+  '1': () => makeClayNumberSvg('1'),
+  '2': () => makeClayNumberSvg('2'),
+  '3': () => makeClayNumberSvg('3'),
+  '4': () => makeClayNumberSvg('4'),
+  '5': () => makeClayNumberSvg('5'),
+  '6': () => makeClayNumberSvg('6'),
+  '7': () => makeClayNumberSvg('7'),
+  '8': () => makeClayNumberSvg('8'),
+  '9': () => makeClayNumberSvg('9'),
+  '10': () => makeClayNumberSvg('10'),
   '➡️': () => makeClayArrowSvg('right'),
   '⬅️': () => makeClayArrowSvg('left'),
   '⬆️': () => makeClayArrowSvg('up'),
@@ -229,7 +273,7 @@ export function renderClayVisual(visual, sizeClass = '') {
 
   if (OBJECT_EMOJI_MAP[str]) {
     const m = OBJECT_EMOJI_MAP[str];
-    const sz = sizeClass === 'lg' ? 'clay-obj-lg' : sizeClass === 'sm' ? 'clay-obj-sm' : 'clay-obj-md';
+    const sz = sizeClass === 'lg' ? 'clay-obj-lg' : sizeClass === 'sm' ? 'clay-obj-sm' : sizeClass === 'xs' ? 'clay-xs' : 'clay-obj-md';
     return `<span class="clay-icon ${m.sheet} ${sz} ${m.pos}" aria-label="${str}"></span>`;
   }
 

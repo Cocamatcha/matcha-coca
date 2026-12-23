@@ -11,12 +11,55 @@
       "title_en": "In the school playground",
       "title_vi": "Sân trường",
       "icon": "🏫",
-      "sample_sentences": ["Hi, I'm Bill.", "Look at the ball!"],
+      "sample_sentences": [
+        "Hi, I'm Bill.",
+        "Look at the ball!"
+      ],
       "vocab": [
-        { "id": "g1_w0", "en": "ball", "ipa": "/bɔːl/", "vi": "quả bóng", "media": { "type": "emoji_or_text", "value": "⚽" } },
-        { "id": "g1_w1", "en": "bike", "ipa": "/baɪk/", "vi": "xe đạp", "media": { "type": "emoji_or_text", "value": "🚲" } },
-        { "id": "g1_w2", "en": "book", "ipa": "/bʊk/", "vi": "quyển sách", "media": { "type": "emoji_or_text", "value": "📖" } },
-        { "id": "g1_w3", "en": "bag", "ipa": "/bæɡ/", "vi": "cái cặp", "media": { "type": "emoji_or_text", "value": "🎒" } }
+        {
+          "id": "g1_w0",
+          "en": "ball",
+          "ipa": "/bɔːl/",
+          "vi": "quả bóng",
+          "media": {
+            "type": "emoji_or_text",
+            "value": "⚽"
+          },
+          "read": "bôl"
+        },
+        {
+          "id": "g1_w1",
+          "en": "bike",
+          "ipa": "/baɪk/",
+          "vi": "xe đạp",
+          "media": {
+            "type": "emoji_or_text",
+            "value": "🚲"
+          },
+          "read": "baik"
+        },
+        {
+          "id": "g1_w2",
+          "en": "book",
+          "ipa": "/bʊk/",
+          "vi": "quyển sách",
+          "media": {
+            "type": "emoji_or_text",
+            "value": "📖"
+          },
+          "read": "búc"
+        },
+        {
+          "id": "g1_w3",
+          "en": "bag",
+          "ipa": "/bæɡ/",
+          "vi": "cái cặp",
+          "media": {
+            "type": "emoji_or_text",
+            "value": "🎒"
+          },
+          "read": "bég"
+        }
       ]
     },
     {
@@ -26,12 +69,55 @@
       "title_en": "In the dining room",
       "title_vi": "Trong phòng ăn",
       "icon": "🍽️",
-      "sample_sentences": ["I have a cake.", "I have a cup."],
+      "sample_sentences": [
+        "I have a cake.",
+        "I have a cup."
+      ],
       "vocab": [
-        { "id": "g1_u2_0", "en": "cake", "ipa": "/keɪk/", "vi": "bánh ngọt", "media": { "type": "emoji_or_text", "value": "🍰" } },
-        { "id": "g1_u2_1", "en": "cup", "ipa": "/kʌp/", "vi": "cái cốc", "media": { "type": "emoji_or_text", "value": "☕" } },
-        { "id": "g1_u2_2", "en": "car", "ipa": "/kɑː/", "vi": "ô tô đồ chơi", "media": { "type": "emoji_or_text", "value": "🚗" } },
-        { "id": "g1_u2_3", "en": "cat", "ipa": "/kæt/", "vi": "con mèo", "media": { "type": "emoji_or_text", "value": "🐱" } }
+        {
+          "id": "g1_u2_0",
+          "en": "cake",
+          "ipa": "/keɪk/",
+          "vi": "bánh ngọt",
+          "media": {
+            "type": "emoji_or_text",
+            "value": "🍰"
+          },
+          "read": "kâyk"
+        },
+        {
+          "id": "g1_u2_1",
+          "en": "cup",
+          "ipa": "/kʌp/",
+          "vi": "cái cốc",
+          "media": {
+            "type": "emoji_or_text",
+            "value": "☕"
+          },
+          "read": "cắp"
+        },
+        {
+          "id": "g1_u2_2",
+          "en": "car",
+          "ipa": "/kɑː/",
+          "vi": "ô tô đồ chơi",
+          "media": {
+            "type": "emoji_or_text",
+            "value": "🚗"
+          },
+          "read": "ca"
+        },
+        {
+          "id": "g1_u2_3",
+          "en": "cat",
+          "ipa": "/kæt/",
+          "vi": "con mèo",
+          "media": {
+            "type": "emoji_or_text",
+            "value": "🐱"
+          },
+          "read": "két"
+        }
       ]
     },
     {
@@ -41,12 +127,55 @@
       "title_en": "At the street market",
       "title_vi": "Ở khu chợ phố",
       "icon": "🍎",
-      "sample_sentences": ["This is my apple.", "That is a hat."],
+      "sample_sentences": [
+        "This is my apple.",
+        "That is a hat."
+      ],
       "vocab": [
-        { "id": "g1_u3_0", "en": "apple", "ipa": "/ˈæpl/", "vi": "quả táo", "media": { "type": "emoji_or_text", "value": "🍎" } },
-        { "id": "g1_u3_1", "en": "hat", "ipa": "/hæt/", "vi": "cái mũ", "media": { "type": "emoji_or_text", "value": "👒" } },
-        { "id": "g1_u3_2", "en": "can", "ipa": "/kæn/", "vi": "lon nước", "media": { "type": "emoji_or_text", "value": "🥫" } },
-        { "id": "g1_u3_3", "en": "bag", "ipa": "/bæɡ/", "vi": "túi xách", "media": { "type": "emoji_or_text", "value": "👜" } }
+        {
+          "id": "g1_u3_0",
+          "en": "apple",
+          "ipa": "/ˈæpl/",
+          "vi": "quả táo",
+          "media": {
+            "type": "emoji_or_text",
+            "value": "🍎"
+          },
+          "read": "ép-pồ"
+        },
+        {
+          "id": "g1_u3_1",
+          "en": "hat",
+          "ipa": "/hæt/",
+          "vi": "cái mũ",
+          "media": {
+            "type": "emoji_or_text",
+            "value": "👒"
+          },
+          "read": "hét"
+        },
+        {
+          "id": "g1_u3_2",
+          "en": "can",
+          "ipa": "/kæn/",
+          "vi": "lon nước",
+          "media": {
+            "type": "emoji_or_text",
+            "value": "🥫"
+          },
+          "read": "ken"
+        },
+        {
+          "id": "g1_u3_3",
+          "en": "bag",
+          "ipa": "/bæɡ/",
+          "vi": "túi xách",
+          "media": {
+            "type": "emoji_or_text",
+            "value": "👜"
+          },
+          "read": "bég"
+        }
       ]
     },
     {
@@ -56,12 +185,55 @@
       "title_en": "In the bedroom",
       "title_vi": "Trong phòng ngủ",
       "icon": "🛏️",
-      "sample_sentences": ["This is my bed.", "It's a desk."],
+      "sample_sentences": [
+        "This is my bed.",
+        "It's a desk."
+      ],
       "vocab": [
-        { "id": "g1_u4_0", "en": "bed", "ipa": "/bed/", "vi": "cái giường", "media": { "type": "emoji_or_text", "value": "🛏️" } },
-        { "id": "g1_u4_1", "en": "desk", "ipa": "/desk/", "vi": "bàn học", "media": { "type": "emoji_or_text", "value": "🪑" } },
-        { "id": "g1_u4_2", "en": "door", "ipa": "/dɔː/", "vi": "cánh cửa", "media": { "type": "emoji_or_text", "value": "🚪" } },
-        { "id": "g1_u4_3", "en": "duck", "ipa": "/dʌk/", "vi": "vịt đồ chơi", "media": { "type": "emoji_or_text", "value": "🦆" } }
+        {
+          "id": "g1_u4_0",
+          "en": "bed",
+          "ipa": "/bed/",
+          "vi": "cái giường",
+          "media": {
+            "type": "emoji_or_text",
+            "value": "🛏️"
+          },
+          "read": "bét"
+        },
+        {
+          "id": "g1_u4_1",
+          "en": "desk",
+          "ipa": "/desk/",
+          "vi": "bàn học",
+          "media": {
+            "type": "emoji_or_text",
+            "value": "🪑"
+          },
+          "read": "đét-x"
+        },
+        {
+          "id": "g1_u4_2",
+          "en": "door",
+          "ipa": "/dɔː/",
+          "vi": "cánh cửa",
+          "media": {
+            "type": "emoji_or_text",
+            "value": "🚪"
+          },
+          "read": "đo"
+        },
+        {
+          "id": "g1_u4_3",
+          "en": "duck",
+          "ipa": "/dʌk/",
+          "vi": "vịt đồ chơi",
+          "media": {
+            "type": "emoji_or_text",
+            "value": "🦆"
+          },
+          "read": "đắc"
+        }
       ]
     }
   ]

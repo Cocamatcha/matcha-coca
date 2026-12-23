@@ -4,6 +4,7 @@ import { loadTrackProgress } from './enStorage.js';
 import { renderStarterTrack } from './starterMode.js';
 import { renderGrade3Track } from './grade3Mode.js';
 import { sound } from '../audio.js';
+import { setScratchpadVisible } from '../scratchpad.js';
 
 let cachedConfig = null;
 const cachedTrackData = new Map();
@@ -30,6 +31,7 @@ async function getTrackData(trackMeta) {
 }
 
 export async function renderEnglishHub(container, { onBack, initialTrackId = 'preschool' } = {}) {
+  setScratchpadVisible(false);
   container.innerHTML = `<div class="en-loading">⏳ Đang tải Lộ trình Tiếng Anh liên cấp...</div>`;
 
   let config;

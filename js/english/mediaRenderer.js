@@ -1,6 +1,7 @@
 // Shared Media Renderer cho toàn bộ 5 cấp Tiếng Anh liên cấp
 // Hỗ trợ: sprite (sheet/cols/rows/x/y + fallback an toàn), color, emoji_or_text
 import { sound } from '../audio.js';
+import { renderClayVisual } from '../clayIcons.js';
 
 const spriteCheckCache = new Map();
 
@@ -54,8 +55,13 @@ export function renderMediaHtml(media, fallbackText = '🌟', size = 'md') {
     `;
   }
 
-  // Default: emoji_or_text
+  // Default: emoji_or_text -> ưu tiên icon 3D đất sét đồng bộ
   const val = media.value || safeFallback;
+  const claySize = size === 'lg' ? 'lg' : size === 'sm' ? 'sm' : 'md';
+  const clayHtml = renderClayVisual(val, claySize);
+  if (clayHtml && !clayHtml.includes('clay-fallback-bubble')) {
+    return `<div class="en-media ${sizeClass} en-media-clay">${clayHtml}</div>`;
+  }
   const isShortEmoji = [...String(val)].length <= 3;
   return `<div class="en-media ${sizeClass} ${isShortEmoji ? 'en-media-emoji' : 'en-media-text'}">${val}</div>`;
 }
