@@ -476,6 +476,52 @@ export const grade2Hk1Data = {
       { words: ["He's", 'quiz.', 'a', 'doing'], answer: "He's doing a quiz." },
       { words: ['I', 'road.', 'see', 'a', 'can'], answer: 'I can see a road.' },
       { words: ['there', 'Is', 'ox', 'an', '?'], answer: 'Is there an ox ?' }
+    ],
+    // PART A: LISTENING (Task 1 Listen & Circle + Task 2 Listen & Tick từ Đề cương Anh 2 - 26-27)
+    listening: [
+      { kind: 'circle', prompt: 'Task 1 (Câu 1): Nghe âm và khoanh chữ cái đúng (k / r):', speak: 'k, k, kite, kitten', options: [{ label: 'k', icon: '🪁' }, { label: 'r', icon: '🌈' }], answerIndex: 0, explanation: 'Âm /k/ trong kite, kitten ứng với chữ k.' },
+      { kind: 'circle', prompt: 'Task 1 (Câu 2): Nghe âm và khoanh chữ cái đúng (x / s):', speak: 's, s, sea, sand, sail', options: [{ label: 'x', icon: '🦊' }, { label: 's', icon: '🌊' }], answerIndex: 1, explanation: 'Âm /s/ trong sea, sand, sail ứng với chữ s.' },
+      { kind: 'circle', prompt: 'Task 1 (Câu 3): Nghe âm và khoanh chữ cái đúng (p / j):', speak: 'p, p, pizza, pasta, popcorn', options: [{ label: 'p', icon: '🍕' }, { label: 'j', icon: '🧃' }], answerIndex: 0, explanation: 'Âm /p/ trong pizza, pasta, popcorn ứng với chữ p.' },
+      { kind: 'circle', prompt: 'Task 1 (Câu 4): Nghe âm và khoanh chữ cái đúng (q / v):', speak: 'v, v, van, village, volleyball', options: [{ label: 'q', icon: '🟦' }, { label: 'v', icon: '🚐' }], answerIndex: 1, explanation: 'Âm /v/ trong van, village, volleyball ứng với chữ v.' },
+      { kind: 'tick', prompt: 'Task 2 (Câu 1): Listen and tick (Nghe và chọn tranh đúng):', speak: 'I like pasta.', options: [{ label: 'a. pizza', icon: '🍕' }, { label: 'b. pasta', icon: '🍝' }, { label: 'c. popcorn', icon: '🍿' }], answerIndex: 1, explanation: '"I like pasta." = Tớ thích mì ống.' },
+      { kind: 'tick', prompt: 'Task 2 (Câu 2): Listen and tick (Nghe và chọn tranh đúng):', speak: 'Is she flying a kite? Yes, she is.', options: [{ label: 'a. kite', icon: '🪁' }, { label: 'b. bike', icon: '🚲' }, { label: 'c. kitten', icon: '🐱' }], answerIndex: 0, explanation: '"flying a kite" = đang thả diều.' },
+      { kind: 'tick', prompt: 'Task 2 (Câu 3): Listen and tick (Nghe và chọn tranh đúng):', speak: 'Pass me the jelly, please.', options: [{ label: 'a. juice', icon: '🧃' }, { label: 'b. jam', icon: '🍓' }, { label: 'c. jelly', icon: '🍮' }], answerIndex: 2, explanation: '"Pass me the jelly, please." = Đưa giúp tớ đĩa thạch nhé.' },
+      { kind: 'tick', prompt: 'Task 2 (Câu 4): Listen and tick (Nghe và chọn tranh đúng):', speak: 'I can see a rainbow.', options: [{ label: 'a. river', icon: '🏞️' }, { label: 'b. rainbow', icon: '🌈' }, { label: 'c. road', icon: '🛣️' }], answerIndex: 1, explanation: '"I can see a rainbow." = Tớ có thể thấy một chiếc cầu vồng.' }
+    ],
+    // PART B - Task 2: Look and choose A, B, C or D (Nguyên văn 5 câu từ Đề cương)
+    lookAndChoose: [
+      { prompt: 'Look and choose (Câu 1): Đây là gì?', icon: '🏐', options: ['village', 'volleyball', 'jam', 'juice'], answerIndex: 1, explanation: 'Quả bóng chuyền = volleyball.' },
+      { prompt: 'Look and choose (Câu 2): Đây là gì?', icon: '🚐', options: ['car', 'van', 'taxi', 'bus'], answerIndex: 1, explanation: 'Xe tải nhỏ = van.' },
+      { prompt: 'Look and choose (Câu 3): Đây là gì?', icon: '🍮', options: ['jelly', 'cake', 'jam', 'pizza'], answerIndex: 0, explanation: 'Món thạch = jelly.' },
+      { prompt: 'Look and choose (Câu 4): Đây là gì?', icon: '🪁', options: ['kite', 'cake', 'grapes', 'van'], answerIndex: 0, explanation: 'Cánh diều = kite.' },
+      { prompt: 'Look and choose (Câu 5): Đây là gì?', icon: '🌈', options: ['rainbow', 'sea', 'box', 'sand'], answerIndex: 0, explanation: 'Cầu vồng = rainbow.' }
+    ],
+    // PART B - Task 3, Task 4 & Task 5: Read and Match / Read and Tick (Nguyên văn 14 câu từ Đề cương)
+    readAndMatch: [
+      { prompt: 'Task 3 (Câu 1): "I want some grapes." — Chọn tranh đúng:', options: [{ label: 'grapes', icon: '🍇' }, { label: 'pizza', icon: '🍕' }, { label: 'cake', icon: '🎂' }], answerIndex: 0, explanation: 'grapes = chùm nho.' },
+      { prompt: 'Task 3 (Câu 2): "I can see a van." — Chọn tranh đúng:', options: [{ label: 'kite', icon: '🪁' }, { label: 'van', icon: '🚐' }, { label: 'bike', icon: '🚲' }], answerIndex: 1, explanation: 'van = xe tải nhỏ.' },
+      { prompt: 'Task 3 (Câu 3): "Do you like volleyball?" — Chọn tranh đúng:', options: [{ label: 'volleyball', icon: '🏐' }, { label: 'popcorn', icon: '🍿' }, { label: 'pasta', icon: '🍝' }], answerIndex: 0, explanation: 'volleyball = bóng chuyền.' },
+      { prompt: 'Task 3 (Câu 4): "The pizza is yummy." — Chọn tranh đúng:', options: [{ label: 'jelly', icon: '🍮' }, { label: 'pizza', icon: '🍕' }, { label: 'juice', icon: '🧃' }], answerIndex: 1, explanation: 'pizza = bánh pizza.' },
+      { prompt: 'Task 3 (Câu 5): "There is a cake on the table." — Chọn tranh đúng:', options: [{ label: 'cake', icon: '🎂' }, { label: 'box', icon: '📦' }, { label: 'fox', icon: '🦊' }], answerIndex: 0, explanation: 'cake = bánh kem.' },
+      { prompt: 'Task 4 (Câu 1): "The popcorn is yummy." — Tick tranh đúng:', options: [{ label: 'pasta', icon: '🍝' }, { label: 'popcorn', icon: '🍿' }, { label: 'pizza', icon: '🍕' }], answerIndex: 1, explanation: 'popcorn = bắp rang bơ.' },
+      { prompt: 'Task 4 (Câu 2): "A: Is there a fox? — B: No, there isn\'t. There\'s a box."', options: [{ label: 'fox', icon: '🦊' }, { label: 'ox', icon: '🐂' }, { label: 'box', icon: '📦' }], answerIndex: 2, explanation: 'There\'s a box = Có một cái hộp (không phải con cáo).' },
+      { prompt: 'Task 4 (Câu 3): "A: Pass me the jelly, please. — B: Here you are."', options: [{ label: 'jelly', icon: '🍮' }, { label: 'jam', icon: '🍓' }, { label: 'juice', icon: '🧃' }], answerIndex: 0, explanation: 'jelly = thạch.' },
+      { prompt: 'Task 4 (Câu 4): "A: What can you see? — B: I can see a road."', options: [{ label: 'river', icon: '🏞️' }, { label: 'rainbow', icon: '🌈' }, { label: 'road', icon: '🛣️' }], answerIndex: 2, explanation: 'road = con đường.' },
+      { prompt: 'Task 5 (Câu 1): "Can you draw a van?" — Ghép tranh đúng:', options: [{ label: 'van', icon: '🚐' }, { label: 'river', icon: '🏞️' }, { label: 'square', icon: '🟦' }], answerIndex: 0, explanation: 'van = xe tải nhỏ.' },
+      { prompt: 'Task 5 (Câu 2): "She\'s colouring a square." — Ghép tranh đúng:', options: [{ label: 'fox', icon: '🦊' }, { label: 'square', icon: '🟦' }, { label: 'popcorn', icon: '🍿' }], answerIndex: 1, explanation: 'colouring a square = đang tô màu hình vuông.' },
+      { prompt: 'Task 5 (Câu 3): "I can see a river." — Ghép tranh đúng:', options: [{ label: 'river', icon: '🏞️' }, { label: 'road', icon: '🛣️' }, { label: 'sea', icon: '🌊' }], answerIndex: 0, explanation: 'river = dòng sông.' },
+      { prompt: 'Task 5 (Câu 4): "Is there a fox?" — Ghép tranh đúng:', options: [{ label: 'ox', icon: '🐂' }, { label: 'fox', icon: '🦊' }, { label: 'kitten', icon: '🐱' }], answerIndex: 1, explanation: 'fox = con cáo.' }
+    ],
+    // PART C - Task 1: Look and write (Nguyên văn 8 câu từ Đề cương)
+    lookAndWrite: [
+      { prompt: "1. Let's look at the _______________.", icon: '🌊', hint: 'biển (s _ _)', answer: 'sea', explanation: "Let's look at the sea." },
+      { prompt: '2. Pass me the _________________.', icon: '🍓', hint: 'mứt (j _ _)', answer: 'jam', explanation: 'Pass me the jam.' },
+      { prompt: '3. I want some _________________.', icon: '🍇', hint: 'nho (g r _ _ _ _)', answer: 'grapes', explanation: 'I want some grapes.' },
+      { prompt: '4. We are at the _________________.', icon: '🏝️', hint: 'bờ biển (s e a _ _ _ _)', answer: 'seaside', explanation: 'We are at the seaside.' },
+      { prompt: '5. There is a _______ on the table.', icon: '🎂', hint: 'bánh kem (c _ _ _)', answer: 'cake', explanation: 'There is a cake on the table.' },
+      { prompt: '6. The ____________ is yummy.', icon: '🍿', hint: 'bắp rang (p o p _ _ _ _)', answer: 'popcorn', explanation: 'The popcorn is yummy.' },
+      { prompt: "7. He's flying a ____________.", icon: '🪁', hint: 'cánh diều (k _ _ _)', answer: 'kite', explanation: "He's flying a kite." },
+      { prompt: '8. I can see a _________________.', icon: '🌈', hint: 'cầu vồng (r a i n _ _ _)', answer: 'rainbow', explanation: 'I can see a rainbow.' }
     ]
   }
 };

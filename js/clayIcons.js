@@ -1,5 +1,6 @@
 // Bộ chuyển đổi Icon 3D Đất Sét thống nhất cho toàn bộ UI & Bài tập của bé
-// Kết hợp 10 bảng PNG đã vẽ + SVG 3D đất sét bóng bẩy cho Hình khối, Màu sắc, Số đếm, Mũi tên & Đồng hồ
+// Kết hợp 10 bảng PNG đã vẽ + SVG 3D đất sét bóng bẩy chuẩn xác từng từ
+import { EXTRA_CLAY_SVGS } from './clayExtraSvgs.js';
 
 const OBJECT_EMOJI_MAP = {
   // Bảng 1: ui-icons-objects.png (16 hình cơ bản)
@@ -116,24 +117,9 @@ const OBJECT_EMOJI_MAP = {
   '🐾': { sheet: 'clay-ani', pos: 'obj-0-0' },
   '🔤': { sheet: 'clay-tabs', pos: 'clay-pos-0-0' },
   '🧮': { sheet: 'clay-wb', pos: 'wb-pos-0-1' },
-  '🍝': { sheet: 'clay-veh', pos: 'obj-2-3' },
-  '🍿': { sheet: 'clay-veh', pos: 'obj-0-3' },
   '🎉': { sheet: 'clay-veh', pos: 'obj-1-2' },
-  '🪁': { sheet: 'clay-veh', pos: 'obj-0-2' },
-  '🏡': { sheet: 'clay-nat', pos: 'obj-1-2' },
-  '🏖️': { sheet: 'clay-nat', pos: 'obj-2-3' },
-  '🛣️': { sheet: 'clay-nat', pos: 'obj-0-3' },
-  '🏞️': { sheet: 'clay-nat', pos: 'obj-2-3' },
   '🏫': { sheet: 'clay-sch', pos: 'obj-0-0' },
-  '🚜': { sheet: 'clay-veh', pos: 'obj-0-0' },
   '❓': { sheet: 'clay-wb', pos: 'wb-pos-0-0' },
-  '🐂': { sheet: 'clay-ani', pos: 'obj-0-0' },
-  '🍮': { sheet: 'clay-veh', pos: 'obj-0-3' },
-  '🧃': { sheet: 'clay-nat', pos: 'obj-0-0' },
-  '🚐': { sheet: 'clay-veh', pos: 'obj-0-0' },
-  '🏐': { sheet: 'clay-art2', pos: 'obj-3-2' },
-  '🎻': { sheet: 'clay-sch', pos: 'obj-0-3' },
-  '🐮': { sheet: 'clay-ani', pos: 'obj-0-0' },
   '💛': { sheet: 'clay-extra', pos: 'clay-pos-2-0' },
   '🧼': { sheet: 'clay-sch', pos: 'obj-1-2' },
   '🚦': { sheet: 'clay-veh', pos: 'obj-0-0' },
@@ -173,10 +159,6 @@ const OBJECT_EMOJI_MAP = {
   // Đồng bộ thêm các emoji còn lại trong lộ trình Tiếng Anh 5 cấp & Đề cương Lớp 2
   '🍰': { sheet: 'clay-veh', pos: 'obj-3-2' },
   '🍽️': { sheet: 'clay-veh', pos: 'obj-2-3' },
-  '🍳': { sheet: 'clay-art0', pos: 'obj-0-2' },
-  '🏝️': { sheet: 'clay-nat', pos: 'obj-2-3' },
-  '🌾': { sheet: 'clay-nat', pos: 'obj-1-2' },
-  '🏘️': { sheet: 'clay-nat', pos: 'obj-1-2' },
   '👨‍👩‍👧': { sheet: 'clay-en', pos: 'obj-0-0' },
   '🏷️': { sheet: 'clay-tabs', pos: 'clay-pos-2-0' },
   '👫': { sheet: 'clay-en', pos: 'obj-2-1' },
@@ -229,6 +211,7 @@ function makeClayArrowSvg(dir) {
 }
 
 const SVG_EMOJI_MAP = {
+  ...EXTRA_CLAY_SVGS,
   '🔴': () => makeClaySphereSvg('#FCA5A5', '#DC2626', 'red'),
   '🔵': () => makeClaySphereSvg('#93C5FD', '#2563EB', 'blue'),
   '🟡': () => makeClaySphereSvg('#FEF08A', '#EAB308', 'yellow'),

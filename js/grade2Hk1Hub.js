@@ -448,11 +448,15 @@ export function renderGrade2Hk1Hub(container, { onBack, onStarsChange }) {
         <div class="hk1-paper">
           <h2 class="hk1-paper-title">🇬🇧 ${en.title}</h2>
           <div class="en-mode-tabs" style="margin-bottom:16px;">
-            <button class="en-mode-tab ${subMode === 'vocab' ? 'active' : ''}" data-m="vocab">📚 Từ vựng & Mẫu câu (U1–8)</button>
-            <button class="en-mode-tab ${subMode === 'odd' ? 'active' : ''}" data-m="odd">🔍 Odd One Out (10 câu)</button>
-            <button class="en-mode-tab ${subMode === 'best' ? 'active' : ''}" data-m="best">✅ Trắc nghiệm (7 câu)</button>
-            <button class="en-mode-tab ${subMode === 'missing' ? 'active' : ''}" data-m="missing">🔤 Điền chữ cái (10 từ)</button>
-            <button class="en-mode-tab ${subMode === 'reorder' ? 'active' : ''}" data-m="reorder">📝 Xếp từ thành câu (8 câu)</button>
+            <button class="en-mode-tab ${subMode === 'vocab' ? 'active' : ''}" data-m="vocab">📚 Từ vựng &amp; Mẫu câu (U1–8)</button>
+            <button class="en-mode-tab ${subMode === 'listening' ? 'active' : ''}" data-m="listening">🎧 Part A: Listening (8 câu)</button>
+            <button class="en-mode-tab ${subMode === 'odd' ? 'active' : ''}" data-m="odd">🔍 B1: Odd One Out (10 câu)</button>
+            <button class="en-mode-tab ${subMode === 'look' ? 'active' : ''}" data-m="look">👀 B2: Look &amp; Choose (5 câu)</button>
+            <button class="en-mode-tab ${subMode === 'match' ? 'active' : ''}" data-m="match">🔗 B3–5: Read &amp; Match (13 câu)</button>
+            <button class="en-mode-tab ${subMode === 'best' ? 'active' : ''}" data-m="best">✅ B6: Trắc nghiệm (7 câu)</button>
+            <button class="en-mode-tab ${subMode === 'write' ? 'active' : ''}" data-m="write">✍️ C1: Look &amp; Write (8 câu)</button>
+            <button class="en-mode-tab ${subMode === 'missing' ? 'active' : ''}" data-m="missing">🔤 C2: Điền chữ cái (10 từ)</button>
+            <button class="en-mode-tab ${subMode === 'reorder' ? 'active' : ''}" data-m="reorder">📝 C3: Xếp câu (8 câu)</button>
           </div>
           <div id="en2-hk1-stage"></div>
         </div>
@@ -464,8 +468,12 @@ export function renderGrade2Hk1Hub(container, { onBack, onStarsChange }) {
 
       const stage = body.querySelector('#en2-hk1-stage');
       if (subMode === 'vocab') renderEnVocab(stage, en.units);
-      else if (subMode === 'odd') renderEnQuiz(stage, en.oddOneOut, 'en2-hk1-odd', 'Task 1: Odd One Out');
-      else if (subMode === 'best') renderEnQuiz(stage, en.bestAnswer, 'en2-hk1-best', 'Task 2: Choose the best answer');
+      else if (subMode === 'listening') renderEnVisualQuiz(stage, en.listening || [], 'en2-hk1-listen', 'Part A: Listening (Nghe & Chọn)', true);
+      else if (subMode === 'odd') renderEnQuiz(stage, en.oddOneOut, 'en2-hk1-odd', 'Part B – Task 1: Odd One Out');
+      else if (subMode === 'look') renderEnLookChoose(stage, en.lookAndChoose || []);
+      else if (subMode === 'match') renderEnVisualQuiz(stage, en.readAndMatch || [], 'en2-hk1-match', 'Part B – Task 3, 4 & 5: Read & Match / Tick', false);
+      else if (subMode === 'best') renderEnQuiz(stage, en.bestAnswer, 'en2-hk1-best', 'Part B – Task 6: Choose the best answer');
+      else if (subMode === 'write') renderEnLookWrite(stage, en.lookAndWrite || []);
       else if (subMode === 'missing') renderEnMissing(stage, en.missingLetters);
       else renderEnReorder(stage, en.reorderSentences);
     }
@@ -498,6 +506,182 @@ export function renderGrade2Hk1Hub(container, { onBack, onStarsChange }) {
     stage.querySelectorAll('[data-say]').forEach(btn => {
       btn.onclick = () => sound.speak(btn.dataset.say.split('→')[0].trim(), 'en-US');
     });
+  }
+
+  function renderEnVisualQuiz(stage, questions, id, title, isListening) {
+    let idx = 0;
+    let score = 0;
+    let answered = false;
+
+    function draw() {
+      if (idx >= questions.length) {
+        recordLessonCompletion(id, score >= questions.length - 1 ? 3 : 2, 'primary');
+        if (onStarsChange) onStarsChange();
+        sound.playVictory();
+        stage.innerHTML = `
+          <div class="en-done-box">
+            <div class="en-done-emoji">🏆🌟</div>
+            <h3>Hoàn thành ${title}: ${score}/${questions.length}</h3>
+            <button class="btn-primary en-touch-btn" id="env-redo">🔄 Làm lại</button>
+          </div>
+        `;
+        stage.querySelector('#env-redo').onclick = () => renderEnVisualQuiz(stage, questions, id, title, isListening);
+        return;
+      }
+
+      const q = questions[idx];
+      answered = false;
+      stage.innerHTML = `
+        <div class="en-fc-meta">${title} • Câu ${idx + 1}/${questions.length}</div>
+        <div class="hk1-q-card">
+          <div class="hk1-q-prompt" style="font-size:1.15rem;">${q.prompt}</div>
+          ${isListening ? `<div style="margin:12px 0;"><button class="btn-primary en-touch-btn" id="env-spk">🔊 Nghe phát âm Tiếng Anh</button></div>` : ''}
+          <div class="choice-grid cols-${q.options.length}" style="margin-top:12px;">
+            ${q.options.map((op, oi) => `
+              <button class="choice-card env-opt-btn" data-oi="${oi}">
+                <span class="choice-visual">${renderClayVisual(op.icon, 'md')}</span>
+                <span class="choice-label">${op.label}</span>
+              </button>
+            `).join('')}
+          </div>
+          <div class="en-inline-fb" id="env-fb"></div>
+        </div>
+      `;
+
+      if (isListening && q.speak) {
+        setTimeout(() => sound.speak(q.speak, 'en-US', 0.85), 200);
+        const spk = stage.querySelector('#env-spk');
+        if (spk) spk.onclick = () => sound.speak(q.speak, 'en-US', 0.85);
+      }
+
+      const fb = stage.querySelector('#env-fb');
+      stage.querySelectorAll('.env-opt-btn').forEach(btn => {
+        btn.onclick = () => {
+          if (answered) return;
+          answered = true;
+          const oi = Number(btn.dataset.oi);
+          if (oi === q.answerIndex) {
+            score++;
+            btn.classList.add('correct');
+            sound.playCorrect();
+          } else {
+            btn.classList.add('wrong');
+            const right = stage.querySelector(`.env-opt-btn[data-oi="${q.answerIndex}"]`);
+            if (right) right.classList.add('correct');
+            sound.playWrong();
+          }
+          fb.innerHTML = `<span>💡 ${q.explanation}</span><button class="btn-primary en-touch-btn" id="env-next">Tiếp →</button>`;
+          fb.querySelector('#env-next').onclick = () => { idx++; draw(); };
+        };
+      });
+    }
+    draw();
+  }
+
+  function renderEnLookChoose(stage, questions) {
+    let idx = 0;
+    let score = 0;
+    let answered = false;
+    const labels = ['A', 'B', 'C', 'D'];
+
+    function draw() {
+      if (idx >= questions.length) {
+        recordLessonCompletion('en2-hk1-look', score >= questions.length - 1 ? 3 : 2, 'primary');
+        if (onStarsChange) onStarsChange();
+        sound.playVictory();
+        stage.innerHTML = `<div class="en-done-box"><div class="en-done-emoji">👀🏆</div><h3>Hoàn thành Look &amp; Choose: ${score}/${questions.length}</h3><button class="btn-primary en-touch-btn" id="lc-redo">🔄 Làm lại</button></div>`;
+        stage.querySelector('#lc-redo').onclick = () => renderEnLookChoose(stage, questions);
+        return;
+      }
+      const q = questions[idx];
+      answered = false;
+      stage.innerHTML = `
+        <div class="en-fc-meta">Part B – Task 2: Look and choose • Câu ${idx + 1}/${questions.length}</div>
+        <div class="hk1-q-card" style="text-align:center;">
+          <div class="hk1-q-prompt" style="font-size:1.15rem;">${q.prompt}</div>
+          <div style="display:flex; justify-content:center; margin:14px 0;">${renderClayVisual(q.icon, 'lg')}</div>
+          <div class="hk1-opt-grid">
+            ${q.options.map((op, oi) => `<button class="hk1-opt-btn" data-oi="${oi}"><strong>${labels[oi]}.</strong> ${op}</button>`).join('')}
+          </div>
+          <div class="en-inline-fb" id="lc-fb"></div>
+        </div>
+      `;
+      const fb = stage.querySelector('#lc-fb');
+      stage.querySelectorAll('.hk1-opt-btn').forEach(btn => {
+        btn.onclick = () => {
+          if (answered) return;
+          answered = true;
+          const oi = Number(btn.dataset.oi);
+          if (oi === q.answerIndex) {
+            score++;
+            btn.classList.add('right');
+            sound.playCorrect();
+            sound.speak(q.options[q.answerIndex], 'en-US');
+          } else {
+            btn.classList.add('wrong');
+            const right = stage.querySelector(`.hk1-opt-btn[data-oi="${q.answerIndex}"]`);
+            if (right) right.classList.add('right');
+            sound.playWrong();
+          }
+          fb.innerHTML = `<span>💡 ${q.explanation}</span><button class="btn-primary en-touch-btn" id="lc-next">Tiếp →</button>`;
+          fb.querySelector('#lc-next').onclick = () => { idx++; draw(); };
+        };
+      });
+    }
+    draw();
+  }
+
+  function renderEnLookWrite(stage, questions) {
+    let idx = 0;
+    let score = 0;
+    let answered = false;
+
+    function draw() {
+      if (idx >= questions.length) {
+        recordLessonCompletion('en2-hk1-write', score >= questions.length - 1 ? 3 : 2, 'primary');
+        if (onStarsChange) onStarsChange();
+        sound.playVictory();
+        stage.innerHTML = `<div class="en-done-box"><div class="en-done-emoji">✍️🏆</div><h3>Hoàn thành Part C – Look &amp; Write: ${score}/${questions.length}</h3><button class="btn-primary en-touch-btn" id="lw-redo">🔄 Làm lại</button></div>`;
+        stage.querySelector('#lw-redo').onclick = () => renderEnLookWrite(stage, questions);
+        return;
+      }
+      const q = questions[idx];
+      answered = false;
+      stage.innerHTML = `
+        <div class="en-fc-meta">Part C – Task 1: Look and write • Câu ${idx + 1}/${questions.length}</div>
+        <div class="hk1-q-card" style="text-align:center;">
+          <div style="display:flex; justify-content:center; margin:10px 0;">${renderClayVisual(q.icon, 'lg')}</div>
+          <div class="hk1-q-prompt" style="font-size:1.2rem; margin-bottom:6px;">${q.prompt}</div>
+          <div style="font-size:0.88rem; color:#64748B; font-weight:700; margin-bottom:12px;">💡 Gợi ý: ${q.hint}</div>
+          <div style="display:flex; gap:10px; justify-content:center; flex-wrap:wrap;">
+            <input type="text" id="lw-input" class="form-input" style="max-width:220px; text-align:center; font-size:1.1rem; font-weight:800;" placeholder="Gõ từ tiếng Anh..." autocomplete="off" />
+            <button class="btn-primary en-touch-btn" id="lw-check">Kiểm tra</button>
+          </div>
+          <div class="en-inline-fb" id="lw-fb" style="margin-top:12px;"></div>
+        </div>
+      `;
+      const inp = stage.querySelector('#lw-input');
+      const fb = stage.querySelector('#lw-fb');
+      const doCheck = () => {
+        if (answered) return;
+        const val = (inp.value || '').trim().toLowerCase();
+        if (!val) return;
+        answered = true;
+        if (val === q.answer.toLowerCase()) {
+          score++;
+          sound.playCorrect();
+          sound.speak(q.explanation, 'en-US');
+          fb.innerHTML = `<span style="color:#15803D; font-weight:800;">✅ Chính xác! ${q.explanation}</span><button class="btn-primary en-touch-btn" id="lw-next">Tiếp →</button>`;
+        } else {
+          sound.playWrong();
+          fb.innerHTML = `<span style="color:#DC2626; font-weight:800;">❌ Đáp án đúng là: <strong>${q.answer}</strong> (${q.explanation})</span><button class="btn-primary en-touch-btn" id="lw-next">Tiếp →</button>`;
+        }
+        fb.querySelector('#lw-next').onclick = () => { idx++; draw(); };
+      };
+      stage.querySelector('#lw-check').onclick = doCheck;
+      inp.onkeydown = e => { if (e.key === 'Enter') doCheck(); };
+    }
+    draw();
   }
 
   function renderEnQuiz(stage, questions, id, title) {
