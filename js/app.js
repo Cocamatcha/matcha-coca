@@ -170,11 +170,13 @@ function renderHome() {
             <div class="pet-xp-bar" style="flex:1;"><div class="pet-xp-fill" style="width:${petProgress}%"></div></div>
             <span class="pet-xp-text">${pet.next ? `${pet.xp}/${pet.next.minXp} XP → ${pet.next.stageName}` : `✨ Cấp tối đa (${pet.xp} XP)`}</span>
           </div>
-          <div style="display:flex; gap:8px; flex-wrap:wrap;">
-            <button class="btn-primary en-touch-btn" id="btn-feed-pet-home" style="flex:1;">
-              ${pet.species.foodIcon} Cho ăn ${pet.species.foodName} (-${pet.species.feedCost} ⚡)
+          <div class="pet-action-row">
+            <button class="btn-primary pet-action-btn" id="btn-feed-pet-home">
+              ${pet.species.foodIcon} Cho ăn (-${pet.species.feedCost}⚡)
             </button>
-            <button class="btn-secondary en-touch-btn" id="btn-open-cert">🐾 Vườn thú (6 bạn) &amp; Sticker</button>
+            <button class="btn-secondary pet-action-btn" id="btn-open-cert">
+              🐾 Vườn thú (6) &amp; Sticker
+            </button>
           </div>
         </div>
         <div class="daily-quest-strip">

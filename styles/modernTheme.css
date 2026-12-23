@@ -2642,3 +2642,173 @@ body.xmas-mode .level-card-top::after {
   .xmas-cast-btn .clay-icon { width: 46px; height: 46px; }
   .xmas-toggle-btn { padding: 5px 9px; font-size: 0.76rem; }
 }
+
+/* =========================================================
+   CĂN CHỈNH RESPONSIVE ĐA THIẾT BỊ (PC • IPAD DỌC/NGANG • ĐIỆN THOẠI)
+   ========================================================= */
+.mega-topbar {
+  width: min(1140px, calc(100% - 24px)) !important;
+  max-width: 1140px !important;
+  margin-left: auto !important;
+  margin-right: auto !important;
+  box-sizing: border-box !important;
+  gap: 8px !important;
+  padding: 8px 14px !important;
+  overflow: visible !important;
+}
+.mega-nav-left,
+.mega-nav-center,
+.mega-nav-right {
+  gap: 6px !important;
+  min-width: 0;
+}
+.mega-nav-center {
+  flex: 1 1 auto;
+  justify-content: center;
+  min-width: 0;
+}
+.mega-link {
+  padding: 7px 10px !important;
+  font-size: 0.88rem !important;
+}
+.mega-active-child-btn,
+.mega-cta-btn,
+.xmas-toggle-btn {
+  padding: 6px 11px !important;
+  font-size: 0.82rem !important;
+  flex-shrink: 0;
+}
+.brand-name {
+  font-size: 1.15rem !important;
+  white-space: nowrap;
+}
+.brand-dino-logo {
+  width: 40px !important;
+  height: 40px !important;
+}
+
+/* Nút hành động trên thẻ Thú cưng Trang chủ (cân đối 2 cột đều, không bị biến thành hình tròn) */
+.pet-action-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin-top: 4px;
+}
+.pet-action-btn {
+  width: 100%;
+  min-height: 44px;
+  padding: 9px 10px !important;
+  border-radius: 14px !important;
+  font-size: 0.84rem !important;
+  font-weight: 900 !important;
+  line-height: 1.25 !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  text-align: center !important;
+  white-space: nowrap;
+}
+
+/* Màn hình Desktop chuẩn: 3 thẻ độ tuổi đều nhau */
+.level-grid {
+  display: grid !important;
+  grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+  gap: 18px !important;
+}
+
+/* Laptop nhỏ & iPad Ngang (<= 1120px): thu gọn topbar vừa khít 100% không tràn */
+@media (max-width: 1120px) {
+  .mega-topbar {
+    width: calc(100% - 16px) !important;
+    padding: 8px 12px !important;
+  }
+  .mega-link {
+    padding: 6px 8px !important;
+    font-size: 0.84rem !important;
+  }
+  .brand-name {
+    font-size: 1.05rem !important;
+  }
+}
+
+/* iPad Xoay Dọc & Tablet (700px – 1024px): Topbar 2 hàng gọn gàng, 3 thẻ Độ tuổi cân đối thành 1 hàng 3 cột đều */
+@media (max-width: 1024px) {
+  .mega-topbar {
+    flex-wrap: wrap !important;
+    row-gap: 8px !important;
+    padding: 10px 14px !important;
+    border-radius: 22px !important;
+  }
+  .mega-nav-left {
+    order: 1;
+  }
+  .mega-nav-right {
+    order: 2;
+    margin-left: auto;
+  }
+  .mega-nav-center {
+    order: 3;
+    flex-basis: 100%;
+    justify-content: center !important;
+    border-top: 1px solid #F1F5F9;
+    padding-top: 6px !important;
+    gap: 6px !important;
+    flex-wrap: wrap;
+  }
+  .bento-hero-grid {
+    grid-template-columns: 1fr !important;
+  }
+  .bento-spotlight-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  }
+  .level-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+    gap: 14px !important;
+  }
+  .level-card {
+    padding: 18px 14px !important;
+    gap: 10px !important;
+  }
+  .level-title {
+    font-size: 1.15rem !important;
+  }
+  .level-sub {
+    font-size: 0.84rem !important;
+  }
+  .level-tags {
+    gap: 5px !important;
+  }
+  .tag-chip {
+    font-size: 0.74rem !important;
+    padding: 4px 8px !important;
+  }
+}
+
+/* Điện thoại (<= 699px): Xếp dọc 1 cột thoáng mắt, topbar tối ưu chạm ngón tay */
+@media (max-width: 699px) {
+  .mega-topbar {
+    width: 100% !important;
+    border-radius: 0 0 20px 20px !important;
+    padding: 8px 10px !important;
+  }
+  .brand-name {
+    font-size: 0.96rem !important;
+  }
+  .brand-dino-logo {
+    width: 34px !important;
+    height: 34px !important;
+  }
+  .mega-nav-center {
+    justify-content: flex-start !important;
+    flex-wrap: nowrap !important;
+    overflow-x: auto !important;
+    -webkit-overflow-scrolling: touch;
+  }
+  .bento-spotlight-grid,
+  .level-grid {
+    grid-template-columns: 1fr !important;
+  }
+  .pet-action-row {
+    grid-template-columns: 1fr !important;
+  }
+}
