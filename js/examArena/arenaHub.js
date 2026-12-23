@@ -11,6 +11,7 @@ import {
   getDaysRemaining
 } from './arenaStorage.js';
 import { sound } from '../audio.js';
+import { setScratchpadVisible } from '../scratchpad.js';
 import { clayBadge } from '../clayIcons.js';
 
 export function renderExamArena(container, { onBack } = {}) {
@@ -199,6 +200,7 @@ export function renderExamArena(container, { onBack } = {}) {
   // ===================== PHÒNG THI THỬ (ĐẾM GIỜ + CHỌN NHANH CÂU + THANG 10) =====================
   function startExamSession(comp, grade, questions) {
     stopTimer();
+    setScratchpadVisible(comp.id === 'violympic');
     const totalSec = (comp.durationMin || 20) * 60;
     let secLeft = totalSec;
     let currentIdx = 0;
@@ -213,6 +215,7 @@ export function renderExamArena(container, { onBack } = {}) {
 
     function submitExam() {
       stopTimer();
+      setScratchpadVisible(false);
       let correct = 0;
       const wrongQuestions = [];
       questions.forEach((q, idx) => {

@@ -846,6 +846,7 @@ h1, h2, h3, .brand-name, .level-title, .hero-title, .section-heading {
 .clay-nat { background-image: url('../images/clay-food-nature.png'); background-size: 400% 400%; }
 .clay-sch { background-image: url('../images/clay-school-daily.png'); background-size: 400% 400%; }
 .clay-en { background-image: url('../images/clay-english-extra.png'); background-size: 400% 400%; }
+.clay-pets { background-image: url('../images/clay-pets.png'); background-size: 400% 400%; }
 
 /* Bộ chuyển đổi 2 bé hiện cả 2 icon Colt (Coca) & Jessie (Matcha) */
 .dual-profile-switcher {
@@ -2256,4 +2257,154 @@ html, body {
   .spatial-stage .clay-svg-icon { width: 58px; height: 58px; }
   .sp-inout-row { gap: 22px; }
   .sp-row3-track { gap: 10px; }
+}
+
+/* =========================================================
+   VƯỜN 6 THÚ CƯNG 3D, NHIỆM VỤ HẰNG NGÀY & STICKER MINH BẠCH
+   ========================================================= */
+.pet-streak-pill {
+  background: #FFF7ED;
+  color: #C2410C;
+  border: 1.5px solid #FDBA74;
+  font-size: 0.78rem;
+  font-weight: 900;
+  padding: 2px 9px;
+  border-radius: 999px;
+}
+.pet-energy-pill {
+  background: #FEF3C7;
+  color: #B45309;
+  border: 1.5px solid #FCD34D;
+  font-size: 0.82rem;
+  font-weight: 900;
+  padding: 2px 10px;
+  border-radius: 999px;
+}
+.daily-quest-strip {
+  margin-top: 12px;
+  padding-top: 10px;
+  border-top: 1.5px dashed #E2E8F0;
+}
+.dq-title {
+  font-size: 0.82rem;
+  font-weight: 900;
+  color: #334155;
+  margin-bottom: 6px;
+}
+.dq-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.dq-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 6px 10px;
+  border-radius: 12px;
+  background: #F8FAFC;
+  border: 1.5px solid #E2E8F0;
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: #334155;
+}
+.dq-item.ready {
+  background: #FFFBEB;
+  border-color: #F59E0B;
+}
+.dq-item.claimed {
+  background: #F0FDF4;
+  border-color: #86EFAC;
+  color: #15803D;
+}
+.dq-claim-btn {
+  border: none;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #F59E0B, #EA580C);
+  color: #FFFFFF;
+  font-weight: 900;
+  font-size: 0.78rem;
+  padding: 5px 11px;
+  cursor: pointer;
+  font-family: inherit;
+  white-space: nowrap;
+}
+.dq-done-tag {
+  font-size: 0.76rem;
+  font-weight: 900;
+  color: #15803D;
+  white-space: nowrap;
+}
+.dq-reward-tag {
+  font-size: 0.76rem;
+  font-weight: 900;
+  color: #B45309;
+  background: #FEF3C7;
+  padding: 2px 8px;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+.pet-garden-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
+  gap: 14px;
+}
+.pet-garden-card {
+  background: #FFFFFF;
+  border: 2.5px solid #E2E8F0;
+  border-radius: 20px;
+  padding: 14px;
+  box-shadow: 0 6px 16px rgba(15, 23, 42, 0.05);
+}
+.pet-garden-card.active {
+  border-color: #0D9488;
+  background: #F0FDFA;
+  box-shadow: 0 8px 20px rgba(13, 148, 136, 0.14);
+}
+.pet-garden-top {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.pet-active-dot {
+  display: inline-block;
+  font-size: 0.72rem;
+  background: #0D9488;
+  color: #FFFFFF;
+  padding: 2px 8px;
+  border-radius: 999px;
+  margin-left: 4px;
+  vertical-align: middle;
+}
+.pet-garden-toast {
+  background: #FEF3C7;
+  border: 2px solid #F59E0B;
+  color: #92400E;
+  font-weight: 800;
+  padding: 10px 14px;
+  border-radius: 14px;
+  margin-bottom: 12px;
+}
+.next-sticker-pill {
+  background: #EFF6FF;
+  border: 2px solid #93C5FD;
+  color: #1D4ED8;
+  font-size: 0.88rem;
+  font-weight: 800;
+  padding: 8px 14px;
+  border-radius: 14px;
+}
+.sticker-rule-tiers {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.sticker-rule-tiers span {
+  font-size: 0.76rem;
+  font-weight: 900;
+  padding: 3px 10px;
+  border-radius: 999px;
+  border: 1.5px solid #CBD5E1;
+  background: #FFFFFF;
 }

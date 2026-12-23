@@ -67,46 +67,114 @@ export const PET_SPECIES = [
   {
     id: 'chick',
     name: 'Bạn Gà Bông',
+    foodName: 'Hạt Thóc Vàng',
+    foodIcon: '🌾',
+    foodPos: 'obj-0-3',
+    feedCost: 5,
     stages: [
-      { minStars: 0, icon: '🥚', stageName: 'Quả trứng tò mò', quote: 'Học thêm vài bài để tớ nở ra nhé!' },
-      { minStars: 6, icon: '🐣', stageName: 'Gà con mới nở', quote: 'Chíp chíp! Bé học giỏi quá!' },
-      { minStars: 15, icon: '🐥', stageName: 'Gà con chăm chỉ', quote: 'Cùng nhau chinh phục thêm nhiều sao nào!' },
-      { minStars: 30, icon: '🦚', stageName: 'Chim công thông thái', quote: 'Woa! Bé thật là siêu sao học tập!' }
+      { minXp: 0, icon: '🥚', clayPos: 'obj-0-0', stageName: 'Quả trứng tò mò', quote: 'Cho tớ ăn Hạt Thóc Vàng (đủ 20 XP) để tớ nở nhé!' },
+      { minXp: 20, icon: '🐣', clayPos: 'obj-1-0', stageName: 'Gà con mới nở', quote: 'Chíp chíp! Hạt thóc ngon quá, bé học siêu thật!' },
+      { minXp: 60, icon: '🐥', clayPos: 'obj-1-0', stageName: 'Gà con chăm chỉ', quote: 'Kiên trì thêm chút nữa tớ sẽ hóa Chim Công đấy!' },
+      { minXp: 140, icon: '🦚', clayPos: 'obj-2-0', stageName: 'Chim công thông thái', quote: 'Woa! Bé kiên trì đỉnh cao, tụi mình đạt cấp tối đa rồi!' }
     ]
   },
   {
     id: 'dino',
     name: 'Bạn Khủng Long',
+    foodName: 'Lá Dương Xỉ',
+    foodIcon: '🌿',
+    foodPos: 'obj-1-3',
+    feedCost: 5,
     stages: [
-      { minStars: 0, icon: '🥚', stageName: 'Trứng khủng long', quote: 'Chỉ cần 6 sao là tớ sẽ chào đời!' },
-      { minStars: 6, icon: '🦕', stageName: 'Khủng long nhí', quote: 'Gầm nhẹ! Tớ rất thích học cùng bé!' },
-      { minStars: 15, icon: '🦖', stageName: 'Khủng long dũng cảm', quote: 'Không thử thách nào làm khó được tụi mình!' },
-      { minStars: 30, icon: '🐉', stageName: 'Rồng con bác học', quote: 'Tuyệt đỉnh! Tụi mình đã đạt cấp cao nhất!' }
+      { minXp: 0, icon: '🥚', clayPos: 'obj-0-0', stageName: 'Trứng khủng long', quote: 'Học kiếm Lá Dương Xỉ cho tớ ăn đủ 20 XP để nở nhé!' },
+      { minXp: 20, icon: '🦕', clayPos: 'obj-3-0', stageName: 'Khủng long nhí', quote: 'Gầm nhẹ! Lá dương xỉ giòn tan, tớ thích học cùng bé!' },
+      { minXp: 60, icon: '🦖', clayPos: 'obj-3-0', stageName: 'Khủng long dũng cảm', quote: 'Cố lên! Đủ 140 XP tớ sẽ thành Rồng Con Bác Học!' },
+      { minXp: 140, icon: '🐉', clayPos: 'obj-0-1', stageName: 'Rồng con bác học', quote: 'Tuyệt đỉnh! Rồng con bác học tự hào về bé!' }
+    ]
+  },
+  {
+    id: 'cat',
+    name: 'Bạn Mèo Mây',
+    foodName: 'Cá Hồi Tươi',
+    foodIcon: '🐟',
+    foodPos: 'obj-1-3',
+    feedCost: 5,
+    stages: [
+      { minXp: 0, icon: '☁️', clayPos: 'obj-1-1', stageName: 'Mèo mây ngủ nướng', quote: 'Meo meo~ Học bài kiếm Cá Hồi Tươi cho tớ ăn nhé!' },
+      { minXp: 20, icon: '🐱', clayPos: 'obj-1-1', stageName: 'Mèo nhí tinh nghịch', quote: 'Meo! Cá hồi ngon tuyệt, bé giải thêm bài nha!' },
+      { minXp: 60, icon: '😺', clayPos: 'obj-2-1', stageName: 'Mèo thám tử', quote: 'Tớ đã đội vương miện nhí rồi, tiếp tục giữ chuỗi nhé!' },
+      { minXp: 140, icon: '👑', clayPos: 'obj-2-1', stageName: 'Hoàng thượng Mèo', quote: 'Hoàng thượng Mèo phong bé là Siêu Sao Kiên Trì!' }
+    ]
+  },
+  {
+    id: 'dog',
+    name: 'Bạn Cún Sô-cô-la',
+    foodName: 'Xương Bích Quy',
+    foodIcon: '🦴',
+    foodPos: 'obj-2-3',
+    feedCost: 5,
+    stages: [
+      { minXp: 0, icon: '🐶', clayPos: 'obj-3-1', stageName: 'Cún con tò mò', quote: 'Gâu gâu! Kiếm Xương Bích Quy cho tớ lớn nhanh nhé!' },
+      { minXp: 20, icon: '🐕', clayPos: 'obj-3-1', stageName: 'Cún con năng động', quote: 'Gâu! Bé chăm học quá, tớ chạy khỏe lắm luôn!' },
+      { minXp: 60, icon: '🦸', clayPos: 'obj-0-2', stageName: 'Cún áo choàng sao', quote: 'Áo choàng siêu nhân xuất hiện rồi, học tiếp nào!' },
+      { minXp: 140, icon: '🌟', clayPos: 'obj-0-2', stageName: 'Siêu Cún bác học', quote: 'Gâu gâu! Siêu Cún bảo vệ bảng thành tích của bé!' }
+    ]
+  },
+  {
+    id: 'rabbit',
+    name: 'Bạn Thỏ Kem',
+    foodName: 'Cà Rốt Giòn',
+    foodIcon: '🥕',
+    foodPos: 'obj-2-3',
+    feedCost: 5,
+    stages: [
+      { minXp: 0, icon: '🐰', clayPos: 'obj-1-2', stageName: 'Thỏ bông bé xíu', quote: 'Khụt khịt~ Cho tớ ăn Cà Rốt Giòn để tai mọc dài nhé!' },
+      { minXp: 20, icon: '🐇', clayPos: 'obj-1-2', stageName: 'Thỏ chạy siêu nhanh', quote: 'Cà rốt ngọt quá! Bé trả lời nhanh như thỏ luôn!' },
+      { minXp: 60, icon: '🌙', clayPos: 'obj-2-2', stageName: 'Thỏ Ngọc mặt trăng', quote: 'Tớ đã có vương miện trăng khuyết rồi nè!' },
+      { minXp: 140, icon: '✨', clayPos: 'obj-2-2', stageName: 'Thỏ Ngọc thông thái', quote: 'Thỏ Ngọc tặng bé ngàn lời khen vì sự kiên trì!' }
     ]
   },
   {
     id: 'tree',
     name: 'Cây Tri Thức',
+    foodName: 'Giọt Nước Thần',
+    foodIcon: '💧',
+    foodPos: 'obj-3-3',
+    feedCost: 5,
     stages: [
-      { minStars: 0, icon: '🌰', stageName: 'Hạt giống nhỏ', quote: 'Mỗi ngôi sao là một giọt nước tưới cho tớ!' },
-      { minStars: 6, icon: '🌱', stageName: 'Mầm xanh vươn lên', quote: 'Tớ đã nảy mầm nhờ bé chăm học đấy!' },
-      { minStars: 15, icon: '🌳', stageName: 'Cây xanh tỏa bóng', quote: 'Tớ lớn nhanh quá, cảm ơn bé nhé!' },
-      { minStars: 30, icon: '🌸', stageName: 'Cây hoa nở rộ', quote: 'Khu vườn tri thức của bé thật rực rỡ!' }
+      { minXp: 0, icon: '🌰', clayPos: 'obj-3-3', stageName: 'Hạt giống nhỏ', quote: 'Mỗi bài học là Giọt Nước Thần tưới cho tớ nảy mầm!' },
+      { minXp: 20, icon: '🌱', clayPos: 'obj-3-2', stageName: 'Mầm xanh vươn lên', quote: 'Tớ đã nảy mầm nhờ bé kiên trì tưới nước đấy!' },
+      { minXp: 60, icon: '🌳', clayPos: 'obj-3-2', stageName: 'Cây xanh tỏa bóng', quote: 'Tán lá xanh rì rồi, tưới thêm để nở hoa nhé!' },
+      { minXp: 140, icon: '🌸', clayPos: 'obj-3-2', stageName: 'Cây hoa anh đào rực rỡ', quote: 'Khu vườn tri thức của bé nở hoa rực rỡ quá!' }
     ]
   }
 ];
 
-export function getPetStatus(petId, totalStars) {
+export const DAILY_QUEST_DEFS = [
+  { id: 'q_5_ans', title: 'Làm đúng 5 câu hỏi hôm nay', metric: 'questionsToday', target: 5, reward: 5, icon: '⚡' },
+  { id: 'q_1_les', title: 'Hoàn thành 1 bài học hôm nay', metric: 'lessonsToday', target: 1, reward: 8, icon: '📘' },
+  { id: 'q_12_ans', title: 'Kiên trì đúng 12 câu hôm nay', metric: 'questionsToday', target: 12, reward: 12, icon: '🔥' }
+];
+
+export function getPetStatus(petId, stateOrStars) {
   const species = PET_SPECIES.find(p => p.id === petId) || PET_SPECIES[0];
+  let xp = 0;
+  if (typeof stateOrStars === 'object' && stateOrStars !== null) {
+    xp = Number((stateOrStars.petXp && stateOrStars.petXp[species.id]) || 0);
+  } else {
+    xp = Number(stateOrStars || 0) * 2;
+  }
   let current = species.stages[0];
   let next = null;
+  let stageIndex = 0;
   for (let i = 0; i < species.stages.length; i++) {
-    if (totalStars >= species.stages[i].minStars) {
+    if (xp >= species.stages[i].minXp) {
       current = species.stages[i];
       next = species.stages[i + 1] || null;
+      stageIndex = i;
     }
   }
-  return { species, current, next };
+  return { species, current, next, xp, stageIndex };
 }
 
 function makeProfileState(overrides = {}) {
@@ -127,6 +195,10 @@ function makeProfileState(overrides = {}) {
     masteredQuestions: {},
     questionHistory: [],
     totalStars: 0,
+    petEnergy: 5,
+    petXp: { chick: 0, dino: 0, cat: 0, dog: 0, rabbit: 0, tree: 0 },
+    streak: { count: 0, lastActiveDate: null },
+    dailyQuests: { date: today, questionsToday: 0, lessonsToday: 0, claimed: [] },
     settings: {
       dailyLimitMinutes: overrides.dailyLimitMinutes || 30,
       eyeBreakEnabled: overrides.eyeBreakEnabled !== undefined ? overrides.eyeBreakEnabled : false,
@@ -185,8 +257,19 @@ function normalizeChildState(raw, fallback) {
     masteredQuestions: (raw && raw.masteredQuestions) || {},
     questionHistory: Array.isArray(raw && raw.questionHistory) ? raw.questionHistory : [],
     customPreschoolLessons: Array.isArray(raw && raw.customPreschoolLessons) ? raw.customPreschoolLessons : [],
-    totalStars: Number((raw && raw.totalStars) || 0)
+    totalStars: Number((raw && raw.totalStars) || 0),
+    petEnergy: raw && raw.petEnergy !== undefined ? Number(raw.petEnergy) : 5,
+    petXp: { chick: 0, dino: 0, cat: 0, dog: 0, rabbit: 0, tree: 0, ...((raw && raw.petXp) || {}) },
+    streak: (raw && raw.streak) ? { count: Number(raw.streak.count || 0), lastActiveDate: raw.streak.lastActiveDate || null } : { count: 0, lastActiveDate: null },
+    dailyQuests: (raw && raw.dailyQuests && raw.dailyQuests.date === today)
+      ? { date: today, questionsToday: Number(raw.dailyQuests.questionsToday || 0), lessonsToday: Number(raw.dailyQuests.lessonsToday || 0), claimed: Array.isArray(raw.dailyQuests.claimed) ? raw.dailyQuests.claimed : [] }
+      : { date: today, questionsToday: 0, lessonsToday: 0, claimed: [] }
   };
+  // Tương thích ngược: nếu bé đã có sao trước khi nâng cấp XP thú cưng thì quy đổi sẵn cho thú đang chọn
+  if ((!raw || !raw.petXp) && merged.totalStars > 0) {
+    const pid = merged.profile.petId || 'chick';
+    merged.petXp[pid] = Math.max(merged.petXp[pid] || 0, merged.totalStars * 2);
+  }
   if (!merged.studyLog || merged.studyLog.date !== today) {
     merged.studyLog = { date: today, secondsToday: 0 };
   }
@@ -329,8 +412,74 @@ export function recordLessonCompletion(lessonId, starsEarned, levelId) {
     date: new Date().toISOString()
   };
   state.totalStars = (state.totalStars || 0) + Math.max(0, delta);
+  // Thưởng năng lượng nuôi thú & cập nhật Nhiệm vụ ngày + Chuỗi ngày (Streak)
+  state.petEnergy = Number(state.petEnergy || 0) + 3;
+  touchStreakAndQuest(state, { lessonsDelta: 1 });
   saveState(state);
   return { state, newlyEarnedStars: Math.max(0, delta) };
+}
+
+function touchStreakAndQuest(state, { questionsDelta = 0, lessonsDelta = 0 } = {}) {
+  const today = new Date().toISOString().slice(0, 10);
+  if (!state.dailyQuests || state.dailyQuests.date !== today) {
+    state.dailyQuests = { date: today, questionsToday: 0, lessonsToday: 0, claimed: [] };
+  }
+  state.dailyQuests.questionsToday += questionsDelta;
+  state.dailyQuests.lessonsToday += lessonsDelta;
+
+  if (!state.streak) state.streak = { count: 0, lastActiveDate: null };
+  if (state.streak.lastActiveDate !== today) {
+    const yest = new Date(Date.now() - 86400000).toISOString().slice(0, 10);
+    state.streak.count = (state.streak.lastActiveDate === yest) ? (state.streak.count + 1) : 1;
+    state.streak.lastActiveDate = today;
+  }
+}
+
+export function feedActivePet(targetPetId) {
+  const state = loadState();
+  const petId = targetPetId || state.profile.petId || 'chick';
+  const species = PET_SPECIES.find(p => p.id === petId) || PET_SPECIES[0];
+  const cost = species.feedCost || 5;
+  const energy = Number(state.petEnergy || 0);
+  if (energy < cost) {
+    return {
+      ok: false,
+      energyLeft: energy,
+      message: `Cần ${cost} ⚡ năng lượng để mua ${species.foodName} (bé đang có ${energy} ⚡). Hãy học thêm bài hoặc nhận thưởng Nhiệm vụ ngày nhé!`
+    };
+  }
+  const before = getPetStatus(petId, state);
+  state.petEnergy = energy - cost;
+  state.petXp = state.petXp || {};
+  state.petXp[petId] = Number(state.petXp[petId] || 0) + cost;
+  saveState(state);
+  const after = getPetStatus(petId, state);
+  return {
+    ok: true,
+    leveledUp: after.stageIndex > before.stageIndex,
+    pet: after,
+    energyLeft: state.petEnergy,
+    message: after.stageIndex > before.stageIndex
+      ? `🎉 Tuyệt vời! ${species.name} đã tiến hóa lên cấp: ${after.current.stageName}!`
+      : `Yummy! ${species.name} vừa ăn ${species.foodIcon} ${species.foodName} (+${cost} XP)!`
+  };
+}
+
+export function claimDailyQuest(questId) {
+  const state = loadState();
+  const def = DAILY_QUEST_DEFS.find(q => q.id === questId);
+  if (!def) return { ok: false };
+  const today = new Date().toISOString().slice(0, 10);
+  if (!state.dailyQuests || state.dailyQuests.date !== today) {
+    state.dailyQuests = { date: today, questionsToday: 0, lessonsToday: 0, claimed: [] };
+  }
+  if (state.dailyQuests.claimed.includes(questId)) return { ok: false };
+  const val = Number(state.dailyQuests[def.metric] || 0);
+  if (val < def.target) return { ok: false };
+  state.dailyQuests.claimed.push(questId);
+  state.petEnergy = Number(state.petEnergy || 0) + def.reward;
+  saveState(state);
+  return { ok: true, reward: def.reward, state };
 }
 
 export function addStudySeconds(seconds) {
@@ -410,7 +559,9 @@ export function markQuestionMastered(lessonId, qid) {
   }
   if (!state.masteredQuestions[lessonId].includes(qid)) {
     state.masteredQuestions[lessonId].push(qid);
+    state.petEnergy = Number(state.petEnergy || 0) + 1;
   }
+  touchStreakAndQuest(state, { questionsDelta: 1 });
   state.questionHistory = state.questionHistory || [];
   state.questionHistory.unshift({
     lessonId,

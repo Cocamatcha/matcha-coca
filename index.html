@@ -149,5 +149,12 @@
   <button id="btn-scroll-top" class="btn-scroll-top hidden" title="Kéo lên đầu trang" aria-label="Kéo lên đầu trang">⬆️ Lên đầu</button>
 
   <script type="module" src="./js/app.js"></script>
+  <script>
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('./sw.js').catch(() => {});
+      });
+    }
+  </script>
 </body>
 </html>

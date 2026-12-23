@@ -514,10 +514,28 @@ export function renderGrade3Track(container, trackMeta, data, { onProgressUpdate
             rec.interimResults = false;
             resEl.innerHTML = '🎙️ Đang lắng nghe bé đọc... hãy nói to rõ nhé!';
             rec.onresult = e => {
-              const spoken = e.results[0][0].transcript;
+              const spoken = e.results[0][0].transcript || '';
+              const norm = s => s.toLowerCase().replace(/[^a-z0-9\s']/g, ' ').trim().split(/\s+/).filter(Boolean);
+              const targetWords = norm(item.text);
+              const spokenSet = new Set(norm(spoken));
+              let matched = 0;
+              const diffHtml = targetWords.map(w => {
+                const ok = spokenSet.has(w) || spokenSet.has(w.replace(/'/g, ''));
+                if (ok) matched++;
+                return `<span style="display:inline-block; padding:2px 7px; margin:2px; border-radius:8px; font-weight:800; background:${ok ? '#DCFCE7' : '#FEF3C7'}; color:${ok ? '#15803D' : '#B45309'};">${w}</span>`;
+              }).join(' ');
+              const pct = targetWords.length ? Math.round((matched / targetWords.length) * 100) : 100;
+              const reward = pct >= 75 ? 2 : 1;
               sound.playCorrect();
-              addStars(1);
-              resEl.innerHTML = `🎉 Tuyệt vời! Hệ thống nghe được: <strong>"${spoken}"</strong> (+1 ⭐)`;
+              addStars(reward);
+              resEl.innerHTML = `
+                <div style="margin-bottom:6px;">
+                  <strong>${pct >= 75 ? '🌟 Phát âm siêu chuẩn!' : '👍 Cố gắng rất tốt!'}</strong>
+                  Độ chính xác: <strong style="color:${pct >= 75 ? '#15803D' : '#D97706'}; font-size:1.08rem;">${pct}%</strong> (+${reward} ⭐)
+                </div>
+                <div style="font-size:0.88rem; color:#475569; margin-bottom:6px;">Bé đọc: <em>"${spoken}"</em></div>
+                <div>${diffHtml}</div>
+              `;
             };
             rec.onerror = () => {
               resEl.innerHTML = '💡 Không thu được mic — bé cứ đọc to câu mẫu 2 lần rồi bấm sang câu tiếp nhé!';

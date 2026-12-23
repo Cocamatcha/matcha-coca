@@ -132,6 +132,8 @@ function renderDashboard(container, { onBack, onStateChange }) {
         <div style="display:flex; gap:8px; flex-wrap:wrap;">
           <button class="btn-secondary" id="btn-export-json">📥 Sao lưu JSON</button>
           <button class="btn-secondary" id="btn-import-json">📤 Khôi phục JSON</button>
+          <button class="btn-secondary" id="btn-copy-sync">📋 Copy mã đồng bộ</button>
+          <button class="btn-secondary" id="btn-paste-sync">🔗 Dán mã đồng bộ</button>
           <input type="file" id="input-import-json" accept="application/json" style="display:none;" />
           <button class="btn-danger" id="btn-reset-progress">Đặt lại tiến độ bé này</button>
         </div>
@@ -355,6 +357,39 @@ function renderDashboard(container, { onBack, onStateChange }) {
       }
     };
     reader.readAsText(file);
+  };
+
+  container.querySelector('#btn-copy-sync').onclick = async () => {
+    try {
+      const json = exportBackupJson();
+      const b64 = btoa(unescape(encodeURIComponent(json)));
+      const code = `MC-SYNC:${b64}`;
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        await navigator.clipboard.writeText(code);
+        sound.playCorrect();
+        alert('Đã copy Mã đồng bộ của cả 2 bé! Ba mẹ chỉ cần gửi qua Zalo rồi bấm "Dán mã đồng bộ" ở máy khác nhé.');
+      } else {
+        window.prompt('Copy toàn bộ mã đồng bộ bên dưới:', code);
+      }
+    } catch (err) {
+      alert('Không tạo được mã đồng bộ: ' + err.message);
+    }
+  };
+
+  container.querySelector('#btn-paste-sync').onclick = () => {
+    const raw = window.prompt('Dán Mã đồng bộ (bắt đầu bằng MC-SYNC:...) từ máy kia vào đây:');
+    if (!raw || !raw.trim()) return;
+    try {
+      const clean = raw.trim().replace(/^MC-SYNC:/, '');
+      const json = decodeURIComponent(escape(atob(clean)));
+      importBackupJson(json);
+      sound.playCorrect();
+      onStateChange();
+      alert('Đồng bộ tiến độ thành công cho cả 2 bé Coca & Matcha!');
+      renderDashboard(container, { onBack, onStateChange });
+    } catch (err) {
+      alert('Mã đồng bộ không hợp lệ, ba mẹ hãy copy lại đầy đủ nhé.');
+    }
   };
 
   container.querySelectorAll('.avatar-img-opt').forEach(btn => {

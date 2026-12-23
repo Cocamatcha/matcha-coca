@@ -11,6 +11,7 @@ import {
   resetLessonMastery
 } from './storage.js';
 import { renderClayVisual } from './clayIcons.js';
+import { setScratchpadVisible } from './scratchpad.js';
 
 let knttCache = null;
 
@@ -285,6 +286,8 @@ export function mountKnttSection(hostEl, { grade = 1, onOpenEnglishHub, onStarsC
 
 // Trình chạy bài học KNTT (hỗ trợ cả MCQ & Fill + tự động loại dần câu đã làm đúng)
 export function renderKnttLessonPlayer(container, lesson, { onBack, onComplete }) {
+  setScratchpadVisible(lesson.subject === 'Toan');
+  const safeBack = () => { setScratchpadVisible(false); onBack(); };
   const allQuestions = (lesson.questions || []).map((q, idx) => ({
     ...q,
     qid: q.qid || `${lesson.id}_q${String(idx + 1).padStart(2, '0')}`
@@ -311,8 +314,8 @@ export function renderKnttLessonPlayer(container, lesson, { onBack, onComplete }
         </div>
       </div>
     `;
-    container.querySelector('#kntt-back').onclick = () => { sound.playClick(); onBack(); };
-    container.querySelector('#kntt-done-back').onclick = () => { sound.playClick(); onBack(); };
+    container.querySelector('#kntt-back').onclick = () => { sound.playClick(); safeBack(); };
+    container.querySelector('#kntt-done-back').onclick = () => { sound.playClick(); safeBack(); };
     container.querySelector('#kntt-reset').onclick = () => {
       sound.playClick();
       resetLessonMastery(lesson.id);
