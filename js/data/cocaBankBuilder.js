@@ -412,40 +412,100 @@ export function expandWorkbookTo40(wb) {
     const n = questions.length + 1;
 
     if (wb.workbookNumber === 4 || wb.workbookNumber === 15) {
-      // Vị trí & Không gian (Trên/Dưới, Trái/Phải, Giữa, Đầu hàng, Cuối hàng)
+      // Vị trí & Không gian 3D đất sét đầy đủ 5 nhóm: Trên–Dưới, Trong–Ngoài, Trái–Phải, Ở giữa/Đầu–Cuối, Trước–Sau
       const [a, b, c] = seededShuffle(ITEMS_CATALOG, rng).slice(0, 3);
-      const mode = guard % 4;
+      const mode = guard % 8;
       if (mode === 0) {
+        // Trên bàn
+        const opts = rng() > 0.5 ? [a, b] : [b, a];
         pushUnique({
-          prompt: `Câu ${n}: Xếp hàng: ${a.v}  ${b.v}  ${c.v} — Hình nào đứng Ở GIỮA?`,
-          speak: `Trong hàng có ${a.name}, ${b.name} và ${c.name}. Hình nào đứng ở giữa?`,
-          options: [{ id: 'a', visual: a.v, label: a.name }, { id: 'b', visual: b.v, label: b.name }, { id: 'c', visual: c.v, label: c.name }],
-          answer: 'b',
-          feedback: `Chính xác! ${b.name} đứng ngay ở giữa hàng.`
+          prompt: `Câu ${n}: Nhìn chiếc bàn gỗ — Vật nào đang đặt Ở TRÊN bàn?`,
+          speak: `Nhìn chiếc bàn gỗ nhé! Đố bé vật nào đang đặt ở trên mặt bàn?`,
+          scene: { kind: 'on-under', topItem: a.v, bottomItem: b.v },
+          options: opts.map((o, k) => ({ id: k === 0 ? 'a' : 'b', visual: o.v, label: o.name })),
+          answer: opts[0] === a ? 'a' : 'b',
+          feedback: `Giỏi quá! ${a.name} đang đặt ở phía TRÊN mặt bàn.`
         });
       } else if (mode === 1) {
+        // Dưới gầm bàn
+        const opts = rng() > 0.5 ? [a, b] : [b, a];
         pushUnique({
-          prompt: `Câu ${n}: Xếp hàng: ${a.v}  ${b.v}  ${c.v} — Hình nào ở ĐẦU HÀNG (bên trái)?`,
-          speak: `Trong hàng có ${a.name}, ${b.name} và ${c.name}. Hình nào đứng đầu hàng bên trái?`,
-          options: [{ id: 'a', visual: a.v, label: a.name }, { id: 'b', visual: b.v, label: b.name }, { id: 'c', visual: c.v, label: c.name }],
-          answer: 'a',
-          feedback: `Đúng rồi! ${a.name} đứng ở đầu hàng bên trái.`
+          prompt: `Câu ${n}: Nhìn chiếc bàn gỗ — Vật nào đang nằm Ở DƯỚI gầm bàn?`,
+          speak: `Nhìn chiếc bàn gỗ nhé! Đố bé vật nào đang nằm ở dưới gầm bàn?`,
+          scene: { kind: 'on-under', topItem: a.v, bottomItem: b.v },
+          options: opts.map((o, k) => ({ id: k === 0 ? 'a' : 'b', visual: o.v, label: o.name })),
+          answer: opts[0] === b ? 'a' : 'b',
+          feedback: `Chính xác! ${b.name} nằm ở phía DƯỚI gầm bàn.`
         });
       } else if (mode === 2) {
+        // Trong hộp
+        const opts = rng() > 0.5 ? [a, b] : [b, a];
         pushUnique({
-          prompt: `Câu ${n}: Xếp hàng: ${a.v}  ${b.v}  ${c.v} — Hình nào ở CUỐI HÀNG (bên phải)?`,
-          speak: `Trong hàng có ${a.name}, ${b.name} và ${c.name}. Hình nào ở cuối hàng bên phải?`,
+          prompt: `Câu ${n}: Nhìn chiếc hộp đồ chơi — Vật nào đang ở BÊN TRONG hộp?`,
+          speak: `Nhìn chiếc hộp đồ chơi nhé! Vật nào đang nằm ở bên trong hộp?`,
+          scene: { kind: 'in-out', insideItem: a.v, outsideItem: b.v },
+          options: opts.map((o, k) => ({ id: k === 0 ? 'a' : 'b', visual: o.v, label: o.name })),
+          answer: opts[0] === a ? 'a' : 'b',
+          feedback: `Chuẩn luôn! ${a.name} đang nằm gọn BÊN TRONG chiếc hộp.`
+        });
+      } else if (mode === 3) {
+        // Ngoài hộp
+        const opts = rng() > 0.5 ? [a, b] : [b, a];
+        pushUnique({
+          prompt: `Câu ${n}: Nhìn chiếc hộp đồ chơi — Vật nào đang ở BÊN NGOÀI hộp?`,
+          speak: `Nhìn chiếc hộp đồ chơi nhé! Vật nào đang đặt ở bên ngoài hộp?`,
+          scene: { kind: 'in-out', insideItem: a.v, outsideItem: b.v },
+          options: opts.map((o, k) => ({ id: k === 0 ? 'a' : 'b', visual: o.v, label: o.name })),
+          answer: opts[0] === b ? 'a' : 'b',
+          feedback: `Tuyệt vời! ${b.name} đặt ở BÊN NGOÀI hộp.`
+        });
+      } else if (mode === 4) {
+        // Bên trái / Bên phải
+        const askLeft = (Math.floor(guard / 8) % 2) === 0;
+        const target = askLeft ? a : b;
+        const opts = rng() > 0.5 ? [a, b] : [b, a];
+        pushUnique({
+          prompt: `Câu ${n}: Nhìn tranh — Đồ vật nào đang nằm ở ${askLeft ? 'BÊN TRÁI' : 'BÊN PHẢI'}?`,
+          speak: `Nhìn tranh nhé! Đồ vật nào đang nằm ở ${askLeft ? 'bên trái' : 'bên phải'}?`,
+          scene: { kind: 'left-right', leftItem: a.v, rightItem: b.v },
+          options: opts.map((o, k) => ({ id: k === 0 ? 'a' : 'b', visual: o.v, label: o.name })),
+          answer: opts[0] === target ? 'a' : 'b',
+          feedback: `Đúng rồi! ${target.name} nằm ở ${askLeft ? 'BÊN TRÁI' : 'BÊN PHẢI'}.`
+        });
+      } else if (mode === 5) {
+        // Phía trước / Phía sau hàng rào
+        const askFront = (Math.floor(guard / 8) % 2) === 0;
+        const target = askFront ? a : b;
+        const opts = rng() > 0.5 ? [a, b] : [b, a];
+        pushUnique({
+          prompt: `Câu ${n}: Nhìn hàng rào gỗ — Hình nào đang ở ${askFront ? 'PHÍA TRƯỚC' : 'PHÍA SAU'} hàng rào?`,
+          speak: `Nhìn hàng rào gỗ nhé! Hình nào đang ở ${askFront ? 'phía trước' : 'phía sau'} hàng rào?`,
+          scene: { kind: 'front-behind', frontItem: a.v, behindItem: b.v },
+          options: opts.map((o, k) => ({ id: k === 0 ? 'a' : 'b', visual: o.v, label: o.name })),
+          answer: opts[0] === target ? 'a' : 'b',
+          feedback: `Xuất sắc! ${target.name} đang ở ${askFront ? 'PHÍA TRƯỚC' : 'PHÍA SAU'} hàng rào.`
+        });
+      } else if (mode === 6) {
+        // Ở giữa hàng 3 vật
+        pushUnique({
+          prompt: `Câu ${n}: Nhìn hàng xếp 3 hình — Hình nào đứng Ở GIỮA?`,
+          speak: `Trong hàng có ${a.name}, ${b.name} và ${c.name}. Hình nào đứng ở giữa?`,
+          scene: { kind: 'row-3', hideLabels: true, items: [a.v, b.v, c.v] },
           options: [{ id: 'a', visual: a.v, label: a.name }, { id: 'b', visual: b.v, label: b.name }, { id: 'c', visual: c.v, label: c.name }],
-          answer: 'c',
-          feedback: `Chuẩn luôn! ${c.name} ở cuối hàng bên phải.`
+          answer: 'b',
+          feedback: `Chính xác! ${b.name} đứng ngay Ở GIỮA hàng.`
         });
       } else {
+        // Đầu hàng bên trái / Cuối hàng bên phải
+        const askFirst = (Math.floor(guard / 8) % 2) === 0;
+        const target = askFirst ? a : c;
         pushUnique({
-          prompt: `Câu ${n}: ${a.name} (${a.v}) đặt TRÊN ${b.name} (${b.v}). Vật nào ở phía TRÊN?`,
-          speak: `${a.name} đặt ở trên ${b.name}. Đố bé vật nào ở phía trên?`,
-          options: [{ id: 'a', visual: a.v, label: a.name }, { id: 'b', visual: b.v, label: b.name }],
-          answer: 'a',
-          feedback: `Giỏi quá! ${a.name} nằm ở phía trên.`
+          prompt: `Câu ${n}: Nhìn hàng xếp 3 hình — Hình nào ở ${askFirst ? 'ĐẦU HÀNG (bên trái)' : 'CUỐI HÀNG (bên phải)'}?`,
+          speak: `Trong hàng có ${a.name}, ${b.name} và ${c.name}. Hình nào đứng ở ${askFirst ? 'đầu hàng bên trái' : 'cuối hàng bên phải'}?`,
+          scene: { kind: 'row-3', hideLabels: true, items: [a.v, b.v, c.v] },
+          options: [{ id: 'a', visual: a.v, label: a.name }, { id: 'b', visual: b.v, label: b.name }, { id: 'c', visual: c.v, label: c.name }],
+          answer: askFirst ? 'a' : 'c',
+          feedback: `Chuẩn luôn! ${target.name} đứng ở ${askFirst ? 'ĐẦU HÀNG (bên trái)' : 'CUỐI HÀNG (bên phải)'}.`
         });
       }
     } else if (wb.workbookNumber === 5) {

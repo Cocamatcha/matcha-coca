@@ -1,6 +1,7 @@
 // Bộ máy 8 trò chơi tương tác cho các độ tuổi (bao gồm Mê cung, Thám tử bóng đen, Kính lúp & Lưu lịch sử loại dần câu đã thuộc)
 import { sound } from './audio.js';
 import { renderClayVisual } from './clayIcons.js';
+import { renderSpatialSceneHtml } from './spatialScenes.js';
 import {
   getMasteredIds,
   markQuestionMastered,
@@ -123,6 +124,8 @@ function renderImageChoice(container, lesson, { autoRead, onComplete, onBack }) 
             <button class="btn-speak" id="btn-speak" title="Nghe đọc câu hỏi">🔊</button>
             <h2 class="prompt-title">${q.prompt}</h2>
           </div>
+
+          ${q.scene ? renderSpatialSceneHtml(q.scene) : ''}
 
           <div class="choice-grid cols-${q.options.length <= 2 ? 2 : q.options.length}">
             ${q.options.map(opt => `

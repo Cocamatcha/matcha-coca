@@ -100,7 +100,7 @@ export const cocaWorkbooksPart2 = [
     character: 'Thầy Cú Khoa',
     characterIcon: '🦉',
     title: 'Tập 15: Phòng Thí Nghiệm Không Gian',
-    subtitle: '8 câu định hướng Trái – Phải, Lên – Xuống, Trước – Sau & Thứ tự hàng',
+    subtitle: '40 câu định hướng 3D: Trái–Phải, Trên–Dưới, Trong–Ngoài, Trước–Sau & Mũi tên',
     icon: '🧪',
     type: 'image-choice',
     stars: 3,
@@ -109,12 +109,12 @@ export const cocaWorkbooksPart2 = [
     questions: [
       { prompt: 'Câu 1: Mũi tên nào đang chỉ sang BÊN PHẢI?', speak: 'Bé hãy chọn mũi tên đang chỉ sang bên phải nhé!', options: [{ id: 'a', visual: '⬅️', label: 'Bên trái' }, { id: 'b', visual: '➡️', label: 'Bên phải' }, { id: 'c', visual: '⬆️', label: 'Lên trên' }], answer: 'b', feedback: 'Đúng rồi! Mũi tên chỉ sang bên phải.' },
       { prompt: 'Câu 2: Mũi tên nào đang chỉ LÊN TRÊN?', speak: 'Mũi tên nào chỉ hướng lên trên?', options: [{ id: 'a', visual: '⬆️', label: 'Lên trên' }, { id: 'b', visual: '⬇️', label: 'Xuống dưới' }, { id: 'c', visual: '⬅️', label: 'Sang trái' }], answer: 'a', feedback: 'Chính xác! Mũi tên hướng lên trên.' },
-      { prompt: 'Câu 3: Trong hàng: 🐶  🐱  🐰 — Bạn nào đứng Ở GIỮA?', speak: 'Bạn chó, bạn mèo và bạn thỏ xếp hàng. Bạn nào đứng ở giữa?', options: [{ id: 'a', visual: '🐶', label: 'Bạn chó' }, { id: 'b', visual: '🐱', label: 'Bạn mèo' }, { id: 'c', visual: '🐰', label: 'Bạn thỏ' }], answer: 'b', feedback: 'Đúng rồi! Bạn mèo đứng ngay ở giữa.' },
+      { prompt: 'Câu 3: Nhìn hàng xếp — Bạn nào đứng Ở GIỮA?', speak: 'Bạn chó, bạn mèo và bạn thỏ xếp hàng. Bạn nào đứng ở giữa?', scene: { kind: 'row-3', hideLabels: true, items: ['🐶', '🐱', '🐰'] }, options: [{ id: 'a', visual: '🐶', label: 'Bạn chó' }, { id: 'b', visual: '🐱', label: 'Bạn mèo' }, { id: 'c', visual: '🐰', label: 'Bạn thỏ' }], answer: 'b', feedback: 'Đúng rồi! Bạn mèo đứng ngay ở giữa.' },
       { prompt: 'Câu 4: Mũi tên nào chỉ sang BÊN TRÁI?', speak: 'Chọn mũi tên chỉ sang bên trái nhé!', options: [{ id: 'a', visual: '➡️', label: 'Sang phải' }, { id: 'b', visual: '⬅️', label: 'Sang trái' }, { id: 'c', visual: '⬇️', label: 'Xuống dưới' }], answer: 'b', feedback: 'Giỏi lắm! Mũi tên sang trái.' },
-      { prompt: 'Câu 5: Trong hàng: 🚗  ✈️  🚢 — Phương tiện nào ở CUỐI HÀNG (bên phải)?', speak: 'Ô tô, máy bay và tàu thủy. Phương tiện nào ở cuối hàng bên phải?', options: [{ id: 'a', visual: '🚗', label: 'Ô tô' }, { id: 'b', visual: '✈️', label: 'Máy bay' }, { id: 'c', visual: '🚢', label: 'Tàu thủy' }], answer: 'c', feedback: 'Chuẩn luôn! Tàu thủy ở cuối hàng bên phải.' },
-      { prompt: 'Câu 6: Mũi tên nào chỉ XUỐNG DƯỚI?', speak: 'Bé hãy chọn mũi tên chỉ hướng xuống dưới!', options: [{ id: 'a', visual: '⬆️', label: 'Lên trên' }, { id: 'b', visual: '⬇️', label: 'Xuống dưới' }, { id: 'c', visual: '➡️', label: 'Sang phải' }], answer: 'b', feedback: 'Đúng rồi! Mũi tên hướng xuống dưới.' },
-      { prompt: 'Câu 7: Hộp quà 🎁 ở BÊN PHẢI, Quả táo 🍎 ở BÊN TRÁI. Vật nào ở bên trái?', speak: 'Hộp quà ở bên phải, quả táo ở bên trái. Vật nào ở bên trái?', options: [{ id: 'a', visual: '🍎', label: 'Quả táo' }, { id: 'b', visual: '🎁', label: 'Hộp quà' }], answer: 'a', feedback: 'Chính xác! Quả táo ở bên trái.' },
-      { prompt: 'Câu 8: Bé thường cầm bút viết bằng tay nào?', speak: 'Hầu hết các bạn nhỏ cầm bút viết bằng tay phải hay tay trái?', options: [{ id: 'a', visual: '➡️', label: 'Tay phải' }, { id: 'b', visual: '⬆️', label: 'Trên đầu' }], answer: 'a', feedback: 'Thầy Cú Khoa khen bé định hướng không gian siêu chuẩn!' }
+      { prompt: 'Câu 5: Nhìn hàng xếp — Phương tiện nào ở CUỐI HÀNG (bên phải)?', speak: 'Ô tô, máy bay và tàu thủy. Phương tiện nào ở cuối hàng bên phải?', scene: { kind: 'row-3', hideLabels: true, items: ['🚗', '✈️', '🚢'] }, options: [{ id: 'a', visual: '🚗', label: 'Ô tô' }, { id: 'b', visual: '✈️', label: 'Máy bay' }, { id: 'c', visual: '🚢', label: 'Tàu thủy' }], answer: 'c', feedback: 'Chuẩn luôn! Tàu thủy ở cuối hàng bên phải.' },
+      { prompt: 'Câu 6: Nhìn chiếc hộp — Vật nào đang đặt ở BÊN NGOÀI hộp?', speak: 'Nhìn chiếc hộp nhé! Đồ vật nào đang đặt ở bên ngoài hộp?', scene: { kind: 'in-out', insideItem: '🤖', outsideItem: '⚽' }, options: [{ id: 'a', visual: '🤖', label: 'Robot' }, { id: 'b', visual: '⚽', label: 'Quả bóng' }], answer: 'b', feedback: 'Đúng rồi! Quả bóng đặt ở bên ngoài hộp.' },
+      { prompt: 'Câu 7: Nhìn 2 bên — Vật nào đang nằm ở BÊN TRÁI?', speak: 'Nhìn tranh xem quả táo và hộp quà, vật nào nằm ở bên trái?', scene: { kind: 'left-right', leftItem: '🍎', rightItem: '🎁' }, options: [{ id: 'a', visual: '🍎', label: 'Quả táo' }, { id: 'b', visual: '🎁', label: 'Hộp quà' }], answer: 'a', feedback: 'Chính xác! Quả táo nằm ở bên trái.' },
+      { prompt: 'Câu 8: Nhìn hàng rào — Bạn nào đang trốn ở PHÍA SAU hàng rào?', speak: 'Nhìn hàng rào gỗ nhé! Bạn nào đang nấp ở phía sau hàng rào?', scene: { kind: 'front-behind', frontItem: '🐰', behindItem: '🐻' }, options: [{ id: 'a', visual: '🐰', label: 'Chú thỏ' }, { id: 'b', visual: '🐻', label: 'Chú gấu' }], answer: 'b', feedback: 'Crow khen bé định hướng không gian siêu chuẩn!' }
     ]
   },
   {
