@@ -2843,3 +2843,262 @@ body.xmas-mode .level-card-top::after {
   display: inline-flex;
   animation: xmasBouncePop 0.4s ease;
 }
+
+/* =========================================================
+   PHIẾU THI TOÁN HK1 CHUẨN ĐỀ GIẤY THỰC TẾ (15 ĐỀ CÔ PHƯƠNG IQ)
+   ========================================================= */
+.real-exam-sheet {
+  background: #FFFDF9 !important;
+  border: 2px solid #CBD5E1 !important;
+  box-shadow: 0 12px 30px rgba(15, 23, 42, 0.08) !important;
+}
+.exam-sheet-masthead {
+  display: grid;
+  grid-template-columns: 1fr 1.2fr;
+  gap: 12px;
+  padding: 14px 16px;
+  border: 2px solid #1E293B;
+  border-radius: 14px;
+  background: #FFFFFF;
+  margin: 12px 0 10px;
+}
+.esm-school {
+  font-size: 0.82rem;
+  font-weight: 900;
+  color: #1E293B;
+  letter-spacing: 0.3px;
+}
+.esm-de-badge {
+  display: inline-block;
+  margin-top: 6px;
+  padding: 3px 12px;
+  border: 2px solid #DC2626;
+  color: #DC2626;
+  border-radius: 999px;
+  font-size: 0.84rem;
+  font-weight: 900;
+}
+.esm-right { text-align: center; }
+.esm-title {
+  font-size: 1.05rem;
+  font-weight: 900;
+  color: #1E3A8A;
+}
+.esm-sub {
+  font-size: 0.84rem;
+  color: #334155;
+  font-weight: 700;
+  margin-top: 2px;
+}
+.exam-student-row {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding: 8px 14px;
+  background: #F8FAFC;
+  border: 1.5px dashed #94A3B8;
+  border-radius: 10px;
+  font-size: 0.92rem;
+  margin-bottom: 10px;
+}
+.exam-grade-box {
+  display: grid;
+  grid-template-columns: 120px 1fr;
+  border: 2px solid #1E293B;
+  border-radius: 12px;
+  overflow: hidden;
+  background: #FFFFFF;
+  margin-bottom: 18px;
+}
+.egb-score {
+  border-right: 2px solid #1E293B;
+  padding: 8px;
+  text-align: center;
+  background: #FEF2F2;
+}
+.egb-note { padding: 8px 12px; }
+.egb-label {
+  font-size: 0.72rem;
+  font-weight: 900;
+  color: #475569;
+  letter-spacing: 0.4px;
+  margin-bottom: 4px;
+}
+.egb-val {
+  font-size: 1.35rem;
+  font-weight: 900;
+  color: #DC2626;
+}
+.egb-comment {
+  font-size: 0.86rem;
+  font-weight: 700;
+  color: #1E293B;
+}
+
+/* Nút khoanh tròn A B C D giống làm bài trên giấy */
+.exam-circle-opt {
+  display: inline-flex !important;
+  align-items: center;
+  gap: 10px;
+}
+.exam-circle-letter {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  border: 2px solid #64748B;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 900;
+  font-size: 0.88rem;
+  flex-shrink: 0;
+  background: #FFFFFF;
+  color: #1E293B;
+}
+.exam-circle-opt.chosen .exam-circle-letter {
+  background: #2563EB;
+  border-color: #1D4ED8;
+  color: #FFFFFF;
+}
+.exam-circle-opt.right .exam-circle-letter {
+  background: #16A34A;
+  border-color: #15803D;
+  color: #FFFFFF;
+}
+.exam-circle-opt.wrong .exam-circle-letter {
+  background: #DC2626;
+  border-color: #B91C1C;
+  color: #FFFFFF;
+}
+
+/* Đặt tính cột dọc chuẩn vở ô ly */
+.vert-calc-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  gap: 14px;
+  margin-top: 12px;
+}
+.vert-calc-box {
+  background: #FFFFFF;
+  background-image: linear-gradient(to right, rgba(148,163,184,0.14) 1px, transparent 1px),
+                    linear-gradient(to bottom, rgba(148,163,184,0.14) 1px, transparent 1px);
+  background-size: 18px 18px;
+  border: 2px solid #CBD5E1;
+  border-radius: 14px;
+  padding: 12px 14px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.vert-calc-box.vc-right { border-color: #22C55E; background-color: #F0FDF4; }
+.vert-calc-box.vc-wrong { border-color: #EF4444; background-color: #FEF2F2; }
+.vc-expr-top,
+.vc-expr-bot {
+  width: 84px;
+  text-align: right;
+  font-size: 1.35rem;
+  font-weight: 900;
+  color: #0F172A;
+  letter-spacing: 3px;
+  line-height: 1.3;
+}
+.vc-expr-bot {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.vc-op { color: #2563EB; font-weight: 900; }
+.vc-line {
+  width: 92px;
+  height: 3px;
+  background: #0F172A;
+  border-radius: 2px;
+  margin: 4px 0 8px;
+}
+.vc-input {
+  width: 92px;
+  text-align: right;
+  font-size: 1.25rem;
+  font-weight: 900;
+  letter-spacing: 2px;
+  padding: 5px 8px;
+  border: 2px solid #94A3B8;
+  border-radius: 10px;
+  background: #FFFFFF;
+  color: #1D4ED8;
+}
+.vc-fb {
+  margin-top: 6px;
+  font-size: 0.78rem;
+  font-weight: 900;
+}
+
+/* Dạng Điền dấu > < = chuẩn đề giấy */
+.compare-exam-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 10px;
+  margin-top: 12px;
+}
+.compare-exam-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 10px 12px;
+  border: 2px solid #E2E8F0;
+  border-radius: 14px;
+  background: #FFFFFF;
+}
+.compare-exam-row.vc-right { border-color: #22C55E; background: #F0FDF4; }
+.compare-exam-row.vc-wrong { border-color: #EF4444; background: #FEF2F2; }
+.cmp-side { font-size: 1.05rem; font-weight: 900; color: #0F172A; }
+.cmp-btn-group { display: inline-flex; gap: 6px; }
+.cmp-sign-btn {
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  border: 2px solid #CBD5E1;
+  background: #F8FAFC;
+  font-size: 1.05rem;
+  font-weight: 900;
+  color: #334155;
+  cursor: pointer;
+}
+.cmp-sign-btn.active {
+  background: #2563EB;
+  border-color: #1D4ED8;
+  color: #FFFFFF;
+}
+.cmp-fb { width: 100%; text-align: center; font-size: 0.8rem; font-weight: 800; }
+
+/* Khung Bài giải vở ô ly cho Toán có lời văn */
+.wp-notebook-box {
+  margin-top: 10px;
+  padding: 12px 14px;
+  border-radius: 12px;
+  border: 1.5px solid #BFDBFE;
+  background: #F8FAFC;
+  background-image: repeating-linear-gradient(to bottom, transparent 0px, transparent 27px, rgba(148,163,184,0.22) 28px);
+}
+.wp-heading {
+  text-align: center;
+  font-weight: 900;
+  font-style: italic;
+  color: #1E3A8A;
+  margin-bottom: 8px;
+}
+.wp-answer-line {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  font-weight: 800;
+}
+
+@media (max-width: 640px) {
+  .exam-sheet-masthead { grid-template-columns: 1fr; text-align: center; }
+  .exam-grade-box { grid-template-columns: 95px 1fr; }
+}

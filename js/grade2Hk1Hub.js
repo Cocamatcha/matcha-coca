@@ -1,5 +1,6 @@
 // Trung tâm Ôn thi Cuối Học Kì 1 – Lớp 2 (Toán • Tiếng Việt • Tiếng Anh)
 import { grade2Hk1Data } from './data/grade2Hk1.js';
+import { extraMathExams7To15 } from './data/grade2MathExamsExtra.js';
 import { sound } from './audio.js';
 import { recordLessonCompletion, getActiveProfileId } from './storage.js';
 import { renderClayVisual } from './clayIcons.js';
@@ -81,12 +82,12 @@ export function renderGrade2Hk1Hub(container, { onBack, onStarsChange }) {
             <div class="hk1-kicker">🎯 BỘ ĐỀ ÔN THI CHÍNH THỨC • LỚP 2</div>
             <h1>${grade2Hk1Data.meta.title}</h1>
             <p>📅 <strong>Lịch thi của bé:</strong> 🇬🇧 Tiếng Anh <strong>28/12/2026</strong> • 🧮 Toán &amp; 📖 Tiếng Việt <strong>06/01/2027</strong></p>
-            <p style="margin-top:4px; opacity:0.92;">Tổng hợp chuẩn kiến thức 3 môn chính: <strong>6 Đề Toán</strong> • <strong>6 Đề Tiếng Việt</strong> • <strong>Đề cương Tiếng Anh (Unit 1–8)</strong> • <strong>Bù lỗ hổng Toán (30 câu)</strong></p>
+            <p style="margin-top:4px; opacity:0.92;">Tổng hợp chuẩn kiến thức 3 môn chính: <strong>15 Đề Toán</strong> • <strong>6 Đề Tiếng Việt</strong> • <strong>Đề cương Tiếng Anh (Full Part A–B–C)</strong> • <strong>Bù lỗ hổng Toán (30 câu)</strong></p>
           </div>
         </section>
 
         <div class="hk1-subject-tabs">
-          <button class="hk1-tab ${activeSubject === 'math' ? 'active' : ''}" data-sub="math">🧮 Toán (6 Đề)</button>
+          <button class="hk1-tab ${activeSubject === 'math' ? 'active' : ''}" data-sub="math">🧮 Toán (15 Đề)</button>
           <button class="hk1-tab ${activeSubject === 'viet' ? 'active' : ''}" data-sub="viet">📖 Tiếng Việt (6 Đề)</button>
           <button class="hk1-tab ${activeSubject === 'english' ? 'active' : ''}" data-sub="english">🇬🇧 Tiếng Anh (Đề cương U1–8)</button>
           <button class="hk1-tab ${activeSubject === 'remedial' ? 'active' : ''}" data-sub="remedial">🩺 Bù lỗ hổng Toán <span class="remedial-tab-badge">30 câu</span></button>
@@ -119,11 +120,19 @@ export function renderGrade2Hk1Hub(container, { onBack, onStarsChange }) {
     else renderEnglishOutline(body);
   }
 
-  // ===================== 1. MÔN TOÁN =====================
+  // ===================== 1. MÔN TOÁN (TRỌN BỘ 15 ĐỀ CHUẨN GIẤY THI) =====================
+  const allMathExams = [...grade2Hk1Data.mathExams, ...extraMathExams7To15];
+
+  function parseVerticalCalc(label) {
+    const m = String(label || '').match(/(\d+)\s*([+\-−])\s*(\d+)/);
+    if (!m) return null;
+    return { a: m[1], op: m[2] === '-' ? '−' : m[2], b: m[3] };
+  }
+
   function renderMathList(body) {
     body.innerHTML = `
       <div class="lesson-list">
-        ${grade2Hk1Data.mathExams.map((ex, i) => `
+        ${allMathExams.map((ex, i) => `
           <button class="lesson-card hk1-exam-card" data-idx="${i}">
             <div class="lesson-card-head">
               <span class="lesson-icon">${renderClayVisual('🧮', 'sm')}</span>
@@ -138,16 +147,20 @@ export function renderGrade2Hk1Hub(container, { onBack, onStarsChange }) {
     body.querySelectorAll('.hk1-exam-card').forEach(btn => {
       btn.onclick = () => {
         sound.playClick();
-        renderMathExam(body, grade2Hk1Data.mathExams[Number(btn.dataset.idx)]);
+        renderMathExam(body, allMathExams[Number(btn.dataset.idx)], Number(btn.dataset.idx) + 1);
       };
     });
   }
 
-  function renderMathExam(body, exam) {
+  function renderMathExam(body, exam, examNum = 1) {
     clearTimer();
     let secondsLeft = (exam.durationMin || 40) * 60;
     const mcSelected = {};
+    const writtenValues = {};
     let submitted = false;
+    let finalScore10 = null;
+    let teacherComment = '';
+    const profileName = (loadState().profile && loadState().profile.name) || 'Bé Matcha';
 
     function formatTime(sec) {
       const m = Math.floor(sec / 60);
@@ -155,32 +168,70 @@ export function renderGrade2Hk1Hub(container, { onBack, onStarsChange }) {
       return `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
     }
 
+    function captureInputs() {
+      body.querySelectorAll('.hk1-written-in').forEach(inp => {
+        writtenValues[Number(inp.dataset.ti)] = inp.value;
+      });
+    }
+
     function draw() {
       const labels = ['A', 'B', 'C', 'D'];
+      const calcTasks = exam.writtenTasks.map((t, ti) => ({ ...t, ti })).filter(t => t.type === 'calc');
+      const compareTasks = exam.writtenTasks.map((t, ti) => ({ ...t, ti })).filter(t => t.type === 'compare');
+      const wordTasks = exam.writtenTasks.map((t, ti) => ({ ...t, ti })).filter(t => t.type !== 'calc' && t.type !== 'compare');
+      let sectionNo = 1;
+
       body.innerHTML = `
-        <div class="hk1-paper">
+        <div class="hk1-paper real-exam-sheet">
           <div class="hk1-paper-head">
-            <button class="btn-icon-back" id="m-back-list">← Danh sách đề Toán</button>
+            <button class="btn-icon-back" id="m-back-list">← Danh sách 15 đề Toán</button>
             <div class="hk1-timer-pill" id="m-timer">⏱️ ${formatTime(secondsLeft)}</div>
           </div>
 
-          <h2 class="hk1-paper-title">${exam.title}</h2>
+          <div class="exam-sheet-masthead">
+            <div class="esm-col">
+              <div class="esm-school">PHÒNG GD &amp; ĐT HÀ NỘI</div>
+              <div class="esm-school">TRƯỜNG TIỂU HỌC MATCHA – COCA</div>
+              <div class="esm-de-badge">ĐỀ SỐ ${examNum}</div>
+            </div>
+            <div class="esm-col esm-right">
+              <div class="esm-title">ĐỀ KIỂM TRA CUỐI HỌC KÌ I</div>
+              <div class="esm-sub">NĂM HỌC: 2026 – 2027</div>
+              <div class="esm-sub"><strong>Môn: Toán – Khối 2</strong> (Thời gian: ${exam.durationMin || 40} phút)</div>
+            </div>
+          </div>
 
-          <h3 class="hk1-part-title">PHẦN I. TRẮC NGHIỆM (${exam.mcQuestions.length} câu)</h3>
+          <div class="exam-student-row">
+            <span>Họ và tên: <strong>${profileName}</strong></span>
+            <span>Lớp: <strong>2</strong></span>
+          </div>
+
+          <div class="exam-grade-box">
+            <div class="egb-score">
+              <div class="egb-label">ĐIỂM</div>
+              <div class="egb-val">${finalScore10 !== null ? `${finalScore10}/10` : '...... / 10'}</div>
+            </div>
+            <div class="egb-note">
+              <div class="egb-label">NHẬN XÉT CỦA GIÁO VIÊN</div>
+              <div class="egb-comment">${teacherComment || 'Bé hãy làm cẩn thận, dùng Bảng nháp ở góc trái dưới để đặt tính rồi khoanh tròn đáp án đúng nhé!'}</div>
+            </div>
+          </div>
+
+          <h3 class="hk1-part-title">PHẦN I. TRẮC NGHIỆM <small style="font-weight:700; opacity:0.85;">(Khoanh vào chữ cái đặt trước câu trả lời đúng)</small></h3>
           <div class="hk1-q-list">
             ${exam.mcQuestions.map((q, qi) => `
-              <div class="hk1-q-card">
+              <div class="hk1-q-card exam-q-paper">
                 <div class="hk1-q-prompt"><strong>Câu ${qi + 1}.</strong> ${q.prompt}</div>
                 ${renderMathDiagram(q.diagram || inferExamDiagram(q.prompt))}
                 <div class="hk1-opt-grid">
                   ${q.options.map((op, oi) => {
-                    let cls = 'hk1-opt-btn';
+                    let cls = 'hk1-opt-btn exam-circle-opt';
                     if (mcSelected[qi] === oi) cls += ' chosen';
                     if (submitted) {
                       if (oi === q.answerIndex) cls += ' right';
                       else if (mcSelected[qi] === oi) cls += ' wrong';
                     }
-                    return `<button class="${cls}" data-qi="${qi}" data-oi="${oi}" ${submitted ? 'disabled' : ''}><strong>${labels[oi]}.</strong> ${op}</button>`;
+                    return `<button class="${cls}" data-qi="${qi}" data-oi="${oi}" ${submitted ? 'disabled' : ''}><span class="exam-circle-letter">${labels[oi]}</span> <span>${op}</span></button>`;
                   }).join('')}
                 </div>
                 ${submitted ? `<div class="hk1-exp">💡 <strong>Giải thích:</strong> ${q.explanation}</div>` : ''}
@@ -188,30 +239,86 @@ export function renderGrade2Hk1Hub(container, { onBack, onStarsChange }) {
             `).join('')}
           </div>
 
-          <h3 class="hk1-part-title" style="margin-top:24px;">PHẦN II. TỰ LUẬN (${exam.writtenTasks.length} bài)</h3>
-          <div class="hk1-q-list">
-            ${exam.writtenTasks.map((t, ti) => `
-              <div class="hk1-q-card">
-                <div class="hk1-q-prompt"><strong>Bài ${ti + 1}.</strong> ${t.label}</div>
-                <div style="display:flex; gap:10px; align-items:center; flex-wrap:wrap; margin-top:8px;">
-                  <input type="text" class="form-input hk1-written-in" data-ti="${ti}" placeholder="Nhập đáp số..." style="max-width:190px;" />
-                  ${t.unit ? `<span style="font-weight:800;">${t.unit}</span>` : ''}
-                  <span class="hk1-w-status" id="w-st-${ti}"></span>
+          <h3 class="hk1-part-title" style="margin-top:24px;">PHẦN II. TỰ LUẬN</h3>
+
+          ${calcTasks.length ? `
+            <div class="hk1-q-card exam-q-paper">
+              <div class="hk1-q-prompt"><strong>Bài ${sectionNo++}. Đặt tính rồi tính:</strong></div>
+              <div class="vert-calc-grid">
+                ${calcTasks.map(t => {
+                  const p = parseVerticalCalc(t.label);
+                  const val = writtenValues[t.ti] || '';
+                  const isOk = submitted && val.replace(/\s+/g, '') === t.answer;
+                  return `
+                    <div class="vert-calc-box ${submitted ? (isOk ? 'vc-right' : 'vc-wrong') : ''}">
+                      ${p ? `
+                        <div class="vc-expr-top">${p.a}</div>
+                        <div class="vc-expr-bot"><span class="vc-op">${p.op}</span><span>${p.b}</span></div>
+                        <div class="vc-line"></div>
+                      ` : `<div style="font-weight:800; margin-bottom:6px;">${t.label}</div>`}
+                      <input type="text" inputmode="numeric" class="hk1-written-in vc-input" data-ti="${t.ti}" value="${val.replace(/"/g, '&quot;')}" placeholder="?" ${submitted ? 'disabled' : ''} />
+                      ${submitted ? `<div class="vc-fb">${isOk ? '✅ Đúng' : `❌ Đáp án: ${t.answer}`}</div>` : ''}
+                    </div>
+                  `;
+                }).join('')}
+              </div>
+            </div>
+          ` : ''}
+
+          ${compareTasks.length ? `
+            <div class="hk1-q-card exam-q-paper">
+              <div class="hk1-q-prompt"><strong>Bài ${sectionNo++}. Điền dấu &gt; , &lt; , = thích hợp vào chỗ chấm:</strong></div>
+              <div class="compare-exam-grid">
+                ${compareTasks.map(t => {
+                  const chosen = writtenValues[t.ti] || '';
+                  const isOk = submitted && chosen === t.answer;
+                  return `
+                    <div class="compare-exam-row ${submitted ? (isOk ? 'vc-right' : 'vc-wrong') : ''}">
+                      <span class="cmp-side">${t.left}</span>
+                      <div class="cmp-btn-group">
+                        ${['>', '<', '='].map(sym => `
+                          <button type="button" class="cmp-sign-btn ${chosen === sym ? 'active' : ''}" data-ti="${t.ti}" data-sym="${sym}" ${submitted ? 'disabled' : ''}>${sym}</button>
+                        `).join('')}
+                      </div>
+                      <span class="cmp-side">${t.right}</span>
+                      ${submitted ? `<div class="cmp-fb">${isOk ? '✅ Đúng' : `❌ Đúng: ${t.answer}`} <small>(${t.explanation})</small></div>` : ''}
+                    </div>
+                  `;
+                }).join('')}
+              </div>
+            </div>
+          ` : ''}
+
+          ${wordTasks.map(t => {
+            const val = writtenValues[t.ti] || '';
+            const isOk = submitted && val.replace(/\s+/g, '') === t.answer;
+            return `
+              <div class="hk1-q-card exam-q-paper word-problem-sheet">
+                <div class="hk1-q-prompt"><strong>Bài ${sectionNo++}.</strong> ${t.label}</div>
+                ${t.diagram ? renderMathDiagram(t.diagram) : ''}
+                <div class="wp-notebook-box">
+                  <div class="wp-heading">Bài giải</div>
+                  <div class="wp-answer-line">
+                    <span>Đáp số:</span>
+                    <input type="text" inputmode="numeric" class="form-input hk1-written-in" data-ti="${t.ti}" value="${val.replace(/"/g, '&quot;')}" placeholder="Nhập số..." style="max-width:140px; text-align:center; font-weight:900;" ${submitted ? 'disabled' : ''} />
+                    ${t.unit ? `<span style="font-weight:900; color:#1E293B;">${t.unit}</span>` : ''}
+                    ${submitted ? `<span style="font-weight:900; color:${isOk ? '#15803D' : '#DC2626'};">${isOk ? '✅ Chính xác!' : `❌ Đáp số đúng: ${t.answer} ${t.unit || ''}`}</span>` : ''}
+                  </div>
                 </div>
                 ${t.solution ? `
-                  <details class="parent-tip-box" style="margin-top:10px;">
-                    <summary>📘 Xem bài giải mẫu</summary>
+                  <details class="parent-tip-box" style="margin-top:10px;" ${submitted ? 'open' : ''}>
+                    <summary>📘 Xem bài giải trình bày chuẩn trên lớp</summary>
                     <p style="white-space:pre-line;">${t.solution}</p>
                   </details>
                 ` : ''}
               </div>
-            `).join('')}
-          </div>
+            `;
+          }).join('')}
 
           <div class="hk1-submit-bar">
             ${!submitted
-              ? `<button class="btn-primary en-touch-btn" id="btn-submit-math">✅ Nộp bài & Chấm điểm ngay</button>`
-              : `<div id="math-score-box" class="hk1-score-banner"></div>
+              ? `<button class="btn-primary en-touch-btn" id="btn-submit-math">✅ Nộp bài &amp; Chấm điểm thang 10</button>`
+              : `<div id="math-score-box" class="hk1-score-banner">🎉 Đạt <strong>${finalScore10}/10 điểm</strong> • ${teacherComment}</div>
                  <button class="btn-secondary en-touch-btn" id="btn-redo-math">🔄 Làm lại đề này</button>`
             }
           </div>
@@ -222,8 +329,18 @@ export function renderGrade2Hk1Hub(container, { onBack, onStarsChange }) {
 
       body.querySelectorAll('.hk1-opt-btn').forEach(btn => {
         btn.onclick = () => {
+          captureInputs();
           sound.playClick();
           mcSelected[Number(btn.dataset.qi)] = Number(btn.dataset.oi);
+          draw();
+        };
+      });
+
+      body.querySelectorAll('.cmp-sign-btn').forEach(btn => {
+        btn.onclick = () => {
+          captureInputs();
+          sound.playClick();
+          writtenValues[Number(btn.dataset.ti)] = btn.dataset.sym;
           draw();
         };
       });
@@ -231,47 +348,39 @@ export function renderGrade2Hk1Hub(container, { onBack, onStarsChange }) {
       const subBtn = body.querySelector('#btn-submit-math');
       if (subBtn) {
         subBtn.onclick = () => {
+          captureInputs();
           clearTimer();
-          const writtenInputs = {};
-          body.querySelectorAll('.hk1-written-in').forEach(inp => {
-            writtenInputs[Number(inp.dataset.ti)] = inp.value.trim();
-          });
-          submitted = true;
-          draw();
 
           let mcRight = 0;
           exam.mcQuestions.forEach((q, qi) => { if (mcSelected[qi] === q.answerIndex) mcRight++; });
 
           let wRight = 0;
           exam.writtenTasks.forEach((t, ti) => {
-            const inp = body.querySelector(`.hk1-written-in[data-ti="${ti}"]`);
-            const st = body.querySelector(`#w-st-${ti}`);
-            const userVal = (writtenInputs[ti] || '').replace(/\s+/g, '');
-            if (inp) { inp.value = writtenInputs[ti] || ''; inp.disabled = true; }
-            if (userVal === t.answer) {
-              wRight++;
-              if (st) st.innerHTML = `<span style="color:#15803D; font-weight:900;">✅ Đúng (${t.answer})</span>`;
-            } else {
-              if (st) st.innerHTML = `<span style="color:#C62828; font-weight:900;">❌ Đáp án đúng: ${t.answer}</span>`;
-            }
+            const userVal = String(writtenValues[ti] || '').replace(/\s+/g, '');
+            if (userVal === t.answer) wRight++;
           });
 
           const total = exam.mcQuestions.length + exam.writtenTasks.length;
           const got = mcRight + wRight;
-          const stars = got >= total - 2 ? 3 : got >= Math.ceil(total / 2) ? 2 : 1;
+          finalScore10 = Math.round((got / total) * 100) / 10;
+          teacherComment = finalScore10 >= 9
+            ? 'Hoàn thành xuất sắc! Bé làm bài rất chắc chắn và cẩn thận.'
+            : finalScore10 >= 7
+              ? 'Hoàn thành tốt! Bé xem lại các câu sai bên dưới để đạt điểm 10 nhé.'
+              : 'Cần ôn thêm các dạng tính nhẩm & lời văn ở tab Bù lỗ hổng Toán nhé!';
+
+          const stars = finalScore10 >= 8.5 ? 3 : finalScore10 >= 5 ? 2 : 1;
           recordLessonCompletion(exam.id, stars, 'primary');
           if (onStarsChange) onStarsChange();
           sound.playVictory();
-
-          const scoreBox = body.querySelector('#math-score-box');
-          if (scoreBox) {
-            scoreBox.innerHTML = `🎉 Kết quả: <strong>${got}/${total}</strong> (Trắc nghiệm ${mcRight}/${exam.mcQuestions.length} • Tự luận ${wRight}/${exam.writtenTasks.length}) — Nhận ${'⭐'.repeat(stars)}`;
-          }
+          submitted = true;
+          draw();
+          window.scrollTo({ top: 0, behavior: 'smooth' });
         };
       }
 
       const redoBtn = body.querySelector('#btn-redo-math');
-      if (redoBtn) redoBtn.onclick = () => { sound.playClick(); renderMathExam(body, exam); };
+      if (redoBtn) redoBtn.onclick = () => { sound.playClick(); renderMathExam(body, exam, examNum); };
     }
 
     draw();
