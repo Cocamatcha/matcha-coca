@@ -653,7 +653,10 @@ function renderShadowMatch(container, lesson, { autoRead, onComplete, onBack }) 
           <div class="choice-grid cols-3">
             ${r.options.map(opt => `
               <button class="choice-card shadow-card" data-id="${opt.id}">
-                <span class="choice-visual shadow-silhouette">${renderClayVisual(opt.visual, 'md')}</span>
+                <span class="choice-visual shadow-silhouette-wrap">
+                  <span class="shadow-glyph-mask" aria-hidden="true">${opt.visual}</span>
+                  <span class="shadow-clay-reveal">${renderClayVisual(opt.visual, 'md')}</span>
+                </span>
                 <span class="choice-label">${opt.label}</span>
               </button>
             `).join('')}

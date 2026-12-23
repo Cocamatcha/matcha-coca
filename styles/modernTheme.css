@@ -2812,3 +2812,34 @@ body.xmas-mode .level-card-top::after {
     grid-template-columns: 1fr !important;
   }
 }
+
+/* Sửa triệt để lỗi Bóng Đen / Khuôn Hình (Tập 2 & Tập 11): Bóng trong suốt sắc nét, chọn đúng hiện hình đất sét 3D */
+.shadow-silhouette-wrap {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 82px;
+  min-height: 82px;
+}
+.shadow-glyph-mask {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 4.1rem;
+  line-height: 1;
+  filter: brightness(0) opacity(0.86);
+  user-select: none;
+  transition: transform 0.2s ease;
+}
+.shadow-clay-reveal {
+  display: none;
+  align-items: center;
+  justify-content: center;
+}
+.shadow-card.revealed .shadow-glyph-mask {
+  display: none;
+}
+.shadow-card.revealed .shadow-clay-reveal {
+  display: inline-flex;
+  animation: xmasBouncePop 0.4s ease;
+}

@@ -54,12 +54,12 @@ export const cocaWorkbooksPart1 = [
     character: 'Thầy Bobo',
     characterIcon: '🐻',
     title: 'Tập 3: Mật Mã Mảnh Ghép – Chiếc Tủ Bí Mật',
-    subtitle: '10 thẻ phân loại màu sắc & đồ vật vào đúng ngăn tủ bí mật',
+    subtitle: '40 thẻ phân loại màu sắc & đồ vật vào đúng ngăn tủ bí mật',
     icon: '🗄️',
     type: 'drag-classify',
     stars: 3,
-    instruction: 'Sắp xếp tất cả 10 đồ vật vào đúng 2 ngăn tủ bí mật: Ngăn Màu Đỏ và Ngăn Màu Xanh!',
-    speak: 'Bé hãy xếp tất cả mười đồ vật vào đúng ngăn màu đỏ và ngăn màu xanh nhé!',
+    instruction: 'Sắp xếp các đồ vật vào đúng 2 ngăn tủ bí mật: Ngăn Màu Đỏ và Ngăn Màu Xanh!',
+    speak: 'Hãy xếp các đồ vật vào đúng ngăn màu đỏ và ngăn màu xanh nhé!',
     parentTip: 'Hỏi bé tên từng đồ vật và màu sắc của nó trước khi bé thả vào ngăn tủ.',
     selfAssessment: ['Con làm được', 'Con cần gợi ý', 'Con muốn thử lại'],
     bins: [
@@ -74,7 +74,7 @@ export const cocaWorkbooksPart1 = [
       { id: 'r3', visual: '🚒', label: 'Xe cứu hỏa', bin: 'red' },
       { id: 'b3', visual: '💎', label: 'Kim cương xanh', bin: 'blue' },
       { id: 'r4', visual: '🚗', label: 'Ô tô đỏ', bin: 'red' },
-      { id: 'b4', visual: '✈️', label: 'Máy bay xanh', bin: 'blue' },
+      { id: 'b4', visual: '🌊', label: 'Sóng biển xanh', bin: 'blue' },
       { id: 'r5', visual: '🎈', label: 'Bóng bay đỏ', bin: 'red' },
       { id: 'b5', visual: '🐬', label: 'Cá heo xanh', bin: 'blue' }
     ]

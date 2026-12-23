@@ -268,9 +268,9 @@ export function expandWorkbookTo40(wb) {
       3: [
         ['🍓', 'Dâu tây chín', bin0], ['🍒', 'Quả anh đào', bin0], ['🌹', 'Hoa hồng đỏ', bin0], ['🍄', 'Nấm đỏ', bin0],
         ['🐞', 'Bọ rùa đỏ', bin0], ['🦀', 'Cua biển đỏ', bin0], ['🌶️', 'Quả ớt đỏ', bin0], ['🍅', 'Cà chua đỏ', bin0],
-        ['🧣', 'Khăn len đỏ', bin0], ['🎒', 'Cặp sách đỏ', bin0], ['🥊', 'Găng tay đỏ', bin0], ['❤️', 'Trái tim đỏ', bin0],
+        ['🧣', 'Khăn len đỏ', bin0], ['🎈', 'Bóng bay đỏ tươi', bin0], ['🥊', 'Găng tay đỏ', bin0], ['❤️', 'Trái tim đỏ', bin0],
         ['🍒', 'Chùm cherry', bin0], ['🍎', 'Táo đỏ tươi', bin0], ['🚒', 'Xe chữa cháy', bin0],
-        ['🌊', 'Sóng biển xanh', bin1], ['🐟', 'Cá xanh dương', bin1], ['🦋', 'Bướm xanh', bin1], ['🚙', 'Xe hơi xanh', bin1],
+        ['🌊', 'Sóng biển xanh', bin1], ['🐋', 'Cá voi xanh dương', bin1], ['🦋', 'Bướm xanh', bin1], ['🚙', 'Xe hơi xanh', bin1],
         ['📘', 'Sách bìa xanh', bin1], ['🧵', 'Cuộn chỉ xanh', bin1], ['🫐', 'Quả việt quất', bin1], ['🛋️', 'Ghế sofa xanh', bin1],
         ['👖', 'Quần jean xanh', bin1], ['🧊', 'Viên đá lạnh', bin1], ['🌐', 'Quả địa cầu', bin1], ['🥏', 'Đĩa bay xanh', bin1],
         ['🟦', 'Hình vuông xanh', bin1], ['🔵', 'Hình tròn xanh', bin1], ['🎽', 'Áo thể thao xanh', bin1]

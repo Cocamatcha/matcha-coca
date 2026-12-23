@@ -666,8 +666,9 @@ function renderPrimaryLevel() {
             refreshHeader();
             const updated = loadState();
             document.getElementById('celebration-stars').textContent = '⭐'.repeat(stars);
-            document.getElementById('celebration-msg').textContent = `Chúc mừng ${updated.profile.name} hoàn thành bài học KNTT xuất sắc!`;
+            document.getElementById('celebration-msg').textContent = `Chúc mừng ${updated.profile.name} hoàn thành bài học KNTT xuất sắc! (+3 ⚡ năng lượng nuôi thú)`;
             celebrationModal.classList.remove('hidden');
+            speakCelebration(updated.profile.name, stars);
             document.getElementById('btn-celebrate-continue').onclick = () => {
               sound.playClick();
               celebrationModal.classList.add('hidden');
@@ -702,6 +703,15 @@ function renderPrimaryLevel() {
   });
 }
 
+function speakCelebration(profileName, starsEarned) {
+  const cleanName = String(profileName || 'con').replace(/^Bé\s+/i, '').trim() || 'con';
+  const starPhrase = starsEarned > 0
+    ? `nhận thêm ${starsEarned} ngôi sao mới cùng năng lượng nuôi thú cưng`
+    : 'nhận thêm năng lượng nuôi thú cưng';
+  const speech = `Chúc mừng ${cleanName} đã hoàn thành xuất sắc bài học và ${starPhrase}! ${cleanName} hãy bấm nút Tiếp tục khám phá để học thêm phần khác, tích thêm thật nhiều sao mở khóa Sticker và cho bạn thú cưng ăn lớn thật nhanh nhé!`;
+  setTimeout(() => sound.speak(speech, 'vi-VN'), 450);
+}
+
 // Mở phòng học tương tác
 function openLesson(lesson, levelId, onExit) {
   const state = loadState();
@@ -715,9 +725,10 @@ function openLesson(lesson, levelId, onExit) {
 
       document.getElementById('celebration-stars').textContent = '⭐'.repeat(stars);
       document.getElementById('celebration-msg').textContent = newlyEarnedStars > 0
-        ? `Chúc mừng ${updated.profile.name} nhận thêm ${newlyEarnedStars} ngôi sao mới!`
-        : `${updated.profile.name} đã hoàn thành lại bài học rất xuất sắc!`;
+        ? `Chúc mừng ${updated.profile.name} nhận thêm ${newlyEarnedStars} ngôi sao mới & +3 ⚡ nuôi thú! Học thêm phần khác để tích thật nhiều điểm nhé!`
+        : `${updated.profile.name} đã hoàn thành lại bài học rất xuất sắc (+3 ⚡ nuôi thú)! Học thêm phần khác để tích thêm sao nhé!`;
       celebrationModal.classList.remove('hidden');
+      speakCelebration(updated.profile.name, newlyEarnedStars);
 
       celebrationModal.querySelectorAll('.assess-chip').forEach(chip => {
         chip.onclick = () => {
