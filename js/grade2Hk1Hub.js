@@ -2,7 +2,7 @@
 import { grade2Hk1Data } from './data/grade2Hk1.js';
 import { extraMathExams7To15 } from './data/grade2MathExamsExtra.js';
 import { sound } from './audio.js';
-import { recordLessonCompletion, getActiveProfileId } from './storage.js';
+import { recordLessonCompletion, getActiveProfileId, loadState } from './storage.js';
 import { renderClayVisual } from './clayIcons.js';
 import { renderMathDiagram } from './mathDiagrams.js';
 import { setScratchpadVisible } from './scratchpad.js';
