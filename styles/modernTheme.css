@@ -848,6 +848,8 @@ h1, h2, h3, .brand-name, .level-title, .hero-title, .section-heading {
 .clay-en { background-image: url('../images/clay-english-extra.png'); background-size: 400% 400%; }
 .clay-pets { background-image: url('../images/clay-pets.png'); background-size: 400% 400%; }
 .clay-xmas { background-image: url('../images/clay-xmas.png'); background-size: 400% 400%; }
+.clay-st-ani1 { background-image: url('../images/stickers-animals-1.png'); background-size: 400% 400%; }
+.clay-st-ani2 { background-image: url('../images/stickers-animals-2.png'); background-size: 400% 400%; }
 
 /* Bộ chuyển đổi 2 bé hiện cả 2 icon Colt (Coca) & Jessie (Matcha) */
 .dual-profile-switcher {
@@ -3101,4 +3103,34 @@ body.xmas-mode .level-card-top::after {
 @media (max-width: 640px) {
   .exam-sheet-masthead { grid-template-columns: 1fr; text-align: center; }
   .exam-grade-box { grid-template-columns: 95px 1fr; }
+}
+
+/* Chấm trạng thái sống đồng bộ Cloud 4 lớp ngay cạnh Tên bé */
+.cloud-sync-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  display: inline-block;
+  flex-shrink: 0;
+  margin-left: 2px;
+  border: 1.5px solid #FFFFFF;
+  box-shadow: 0 0 0 1px rgba(15, 23, 42, 0.14);
+}
+.cloud-sync-dot.state-synced {
+  background: #22C55E;
+  box-shadow: 0 0 6px rgba(34, 197, 94, 0.75);
+}
+.cloud-sync-dot.state-syncing {
+  background: #F59E0B;
+  animation: syncPulse 0.9s ease-in-out infinite;
+}
+.cloud-sync-dot.state-local {
+  background: #94A3B8;
+}
+.cloud-sync-dot.state-offline {
+  background: #F43F5E;
+}
+@keyframes syncPulse {
+  0%, 100% { transform: scale(1); opacity: 1; }
+  50% { transform: scale(1.35); opacity: 0.6; }
 }

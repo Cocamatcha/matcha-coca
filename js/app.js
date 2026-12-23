@@ -16,6 +16,7 @@ import { renderExamArena } from './examArena/arenaHub.js';
 import { renderGrade2Hk1Hub } from './grade2Hk1Hub.js';
 import { setScratchpadVisible } from './scratchpad.js';
 import { initChristmasTheme, renderXmasHomeStripHtml, bindXmasHomeStrip } from './christmasTheme.js';
+import { initCloudSync, pullFromCloud } from './cloudSync.js';
 import { mountPreprimaryBookHub } from './preprimaryBooks.js';
 import { mountKnttSection, renderKnttLessonPlayer } from './knttHub.js';
 import {
@@ -758,16 +759,20 @@ function renderStickers() {
   const unlockedList = getUnlockedStickers(state.totalStars);
   const nextSticker = STICKER_CATALOG.find(s => state.totalStars < s.requiredStars) || null;
   const filteredStickers = STICKER_CATALOG.filter(st => {
+    if (activeStickerFilter === 'animal') return st.collection === 'animal';
+    if (activeStickerFilter === 'brawl') return st.collection !== 'animal';
     if (activeStickerFilter === 'unlocked') return state.totalStars >= st.requiredStars;
     if (activeStickerFilter === 'locked') return state.totalStars < st.requiredStars;
     if (activeStickerFilter === 'legend') return ['Thần thoại', 'Huyền thoại', 'Siêu huyền thoại'].includes(st.rarity);
     return true;
   });
+  const animalCount = STICKER_CATALOG.filter(s => s.collection === 'animal').length;
+  const brawlCount = STICKER_CATALOG.length - animalCount;
 
   mainEl.innerHTML = `
     <div class="view-header">
       <button class="btn-icon-back" id="btn-home">← Về trang chủ</button>
-      <h2 style="font-weight:900;">🏆 Vườn Thú Cưng &amp; 34 Sticker của ${state.profile.name}</h2>
+      <h2 style="font-weight:900;">🏆 Vườn Thú Cưng &amp; ${STICKER_CATALOG.length} Sticker của ${state.profile.name}</h2>
     </div>
 
     <section class="category-block">
@@ -819,14 +824,14 @@ function renderStickers() {
     <section class="category-block">
       <div style="display:flex; justify-content:space-between; align-items:flex-start; flex-wrap:wrap; gap:12px; margin-bottom:12px;">
         <div>
-          <h3 style="font-weight:900;">🎁 Bộ sưu tập 34 Sticker Brawl Stars (${unlockedList.length}/${STICKER_CATALOG.length} • ⭐ ${state.totalStars})</h3>
-          <p class="category-desc">Cơ chế mở khóa minh bạch: Hoàn thành mỗi bài học/đề thi nhận <strong>1–3 ⭐</strong>. Tích đủ mốc sao dưới đây sẽ <strong>tự động mở khóa</strong> từng nhân vật!</p>
+          <h3 style="font-weight:900;">🎁 Bộ sưu tập ${STICKER_CATALOG.length} Sticker (${unlockedList.length}/${STICKER_CATALOG.length} • ⭐ ${state.totalStars})</h3>
+          <p class="category-desc">Gồm <strong>${animalCount} Sticker Động Vật 3D Đất Sét</strong> &amp; <strong>${brawlCount} Sticker Brawl Stars</strong>. Hoàn thành mỗi bài học/đề thi nhận <strong>1–3 ⭐</strong> để tự động mở khóa!</p>
         </div>
         ${nextSticker ? `
           <div class="next-sticker-pill">
             🎯 Mục tiêu kế tiếp: <strong>${nextSticker.name}</strong> (${nextSticker.rarity}) — Còn thiếu <strong>${nextSticker.requiredStars - state.totalStars} ⭐</strong>
           </div>
-        ` : `<div class="next-sticker-pill" style="background:#DCFCE7; color:#15803D;">👑 Đã mở khóa trọn bộ 34/34 Sticker!</div>`}
+        ` : `<div class="next-sticker-pill" style="background:#DCFCE7; color:#15803D;">👑 Đã mở khóa trọn bộ ${STICKER_CATALOG.length}/${STICKER_CATALOG.length} Sticker!</div>`}
       </div>
 
       <div class="sticker-rule-tiers">
@@ -836,14 +841,16 @@ function renderStickers() {
         <span style="border-color:#A855F7; color:#7E22CE;">Quý hiếm: 12–20⭐</span>
         <span style="border-color:#EF4444; color:#B91C1C;">Thần thoại: 22–36⭐</span>
         <span style="border-color:#F59E0B; color:#B45309;">Huyền thoại: 39–60⭐</span>
-        <span style="border-color:#F97316; color:#C2410C;">Siêu HT: 65–70⭐</span>
+        <span style="border-color:#F97316; color:#C2410C;">Siêu HT: 64–70⭐</span>
       </div>
 
       <div class="en-mode-tabs" style="margin:12px 0 14px;">
         <button class="en-mode-tab ${activeStickerFilter === 'all' ? 'active' : ''}" data-sf="all">Tất cả (${STICKER_CATALOG.length})</button>
+        <button class="en-mode-tab ${activeStickerFilter === 'animal' ? 'active' : ''}" data-sf="animal">🐾 Động vật Đất Sét (${animalCount})</button>
+        <button class="en-mode-tab ${activeStickerFilter === 'brawl' ? 'active' : ''}" data-sf="brawl">⭐ Brawl Stars (${brawlCount})</button>
         <button class="en-mode-tab ${activeStickerFilter === 'unlocked' ? 'active' : ''}" data-sf="unlocked">✅ Đã mở (${unlockedList.length})</button>
         <button class="en-mode-tab ${activeStickerFilter === 'locked' ? 'active' : ''}" data-sf="locked">🔒 Chưa mở (${STICKER_CATALOG.length - unlockedList.length})</button>
-        <button class="en-mode-tab ${activeStickerFilter === 'legend' ? 'active' : ''}" data-sf="legend">👑 Thần thoại &amp; Huyền thoại</button>
+        <button class="en-mode-tab ${activeStickerFilter === 'legend' ? 'active' : ''}" data-sf="legend">👑 Thần thoại &amp; HT</button>
       </div>
 
       <div class="sticker-grid">
@@ -1096,6 +1103,7 @@ function startAppWithAuth() {
       onLoginSuccess: session => {
         sound.playCorrect();
         bootSession(session);
+        pullFromCloud({ force: true });
       }
     });
   } else {
@@ -1106,3 +1114,9 @@ function startAppWithAuth() {
 
 initChristmasTheme();
 startAppWithAuth();
+initCloudSync({
+  onCloudApplied: () => {
+    refreshHeader();
+    if (currentView && currentView.name === 'home') renderHome();
+  }
+});

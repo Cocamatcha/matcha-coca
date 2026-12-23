@@ -39,10 +39,35 @@ export function updateAccountPassword(username, newPassword) {
   return list;
 }
 
+function computeSyncKey(username, password) {
+  const normU = String(username || '').trim().toLowerCase().replace(/\s+/g, '');
+  const normP = String(password || '').trim();
+  const seed = `mc2026:${normU}:${normP}`;
+  let h1 = 0x811c9dc5;
+  let h2 = 0x01000193;
+  for (let i = 0; i < seed.length; i++) {
+    const ch = seed.charCodeAt(i);
+    h1 ^= ch;
+    h1 = Math.imul(h1, 0x01000193);
+    h2 = Math.imul(h2 ^ ch, 0x27d4eb2d);
+  }
+  const hex = ((h1 >>> 0).toString(16).padStart(8, '0') + (h2 >>> 0).toString(16).padStart(8, '0'));
+  return `mc_${normU.replace(/[^a-z0-9]/g, '').slice(0, 12) || 'user'}_${hex}`;
+}
+
 export function getAuthSession() {
   try {
     const raw = localStorage.getItem(AUTH_SESSION_KEY) || sessionStorage.getItem(AUTH_SESSION_KEY);
-    return raw ? JSON.parse(raw) : null;
+    if (!raw) return null;
+    const session = JSON.parse(raw);
+    if (session && !session.syncKey && session.username) {
+      const acc = getAuthAccounts().find(a => a.username.toLowerCase() === String(session.username).toLowerCase());
+      if (acc) {
+        session.syncKey = computeSyncKey(acc.username, acc.password);
+        try { localStorage.setItem(AUTH_SESSION_KEY, JSON.stringify(session)); } catch (e) {}
+      }
+    }
+    return session;
   } catch (e) {
     return null;
   }
@@ -71,6 +96,7 @@ export function authenticate(username, password, remember = true) {
     displayName: found.displayName,
     profileId: found.profileId,
     role: found.role,
+    syncKey: computeSyncKey(found.username, found.password),
     loginAt: new Date().toISOString()
   };
   try {

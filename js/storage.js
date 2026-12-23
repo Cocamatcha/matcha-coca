@@ -58,9 +58,45 @@ export const STICKER_CATALOG = [
   { id: 'bs-amber', name: 'Amber', rarity: 'Huyền thoại', rarityColor: '#F59E0B', img: './images/brawl-stickers/bs-amber.png', icon: '🔥', requiredStars: 54 },
   { id: 'bs-kit', name: 'Kit', rarity: 'Huyền thoại', rarityColor: '#F59E0B', img: './images/brawl-stickers/bs-kit.png', icon: '🐱', requiredStars: 57 },
   { id: 'bs-draco', name: 'Draco', rarity: 'Huyền thoại', rarityColor: '#F59E0B', img: './images/brawl-stickers/bs-draco.png', icon: '🐉', requiredStars: 60 },
-  // Siêu huyền thoại
+  // Siêu huyền thoại (Brawl Stars)
   { id: 'bs-kaze', name: 'Kaze', rarity: 'Siêu huyền thoại', rarityColor: '#F97316', img: './images/brawl-stickers/bs-kaze.png', icon: '⚔️', requiredStars: 65 },
-  { id: 'bs-sirius', name: 'Sirius', rarity: 'Siêu huyền thoại', rarityColor: '#F97316', img: './images/brawl-stickers/bs-sirius.png', icon: '✨', requiredStars: 70 }
+  { id: 'bs-sirius', name: 'Sirius', rarity: 'Siêu huyền thoại', rarityColor: '#F97316', img: './images/brawl-stickers/bs-sirius.png', icon: '✨', requiredStars: 70 },
+
+  // ===== BỘ 32 STICKER ĐỘNG VẬT ĐẤT SÉT 3D ĐÁNG YÊU =====
+  // Bảng 1 (stickers-animals-1.png)
+  { id: 'ani-panda', collection: 'animal', name: 'Gấu Trúc Nhí', rarity: 'Khởi đầu', rarityColor: '#38BDF8', sheet: 'clay-st-ani1', pos: 'obj-0-0', icon: '🐼', requiredStars: 0 },
+  { id: 'ani-corgi', collection: 'animal', name: 'Cún Corgi Tim', rarity: 'Hiếm', rarityColor: '#22C55E', sheet: 'clay-st-ani1', pos: 'obj-1-0', icon: '🐶', requiredStars: 1 },
+  { id: 'ani-fold', collection: 'animal', name: 'Mèo Tai Cụp', rarity: 'Hiếm', rarityColor: '#22C55E', sheet: 'clay-st-ani1', pos: 'obj-2-0', icon: '🐱', requiredStars: 2 },
+  { id: 'ani-bunny', collection: 'animal', name: 'Thỏ Nơ Hồng', rarity: 'Hiếm', rarityColor: '#22C55E', sheet: 'clay-st-ani1', pos: 'obj-3-0', icon: '🐰', requiredStars: 3 },
+  { id: 'ani-fox', collection: 'animal', name: 'Cáo Con Vui Vẻ', rarity: 'Hiếm', rarityColor: '#22C55E', sheet: 'clay-st-ani1', pos: 'obj-0-1', icon: '🦊', requiredStars: 4 },
+  { id: 'ani-koala', collection: 'animal', name: 'Gấu Koala Lá Xanh', rarity: 'Hiếm', rarityColor: '#22C55E', sheet: 'clay-st-ani1', pos: 'obj-1-1', icon: '🐨', requiredStars: 5 },
+  { id: 'ani-hamster', collection: 'animal', name: 'Hamster Hạt Dưa', rarity: 'Siêu hiếm', rarityColor: '#3B82F6', sheet: 'clay-st-ani1', pos: 'obj-2-1', icon: '🐹', requiredStars: 6 },
+  { id: 'ani-bear', collection: 'animal', name: 'Gấu Nâu Khăn Đỏ', rarity: 'Siêu hiếm', rarityColor: '#3B82F6', sheet: 'clay-st-ani1', pos: 'obj-3-1', icon: '🐻', requiredStars: 8 },
+  { id: 'ani-lion', collection: 'animal', name: 'Sư Tử Con Bờm Xù', rarity: 'Siêu hiếm', rarityColor: '#3B82F6', sheet: 'clay-st-ani1', pos: 'obj-0-2', icon: '🦁', requiredStars: 10 },
+  { id: 'ani-tiger', collection: 'animal', name: 'Hổ Con Tinh Nghịch', rarity: 'Quý hiếm', rarityColor: '#A855F7', sheet: 'clay-st-ani1', pos: 'obj-1-2', icon: '🐯', requiredStars: 12 },
+  { id: 'ani-elephant', collection: 'animal', name: 'Voi Phun Trái Tim', rarity: 'Quý hiếm', rarityColor: '#A855F7', sheet: 'clay-st-ani1', pos: 'obj-2-2', icon: '🐘', requiredStars: 14 },
+  { id: 'ani-giraffe', collection: 'animal', name: 'Hươu Cao Cổ Nhí', rarity: 'Quý hiếm', rarityColor: '#A855F7', sheet: 'clay-st-ani1', pos: 'obj-3-2', icon: '🦒', requiredStars: 16 },
+  { id: 'ani-sheep', collection: 'animal', name: 'Cừu Bông Trắng', rarity: 'Quý hiếm', rarityColor: '#A855F7', sheet: 'clay-st-ani1', pos: 'obj-0-3', icon: '🐑', requiredStars: 18 },
+  { id: 'ani-piggy', collection: 'animal', name: 'Heo Hồng Xinh', rarity: 'Quý hiếm', rarityColor: '#A855F7', sheet: 'clay-st-ani1', pos: 'obj-1-3', icon: '🐷', requiredStars: 20 },
+  { id: 'ani-penguin', collection: 'animal', name: 'Cánh Cụt Nơ Đỏ', rarity: 'Thần thoại', rarityColor: '#EF4444', sheet: 'clay-st-ani1', pos: 'obj-2-3', icon: '🐧', requiredStars: 22 },
+  { id: 'ani-dolphin', collection: 'animal', name: 'Cá Heo Lấp Lánh', rarity: 'Thần thoại', rarityColor: '#EF4444', sheet: 'clay-st-ani1', pos: 'obj-3-3', icon: '🐬', requiredStars: 24 },
+  // Bảng 2 (stickers-animals-2.png)
+  { id: 'ani-redpanda', collection: 'animal', name: 'Gấu Trúc Đỏ', rarity: 'Thần thoại', rarityColor: '#EF4444', sheet: 'clay-st-ani2', pos: 'obj-0-0', icon: '🦝', requiredStars: 26 },
+  { id: 'ani-capybara', collection: 'animal', name: 'Capybara Đội Cam', rarity: 'Thần thoại', rarityColor: '#EF4444', sheet: 'clay-st-ani2', pos: 'obj-1-0', icon: '🍊', requiredStars: 28 },
+  { id: 'ani-hedgehog', collection: 'animal', name: 'Nhím Hoa Xinh', rarity: 'Thần thoại', rarityColor: '#EF4444', sheet: 'clay-st-ani2', pos: 'obj-2-0', icon: '🦔', requiredStars: 30 },
+  { id: 'ani-squirrel', collection: 'animal', name: 'Sóc Hạt Dẻ', rarity: 'Thần thoại', rarityColor: '#EF4444', sheet: 'clay-st-ani2', pos: 'obj-3-0', icon: '🐿️', requiredStars: 32 },
+  { id: 'ani-fawn', collection: 'animal', name: 'Nai Sao Nhí', rarity: 'Thần thoại', rarityColor: '#EF4444', sheet: 'clay-st-ani2', pos: 'obj-0-1', icon: '🦌', requiredStars: 34 },
+  { id: 'ani-alpaca', collection: 'animal', name: 'Lạc Đà Alpaca Bông', rarity: 'Thần thoại', rarityColor: '#EF4444', sheet: 'clay-st-ani2', pos: 'obj-1-1', icon: '🦙', requiredStars: 36 },
+  { id: 'ani-otter', collection: 'animal', name: 'Rái Cá Vỏ Sò', rarity: 'Huyền thoại', rarityColor: '#F59E0B', sheet: 'clay-st-ani2', pos: 'obj-2-1', icon: '🦦', requiredStars: 39 },
+  { id: 'ani-seal', collection: 'animal', name: 'Hải Cẩu Vẫy Tay', rarity: 'Huyền thoại', rarityColor: '#F59E0B', sheet: 'clay-st-ani2', pos: 'obj-3-1', icon: '🦭', requiredStars: 42 },
+  { id: 'ani-unicorn', collection: 'animal', name: 'Kỳ Lân Cầu Vồng', rarity: 'Huyền thoại', rarityColor: '#F59E0B', sheet: 'clay-st-ani2', pos: 'obj-0-2', icon: '🦄', requiredStars: 45 },
+  { id: 'ani-turtle', collection: 'animal', name: 'Rùa Biển Xanh', rarity: 'Huyền thoại', rarityColor: '#F59E0B', sheet: 'clay-st-ani2', pos: 'obj-1-2', icon: '🐢', requiredStars: 48 },
+  { id: 'ani-octopus', collection: 'animal', name: 'Bạch Tuộc Hồng', rarity: 'Huyền thoại', rarityColor: '#F59E0B', sheet: 'clay-st-ani2', pos: 'obj-2-2', icon: '🐙', requiredStars: 51 },
+  { id: 'ani-whale', collection: 'animal', name: 'Cá Voi Phun Nước', rarity: 'Huyền thoại', rarityColor: '#F59E0B', sheet: 'clay-st-ani2', pos: 'obj-3-2', icon: '🐳', requiredStars: 54 },
+  { id: 'ani-owl', collection: 'animal', name: 'Cú Mèo Mắt Tròn', rarity: 'Huyền thoại', rarityColor: '#F59E0B', sheet: 'clay-st-ani2', pos: 'obj-0-3', icon: '🦉', requiredStars: 57 },
+  { id: 'ani-duckling', collection: 'animal', name: 'Vịt Vàng Nơ Hồng', rarity: 'Huyền thoại', rarityColor: '#F59E0B', sheet: 'clay-st-ani2', pos: 'obj-1-3', icon: '🐥', requiredStars: 60 },
+  { id: 'ani-flamingo', collection: 'animal', name: 'Hồng Hạc Múa Ba-lê', rarity: 'Siêu huyền thoại', rarityColor: '#F97316', sheet: 'clay-st-ani2', pos: 'obj-2-3', icon: '🦩', requiredStars: 64 },
+  { id: 'ani-bee', collection: 'animal', name: 'Ong Vua Vương Miện', rarity: 'Siêu huyền thoại', rarityColor: '#F97316', sheet: 'clay-st-ani2', pos: 'obj-3-3', icon: '🐝', requiredStars: 68 }
 ];
 
 export const PET_SPECIES = [
@@ -324,6 +360,9 @@ function loadStore() {
 function saveStore(store) {
   try {
     localStorage.setItem(MULTI_STORAGE_KEY, JSON.stringify(store));
+    if (typeof window !== 'undefined' && typeof window.dispatchEvent === 'function') {
+      window.dispatchEvent(new CustomEvent('mc-storage-dirty'));
+    }
   } catch (e) {
     // Ignore quota errors
   }

@@ -1,0 +1,9 @@
+{
+  "name": "matcha-coca-learning-app",
+  "version": "2.0.0",
+  "private": true,
+  "description": "Matcha - Coca Educational Web App with Netlify Blobs Cloud Sync",
+  "dependencies": {
+    "@netlify/blobs": "^8.1.0"
+  }
+}
