@@ -15,6 +15,7 @@ import { renderEnglishHub } from './english/englishHub.js';
 import { renderExamArena } from './examArena/arenaHub.js';
 import { renderGrade2Hk1Hub } from './grade2Hk1Hub.js';
 import { setScratchpadVisible } from './scratchpad.js';
+import { initChristmasTheme, renderXmasHomeStripHtml, bindXmasHomeStrip } from './christmasTheme.js';
 import { mountPreprimaryBookHub } from './preprimaryBooks.js';
 import { mountKnttSection, renderKnttLessonPlayer } from './knttHub.js';
 import {
@@ -121,6 +122,7 @@ function renderHome() {
   const dq = state.dailyQuests || { questionsToday: 0, lessonsToday: 0, claimed: [] };
 
   mainEl.innerHTML = `
+    ${renderXmasHomeStripHtml(state.profile.name)}
     <div class="bento-hero-grid">
       <section class="bento-welcome">
         <div>
@@ -272,6 +274,8 @@ function renderHome() {
       </button>
     </div>
   `;
+
+  bindXmasHomeStrip(mainEl);
 
   const petBtn = mainEl.querySelector('#btn-pet-play');
   if (petBtn) {
@@ -1024,7 +1028,8 @@ if (logoutBtn) {
     if (confirm('Bạn muốn đăng xuất khỏi tài khoản hiện tại?')) {
       sound.playClick();
       logout();
-      startAppWithAuth();
+      initChristmasTheme();
+startAppWithAuth();
     }
   };
 }
@@ -1086,4 +1091,5 @@ function startAppWithAuth() {
   }
 }
 
+initChristmasTheme();
 startAppWithAuth();
