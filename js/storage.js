@@ -96,93 +96,172 @@ export const STICKER_CATALOG = [
   { id: 'ani-owl', collection: 'animal', name: 'Cú Mèo Mắt Tròn', rarity: 'Huyền thoại', rarityColor: '#F59E0B', sheet: 'clay-st-ani2', pos: 'obj-0-3', icon: '🦉', requiredStars: 57 },
   { id: 'ani-duckling', collection: 'animal', name: 'Vịt Vàng Nơ Hồng', rarity: 'Huyền thoại', rarityColor: '#F59E0B', sheet: 'clay-st-ani2', pos: 'obj-1-3', icon: '🐥', requiredStars: 60 },
   { id: 'ani-flamingo', collection: 'animal', name: 'Hồng Hạc Múa Ba-lê', rarity: 'Siêu huyền thoại', rarityColor: '#F97316', sheet: 'clay-st-ani2', pos: 'obj-2-3', icon: '🦩', requiredStars: 64 },
-  { id: 'ani-bee', collection: 'animal', name: 'Ong Vua Vương Miện', rarity: 'Siêu huyền thoại', rarityColor: '#F97316', sheet: 'clay-st-ani2', pos: 'obj-3-3', icon: '🐝', requiredStars: 68 }
+  { id: 'ani-bee', collection: 'animal', name: 'Ong Vua Vương Miện', rarity: 'Siêu huyền thoại', rarityColor: '#F97316', sheet: 'clay-st-ani2', pos: 'obj-3-3', icon: '🐝', requiredStars: 68 },
+
+  // Bảng 3: +16 Sticker Động Vật 3D Đất Sét mới (stickers-animals-3.png)
+  { id: 'ani-dragon', collection: 'animal', name: 'Rồng Xanh Bạc Hà', rarity: 'Hiếm', rarityColor: '#22C55E', sheet: 'clay-st-ani3', pos: 'obj-0-0', icon: '🐉', requiredStars: 2 },
+  { id: 'ani-tabby', collection: 'animal', name: 'Mèo Mướp Cuộn Len', rarity: 'Hiếm', rarityColor: '#22C55E', sheet: 'clay-st-ani3', pos: 'obj-1-0', icon: '🐈', requiredStars: 4 },
+  { id: 'ani-shiba', collection: 'animal', name: 'Cún Shiba Khăn Đỏ', rarity: 'Siêu hiếm', rarityColor: '#3B82F6', sheet: 'clay-st-ani3', pos: 'obj-2-0', icon: '🐕', requiredStars: 7 },
+  { id: 'ani-polar', collection: 'animal', name: 'Gấu Bắc Cực Nhí', rarity: 'Siêu hiếm', rarityColor: '#3B82F6', sheet: 'clay-st-ani3', pos: 'obj-3-0', icon: '🐻‍❄️', requiredStars: 9 },
+  { id: 'ani-pony', collection: 'animal', name: 'Ngựa Pony Sao Hồng', rarity: 'Quý hiếm', rarityColor: '#A855F7', sheet: 'clay-st-ani3', pos: 'obj-0-1', icon: '🦄', requiredStars: 13 },
+  { id: 'ani-croc', collection: 'animal', name: 'Cá Sấu Cười Hiền', rarity: 'Quý hiếm', rarityColor: '#A855F7', sheet: 'clay-st-ani3', pos: 'obj-1-1', icon: '🐊', requiredStars: 17 },
+  { id: 'ani-parrot', collection: 'animal', name: 'Vẹt Cầu Vồng', rarity: 'Quý hiếm', rarityColor: '#A855F7', sheet: 'clay-st-ani3', pos: 'obj-2-1', icon: '🦜', requiredStars: 21 },
+  { id: 'ani-monkey', collection: 'animal', name: 'Khỉ Con Ăn Chuối', rarity: 'Thần thoại', rarityColor: '#EF4444', sheet: 'clay-st-ani3', pos: 'obj-3-1', icon: '🐵', requiredStars: 27 },
+  { id: 'ani-kangaroo', collection: 'animal', name: 'Chuột Túi Mẹ Con', rarity: 'Thần thoại', rarityColor: '#EF4444', sheet: 'clay-st-ani3', pos: 'obj-0-2', icon: '🦘', requiredStars: 33 },
+  { id: 'ani-butterfly', collection: 'animal', name: 'Bướm Tím Mộng Mơ', rarity: 'Thần thoại', rarityColor: '#EF4444', sheet: 'clay-st-ani3', pos: 'obj-1-2', icon: '🦋', requiredStars: 38 },
+  { id: 'ani-ladybug', collection: 'animal', name: 'Bọ Rùa Đỏ Xinh', rarity: 'Huyền thoại', rarityColor: '#F59E0B', sheet: 'clay-st-ani3', pos: 'obj-2-2', icon: '🐞', requiredStars: 46 },
+  { id: 'ani-frogking', collection: 'animal', name: 'Hoàng Tử Ếch Xanh', rarity: 'Huyền thoại', rarityColor: '#F59E0B', sheet: 'clay-st-ani3', pos: 'obj-3-2', icon: '🐸', requiredStars: 55 },
+  { id: 'ani-jellyfish', collection: 'animal', name: 'Sứa Hồng Phát Sáng', rarity: 'Huyền thoại', rarityColor: '#F59E0B', sheet: 'clay-st-ani3', pos: 'obj-0-3', icon: '🪼', requiredStars: 62 },
+  { id: 'ani-swan', collection: 'animal', name: 'Thiên Nga Vương Miện', rarity: 'Siêu huyền thoại', rarityColor: '#F97316', sheet: 'clay-st-ani3', pos: 'obj-1-3', icon: '🦢', requiredStars: 76 },
+  { id: 'ani-hippo', collection: 'animal', name: 'Hà Mã Má Hồng', rarity: 'Siêu huyền thoại', rarityColor: '#F97316', sheet: 'clay-st-ani3', pos: 'obj-2-3', icon: '🦛', requiredStars: 88 },
+  { id: 'ani-cowflower', collection: 'animal', name: 'Bò Sữa Cài Hoa', rarity: 'Siêu huyền thoại', rarityColor: '#F97316', sheet: 'clay-st-ani3', pos: 'obj-3-3', icon: '🐮', requiredStars: 100 },
+
+  // ===== BỘ 16 STICKER GIÁNG SINH NOEL 3D ĐẤT SÉT (clay-xmas.png) =====
+  { id: 'xmas-santa', collection: 'xmas', name: 'Ông Già Noel Vui Vẻ', rarity: 'Khởi đầu', rarityColor: '#DC2626', sheet: 'clay-xmas', pos: 'obj-0-0', icon: '🎅', requiredStars: 0 },
+  { id: 'xmas-rudolph', collection: 'xmas', name: 'Tuần Lộc Rudolph', rarity: 'Hiếm', rarityColor: '#22C55E', sheet: 'clay-xmas', pos: 'obj-1-0', icon: '🦌', requiredStars: 1 },
+  { id: 'xmas-snowman', collection: 'xmas', name: 'Người Tuyết Bông', rarity: 'Hiếm', rarityColor: '#22C55E', sheet: 'clay-xmas', pos: 'obj-2-0', icon: '⛄', requiredStars: 3 },
+  { id: 'xmas-tree', collection: 'xmas', name: 'Cây Thông Noel', rarity: 'Hiếm', rarityColor: '#22C55E', sheet: 'clay-xmas', pos: 'obj-3-0', icon: '🎄', requiredStars: 5 },
+  { id: 'xmas-gift', collection: 'xmas', name: 'Hộp Quà Bí Mật', rarity: 'Siêu hiếm', rarityColor: '#3B82F6', sheet: 'clay-xmas', pos: 'obj-0-1', icon: '🎁', requiredStars: 8 },
+  { id: 'xmas-ginger', collection: 'xmas', name: 'Bánh Gừng Cười', rarity: 'Siêu hiếm', rarityColor: '#3B82F6', sheet: 'clay-xmas', pos: 'obj-1-1', icon: '🍪', requiredStars: 11 },
+  { id: 'xmas-hat', collection: 'xmas', name: 'Mũ Ông Già Noel', rarity: 'Quý hiếm', rarityColor: '#A855F7', sheet: 'clay-xmas', pos: 'obj-2-1', icon: '🎅', requiredStars: 15 },
+  { id: 'xmas-bell', collection: 'xmas', name: 'Chuông Vàng Noel', rarity: 'Quý hiếm', rarityColor: '#A855F7', sheet: 'clay-xmas', pos: 'obj-3-1', icon: '🔔', requiredStars: 19 },
+  { id: 'xmas-candy', collection: 'xmas', name: 'Kẹo Gậy Đỏ Trắng', rarity: 'Thần thoại', rarityColor: '#EF4444', sheet: 'clay-xmas', pos: 'obj-0-2', icon: '🍬', requiredStars: 25 },
+  { id: 'xmas-stocking', collection: 'xmas', name: 'Tất Quà Giáng Sinh', rarity: 'Thần thoại', rarityColor: '#EF4444', sheet: 'clay-xmas', pos: 'obj-1-2', icon: '🧦', requiredStars: 31 },
+  { id: 'xmas-wreath', collection: 'xmas', name: 'Vòng Nguyệt Quế', rarity: 'Thần thoại', rarityColor: '#EF4444', sheet: 'clay-xmas', pos: 'obj-2-2', icon: '🌿', requiredStars: 37 },
+  { id: 'xmas-globe', collection: 'xmas', name: 'Quả Cầu Tuyết', rarity: 'Huyền thoại', rarityColor: '#F59E0B', sheet: 'clay-xmas', pos: 'obj-3-2', icon: '❄️', requiredStars: 44 },
+  { id: 'xmas-sleigh', collection: 'xmas', name: 'Xe Trượt Tuyết Quà', rarity: 'Huyền thoại', rarityColor: '#F59E0B', sheet: 'clay-xmas', pos: 'obj-0-3', icon: '🛷', requiredStars: 52 },
+  { id: 'xmas-star', collection: 'xmas', name: 'Ngôi Sao Noel Cười', rarity: 'Huyền thoại', rarityColor: '#F59E0B', sheet: 'clay-xmas', pos: 'obj-1-3', icon: '🌟', requiredStars: 66 },
+  { id: 'xmas-cocoa', collection: 'xmas', name: 'Cốc Ca Cao Kẹo Dẻo', rarity: 'Siêu huyền thoại', rarityColor: '#F97316', sheet: 'clay-xmas', pos: 'obj-2-3', icon: '☕', requiredStars: 95 },
+  { id: 'xmas-penguin', collection: 'xmas', name: 'Cánh Cụt Đội Mũ Noel', rarity: 'Siêu huyền thoại', rarityColor: '#F97316', sheet: 'clay-xmas', pos: 'obj-3-3', icon: '🐧', requiredStars: 120 }
 ];
+
+// Hàm tạo lộ trình 8 cấp tiến hóa dài hơi (0 -> 20 -> 60 -> 140 -> 260 -> 440 -> 700 -> 1200 XP)
+function make8Stages(babyIcon, evolvedIcon, babyPos, evolvedPos, names, quotes) {
+  const xps = [0, 20, 60, 140, 260, 440, 700, 1200];
+  return xps.map((minXp, i) => ({
+    minXp,
+    icon: i < 3 ? babyIcon : evolvedIcon,
+    clayPos: i < 3 ? babyPos : evolvedPos,
+    stageName: names[i],
+    quote: quotes[i]
+  }));
+}
 
 export const PET_SPECIES = [
   {
-    id: 'chick',
-    name: 'Bạn Gà Bông',
-    foodName: 'Hạt Thóc Vàng',
-    foodIcon: '🌾',
-    foodPos: 'obj-0-3',
-    feedCost: 5,
+    id: 'chick', name: 'Bạn Gà Bông', claySheet: 'clay-pets',
+    foodName: 'Hạt Thóc Vàng', foodIcon: '🌾', feedCost: 5,
     stages: [
-      { minXp: 0, icon: '🥚', clayPos: 'obj-0-0', stageName: 'Quả trứng tò mò', quote: 'Cho tớ ăn Hạt Thóc Vàng (đủ 20 XP) để tớ nở nhé!' },
+      { minXp: 0, icon: '🥚', clayPos: 'obj-0-0', stageName: 'Quả trứng tò mò', quote: 'Cho tớ ăn Hạt Thóc Vàng (20 XP) để tớ nở nhé!' },
       { minXp: 20, icon: '🐣', clayPos: 'obj-1-0', stageName: 'Gà con mới nở', quote: 'Chíp chíp! Hạt thóc ngon quá, bé học siêu thật!' },
-      { minXp: 60, icon: '🐥', clayPos: 'obj-1-0', stageName: 'Gà con chăm chỉ', quote: 'Kiên trì thêm chút nữa tớ sẽ hóa Chim Công đấy!' },
-      { minXp: 140, icon: '🦚', clayPos: 'obj-2-0', stageName: 'Chim công thông thái', quote: 'Woa! Bé kiên trì đỉnh cao, tụi mình đạt cấp tối đa rồi!' }
+      { minXp: 60, icon: '🐥', clayPos: 'obj-1-0', stageName: 'Gà con chăm chỉ', quote: 'Kiên trì thêm chút nữa tớ sẽ mọc cánh cầu vồng đấy!' },
+      { minXp: 140, icon: '🦚', clayPos: 'obj-2-0', stageName: 'Chim công nhí', quote: 'Woa! Tớ đã biến thành Chim Công lấp lánh rồi!' },
+      { minXp: 260, icon: '🦚', clayPos: 'obj-2-0', stageName: 'Chim công thông thái', quote: 'Bé kiên trì quá, cùng chinh phục mốc 440 XP nhé!' },
+      { minXp: 440, icon: '👑', clayPos: 'obj-2-0', stageName: 'Siêu sao Gà Bông', quote: 'Đỉnh quá! Tớ đã đội vương miện Siêu Sao Học Đường!' },
+      { minXp: 700, icon: '🌟', clayPos: 'obj-2-0', stageName: 'Đại sứ Tri thức', quote: 'Còn 1 bậc nữa thôi là chạm mốc Huyền Thoại 1.200 XP!' },
+      { minXp: 1200, icon: '🏆', clayPos: 'obj-2-0', stageName: 'Huyền thoại Chim Công', quote: 'Chúc mừng Siêu Sao Kiên Trì đạt cấp tối đa 8/8!' }
     ]
   },
   {
-    id: 'dino',
-    name: 'Bạn Khủng Long',
-    foodName: 'Lá Dương Xỉ',
-    foodIcon: '🌿',
-    foodPos: 'obj-1-3',
-    feedCost: 5,
+    id: 'dino', name: 'Bạn Khủng Long', claySheet: 'clay-pets',
+    foodName: 'Lá Dương Xỉ', foodIcon: '🌿', feedCost: 5,
     stages: [
-      { minXp: 0, icon: '🥚', clayPos: 'obj-0-0', stageName: 'Trứng khủng long', quote: 'Học kiếm Lá Dương Xỉ cho tớ ăn đủ 20 XP để nở nhé!' },
+      { minXp: 0, icon: '🥚', clayPos: 'obj-0-0', stageName: 'Trứng khủng long', quote: 'Kiếm Lá Dương Xỉ cho tớ ăn đủ 20 XP để nở nhé!' },
       { minXp: 20, icon: '🦕', clayPos: 'obj-3-0', stageName: 'Khủng long nhí', quote: 'Gầm nhẹ! Lá dương xỉ giòn tan, tớ thích học cùng bé!' },
-      { minXp: 60, icon: '🦖', clayPos: 'obj-3-0', stageName: 'Khủng long dũng cảm', quote: 'Cố lên! Đủ 140 XP tớ sẽ thành Rồng Con Bác Học!' },
-      { minXp: 140, icon: '🐉', clayPos: 'obj-0-1', stageName: 'Rồng con bác học', quote: 'Tuyệt đỉnh! Rồng con bác học tự hào về bé!' }
+      { minXp: 60, icon: '🦖', clayPos: 'obj-3-0', stageName: 'Khủng long dũng cảm', quote: 'Không bài toán nào làm khó được tụi mình!' },
+      { minXp: 140, icon: '🐉', clayPos: 'obj-0-1', stageName: 'Rồng con đeo kính', quote: 'Tớ đã tiến hóa thành Rồng Con Bác Học rồi nè!' },
+      { minXp: 260, icon: '🐉', clayPos: 'obj-0-1', stageName: 'Rồng con thông thái', quote: 'Tiếp tục cho ăn để mở khóa cấp 6 nhé!' },
+      { minXp: 440, icon: '👑', clayPos: 'obj-0-1', stageName: 'Học giả Rồng Xanh', quote: 'Tớ đã là Học Giả Rồng Xanh siêu đỉnh rồi!' },
+      { minXp: 700, icon: '🌟', clayPos: 'obj-0-1', stageName: 'Đại sứ Khủng Long', quote: 'Chỉ còn một chặng nữa là tới Huyền Thoại 1.200 XP!' },
+      { minXp: 1200, icon: '🏆', clayPos: 'obj-0-1', stageName: 'Vua Rồng Bác Học', quote: 'Tuyệt đỉnh! Vua Rồng Bác Học tự hào về bé!' }
     ]
   },
   {
-    id: 'cat',
-    name: 'Bạn Mèo Mây',
-    foodName: 'Cá Hồi Tươi',
-    foodIcon: '🐟',
-    foodPos: 'obj-1-3',
-    feedCost: 5,
-    stages: [
-      { minXp: 0, icon: '☁️', clayPos: 'obj-1-1', stageName: 'Mèo mây ngủ nướng', quote: 'Meo meo~ Học bài kiếm Cá Hồi Tươi cho tớ ăn nhé!' },
-      { minXp: 20, icon: '🐱', clayPos: 'obj-1-1', stageName: 'Mèo nhí tinh nghịch', quote: 'Meo! Cá hồi ngon tuyệt, bé giải thêm bài nha!' },
-      { minXp: 60, icon: '😺', clayPos: 'obj-2-1', stageName: 'Mèo thám tử', quote: 'Tớ đã đội vương miện nhí rồi, tiếp tục giữ chuỗi nhé!' },
-      { minXp: 140, icon: '👑', clayPos: 'obj-2-1', stageName: 'Hoàng thượng Mèo', quote: 'Hoàng thượng Mèo phong bé là Siêu Sao Kiên Trì!' }
-    ]
+    id: 'cat', name: 'Bạn Mèo Mây', claySheet: 'clay-pets',
+    foodName: 'Cá Hồi Tươi', foodIcon: '🐟', feedCost: 5,
+    stages: make8Stages('🐱', '👑', 'obj-1-1', 'obj-2-1',
+      ['Mèo mây ngủ nướng', 'Mèo nhí tinh nghịch', 'Mèo con chăm học', 'Mèo thám tử nhí', 'Mèo đội vương miện', 'Hoàng tử Mèo Mây', 'Đại sứ Mèo Thông Thái', 'Hoàng Thượng Mèo 8/8'],
+      ['Meo meo~ Học kiếm Cá Hồi Tươi cho tớ ăn nhé!', 'Cá hồi ngon tuyệt, bé giải thêm bài nha!', 'Tớ lớn nhanh quá, sắp đội vương miện rồi!', 'Meo! Vương miện vàng xuất hiện rồi nè!', 'Bé chăm chỉ quá, tiến tới 440 XP nào!', 'Hoàng tử Mèo Mây cổ vũ bé mỗi ngày!', 'Sắp đạt cấp Huyền Thoại 1.200 XP rồi!', 'Hoàng Thượng Mèo phong bé là Siêu Sao Kiên Trì!']
+    )
   },
   {
-    id: 'dog',
-    name: 'Bạn Cún Sô-cô-la',
-    foodName: 'Xương Bích Quy',
-    foodIcon: '🦴',
-    foodPos: 'obj-2-3',
-    feedCost: 5,
-    stages: [
-      { minXp: 0, icon: '🐶', clayPos: 'obj-3-1', stageName: 'Cún con tò mò', quote: 'Gâu gâu! Kiếm Xương Bích Quy cho tớ lớn nhanh nhé!' },
-      { minXp: 20, icon: '🐕', clayPos: 'obj-3-1', stageName: 'Cún con năng động', quote: 'Gâu! Bé chăm học quá, tớ chạy khỏe lắm luôn!' },
-      { minXp: 60, icon: '🦸', clayPos: 'obj-0-2', stageName: 'Cún áo choàng sao', quote: 'Áo choàng siêu nhân xuất hiện rồi, học tiếp nào!' },
-      { minXp: 140, icon: '🌟', clayPos: 'obj-0-2', stageName: 'Siêu Cún bác học', quote: 'Gâu gâu! Siêu Cún bảo vệ bảng thành tích của bé!' }
-    ]
+    id: 'dog', name: 'Bạn Cún Sô-cô-la', claySheet: 'clay-pets',
+    foodName: 'Xương Bích Quy', foodIcon: '🦴', feedCost: 5,
+    stages: make8Stages('🐶', '🦸', 'obj-3-1', 'obj-0-2',
+      ['Cún con tò mò', 'Cún con năng động', 'Cún con nhanh nhẹn', 'Cún áo choàng sao', 'Cún cảnh sát nhí', 'Siêu Cún Học Đường', 'Đội trưởng Siêu Cún', 'Huyền thoại Siêu Cún'],
+      ['Gâu gâu! Kiếm Xương Bích Quy cho tớ lớn nhanh nhé!', 'Gâu! Bé chăm học quá, tớ chạy khỏe lắm luôn!', 'Sắp mở khóa áo choàng siêu nhân rồi bé ơi!', 'Áo choàng sao xuất hiện rồi, học tiếp nào!', 'Cùng nhau chinh phục 440 XP nhé!', 'Siêu Cún Học Đường luôn đồng hành cùng bé!', 'Chỉ còn 1 cấp nữa là chạm đỉnh 1.200 XP!', 'Huyền thoại Siêu Cún bảo vệ bảng vàng của bé!']
+    )
   },
   {
-    id: 'rabbit',
-    name: 'Bạn Thỏ Kem',
-    foodName: 'Cà Rốt Giòn',
-    foodIcon: '🥕',
-    foodPos: 'obj-2-3',
-    feedCost: 5,
-    stages: [
-      { minXp: 0, icon: '🐰', clayPos: 'obj-1-2', stageName: 'Thỏ bông bé xíu', quote: 'Khụt khịt~ Cho tớ ăn Cà Rốt Giòn để tai mọc dài nhé!' },
-      { minXp: 20, icon: '🐇', clayPos: 'obj-1-2', stageName: 'Thỏ chạy siêu nhanh', quote: 'Cà rốt ngọt quá! Bé trả lời nhanh như thỏ luôn!' },
-      { minXp: 60, icon: '🌙', clayPos: 'obj-2-2', stageName: 'Thỏ Ngọc mặt trăng', quote: 'Tớ đã có vương miện trăng khuyết rồi nè!' },
-      { minXp: 140, icon: '✨', clayPos: 'obj-2-2', stageName: 'Thỏ Ngọc thông thái', quote: 'Thỏ Ngọc tặng bé ngàn lời khen vì sự kiên trì!' }
-    ]
+    id: 'rabbit', name: 'Bạn Thỏ Kem', claySheet: 'clay-pets',
+    foodName: 'Cà Rốt Giòn', foodIcon: '🥕', feedCost: 5,
+    stages: make8Stages('🐰', '🌙', 'obj-1-2', 'obj-2-2',
+      ['Thỏ bông bé xíu', 'Thỏ nhảy siêu nhanh', 'Thỏ đầu bếp nhí', 'Thỏ Ngọc mặt trăng', 'Thỏ Ngọc thông thái', 'Công chúa Thỏ Ngọc', 'Đại sứ Cung Trăng', 'Huyền thoại Thỏ Ngọc'],
+      ['Khụt khịt~ Cho tớ ăn Cà Rốt Giòn nhé!', 'Cà rốt ngọt quá! Bé trả lời nhanh như thỏ luôn!', 'Sắp tiến hóa thành Thỏ Ngọc rồi nè!', 'Tớ đã có vương miện trăng khuyết rồi!', 'Cố lên mốc 440 XP nhé bạn nhỏ!', 'Công chúa Thỏ Ngọc tặng bé ngàn lời khen!', 'Sắp đạt cấp 8 Huyền Thoại rồi!', 'Huyền thoại Thỏ Ngọc siêu tự hào về bé!']
+    )
   },
   {
-    id: 'tree',
-    name: 'Cây Tri Thức',
-    foodName: 'Giọt Nước Thần',
-    foodIcon: '💧',
-    foodPos: 'obj-3-3',
-    feedCost: 5,
+    id: 'tree', name: 'Cây Tri Thức', claySheet: 'clay-pets',
+    foodName: 'Giọt Nước Thần', foodIcon: '💧', feedCost: 5,
     stages: [
       { minXp: 0, icon: '🌰', clayPos: 'obj-3-3', stageName: 'Hạt giống nhỏ', quote: 'Mỗi bài học là Giọt Nước Thần tưới cho tớ nảy mầm!' },
       { minXp: 20, icon: '🌱', clayPos: 'obj-3-2', stageName: 'Mầm xanh vươn lên', quote: 'Tớ đã nảy mầm nhờ bé kiên trì tưới nước đấy!' },
       { minXp: 60, icon: '🌳', clayPos: 'obj-3-2', stageName: 'Cây xanh tỏa bóng', quote: 'Tán lá xanh rì rồi, tưới thêm để nở hoa nhé!' },
-      { minXp: 140, icon: '🌸', clayPos: 'obj-3-2', stageName: 'Cây hoa anh đào rực rỡ', quote: 'Khu vườn tri thức của bé nở hoa rực rỡ quá!' }
+      { minXp: 140, icon: '🌸', clayPos: 'obj-3-2', stageName: 'Cây hoa anh đào', quote: 'Hoa anh đào nở rộ rực rỡ quá!' },
+      { minXp: 260, icon: '🌸', clayPos: 'obj-3-2', stageName: 'Vườn hoa tri thức', quote: 'Hương hoa tỏa ngát khắp khu vườn học tập!' },
+      { minXp: 440, icon: '✨', clayPos: 'obj-3-2', stageName: 'Cây thần lấp lánh', quote: 'Mỗi bông hoa là một kiến thức bé đã thuộc!' },
+      { minXp: 700, icon: '🌟', clayPos: 'obj-3-2', stageName: 'Cổ thụ thông thái', quote: 'Sắp chạm mốc 1.200 XP Huyền Thoại rồi!' },
+      { minXp: 1200, icon: '🏆', clayPos: 'obj-3-2', stageName: 'Thần Mộc Tri Thức', quote: 'Thần Mộc Tri Thức đạt cấp tối đa 8/8!' }
     ]
+  },
+  // ===== 6 BẠN THÚ CƯNG 3D ĐẤT SÉT MỚI (clay-pets-2.png) =====
+  {
+    id: 'panda', name: 'Bạn Gấu Trúc Pô', claySheet: 'clay-pets-2',
+    foodName: 'Măng Tre Tươi', foodIcon: '🎋', feedCost: 5,
+    stages: make8Stages('🐼', '👑', 'obj-0-0', 'obj-1-0',
+      ['Gấu trúc mũm mĩm', 'Gấu trúc gặm măng', 'Gấu trúc võ sĩ nhí', 'Vua Gấu Trúc nhí', 'Gấu Trúc áo choàng đỏ', 'Võ sư Gấu Trúc', 'Đại sứ Rừng Tre', 'Hoàng Đế Gấu Trúc'],
+      ['Cho tớ ăn Măng Tre Tươi để lớn thật nhanh nhé!', 'Măng tre giòn quá, bé học siêu thật!', 'Sắp mở khóa áo choàng Hoàng Gia rồi!', 'Woa! Tớ đã đội vương miện Vua Gấu Trúc!', 'Tiếp tục luyện tập tới mốc 440 XP nào!', 'Võ sư Gấu Trúc cổ vũ bé mỗi tối!', 'Gần chạm đỉnh 1.200 XP rồi cố lên!', 'Hoàng Đế Gấu Trúc phong bé là Bậc Thầy Kiên Trì!']
+    )
+  },
+  {
+    id: 'fox', name: 'Bạn Cáo Lửa Mini', claySheet: 'clay-pets-2',
+    foodName: 'Dâu Tây Ngọt', foodIcon: '🍓', feedCost: 5,
+    stages: make8Stages('🦊', '✨', 'obj-2-0', 'obj-3-0',
+      ['Cáo con tinh anh', 'Cáo con nhanh trí', 'Cáo con thám hiểm', 'Cáo Vàng phép thuật', 'Cáo đội vương miện sao', 'Cáo Thông Thái', 'Hiệp sĩ Cáo Vàng', 'Huyền thoại Cáo Chín Đuôi'],
+      ['Chào bé! Kiếm Dâu Tây Ngọt cho tớ ăn nha!', 'Dâu tây ngọt lịm, bé thông minh quá!', 'Đuôi tớ đang phát sáng, sắp tiến hóa rồi!', 'Tớ đã hóa Cáo Vàng đội vương miện sao!', 'Học đều mỗi ngày để chinh phục 440 XP nhé!', 'Cáo Thông Thái rất tự hào về bé!', 'Chỉ còn 1 cấp nữa là đạt 1.200 XP!', 'Huyền thoại Cáo Chín Đuôi cấp tối đa 8/8!']
+    )
+  },
+  {
+    id: 'unicorn', name: 'Bạn Kỳ Lân Mây', claySheet: 'clay-pets-2',
+    foodName: 'Kẹo Sao Cầu Vồng', foodIcon: '⭐', feedCost: 5,
+    stages: make8Stages('🦄', '🌈', 'obj-0-1', 'obj-1-1',
+      ['Kỳ lân bé xíu', 'Kỳ lân bờm cầu vồng', 'Kỳ lân chạy trên mây', 'Kỳ lân có cánh', 'Kỳ lân vương miện vàng', 'Thiên mã cầu vồng', 'Đại sứ Phép Thuật', 'Huyền thoại Kỳ Lân Bay'],
+      ['Kiếm Kẹo Sao Cầu Vồng cho tớ mọc cánh nhé!', 'Kẹo sao ngon quá, bờm cầu vồng lấp lánh nè!', 'Đôi cánh nhỏ đang mọc ra rồi bé ơi!', 'Woa! Tớ đã có cánh bay lượn trên mây rồi!', 'Cố lên mốc 440 XP nhé siêu sao!', 'Thiên mã cầu vồng luôn bay cùng bé!', 'Sắp tới đỉnh cao 1.200 XP rồi!', 'Huyền thoại Kỳ Lân Bay chúc mừng bé đạt cấp 8/8!']
+    )
+  },
+  {
+    id: 'capybara', name: 'Bạn Capybara Cam', claySheet: 'clay-pets-2',
+    foodName: 'Quả Cam Chín', foodIcon: '🍊', feedCost: 5,
+    stages: make8Stages('🍊', '👑', 'obj-2-1', 'obj-3-1',
+      ['Capybara bình tĩnh', 'Capybara đội cam', 'Capybara thư giãn', 'Hoàng tử Capybara', 'Capybara áo choàng tím', 'Quốc vương Capybara', 'Đại sứ Bình Yên', 'Hoàng Đế Capybara'],
+      ['Tớ rất bình tĩnh chờ bé kiếm Quả Cam Chín nha!', 'Cam ngọt quá, học chậm mà chắc nhé bé!', 'Sắp biến thành Hoàng tử Capybara rồi!', 'Woa! Vương miện & áo choàng hoàng gia xuất hiện!', 'Cứ kiên trì từng ngày hướng tới 440 XP nhé!', 'Quốc vương Capybara vỗ tay khen bé!', 'Còn 1 cấp nữa là chạm mốc 1.200 XP!', 'Hoàng Đế Capybara đạt cấp tối đa 8/8!']
+    )
+  },
+  {
+    id: 'penguin', name: 'Bạn Cánh Cụt Băng', claySheet: 'clay-pets-2',
+    foodName: 'Kem Cá Tuyết', foodIcon: '🧊', feedCost: 5,
+    stages: make8Stages('🐧', '❄️', 'obj-0-2', 'obj-1-2',
+      ['Cánh cụt vẫy tay', 'Cánh cụt trượt băng', 'Cánh cụt bơi siêu nhanh', 'Hoàng tử Cánh Cụt', 'Cánh cụt vương miện băng', 'Thủ lĩnh Nam Cực', 'Đại sứ Tuyết Trắng', 'Hoàng Đế Cánh Cụt'],
+      ['Brrrr~ Kiếm Kem Cá Tuyết cho tớ ăn nhé!', 'Kem cá tuyết mát lạnh, bé học siêu quá!', 'Sắp mở khóa vương miện pha lê băng rồi!', 'Vương miện băng & áo choàng xanh siêu ngầu!', 'Tiếp tục tích năng lượng lên 440 XP nha!', 'Thủ lĩnh Nam Cực cổ vũ bé mỗi ngày!', 'Sắp đạt cấp 8 Huyền Thoại 1.200 XP rồi!', 'Hoàng Đế Cánh Cụt tự hào về bé!']
+    )
+  },
+  {
+    id: 'reindeer', name: 'Bạn Tuần Lộc Noel', claySheet: 'clay-pets-2',
+    foodName: 'Bánh Gừng Thơm', foodIcon: '🍪', feedCost: 5,
+    stages: make8Stages('🦌', '🎄', 'obj-2-2', 'obj-3-2',
+      ['Tuần lộc mũi đỏ', 'Tuần lộc tập chạy', 'Tuần lộc kéo xe quà', 'Tuần lộc sừng vàng', 'Tuần lộc áo choàng Noel', 'Đội trưởng Tuần Lộc', 'Sứ giả Ông Già Noel', 'Huyền thoại Tuần Lộc Vàng'],
+      ['Mũi đỏ của tớ thích Bánh Gừng Thơm lắm nè!', 'Bánh gừng thơm lừng! Bé học thật chăm chỉ!', 'Sừng vàng lấp lánh sắp xuất hiện rồi!', 'Woa! Sừng vàng & chuông Noel đã phát sáng!', 'Học tiếp để chinh phục 440 XP nhé bé!', 'Đội trưởng Tuần Lộc mang quà tới cho bé!', 'Chỉ còn 1 bước nữa tới 1.200 XP!', 'Huyền thoại Tuần Lộc Vàng đạt cấp tối đa 8/8!']
+    )
   }
 ];
 
@@ -474,11 +553,12 @@ function touchStreakAndQuest(state, { questionsDelta = 0, lessonsDelta = 0 } = {
   }
 }
 
-export function feedActivePet(targetPetId) {
+export function feedActivePet(targetPetId, multiplier = 1) {
   const state = loadState();
   const petId = targetPetId || state.profile.petId || 'chick';
   const species = PET_SPECIES.find(p => p.id === petId) || PET_SPECIES[0];
-  const cost = species.feedCost || 5;
+  const times = Math.max(1, Number(multiplier) || 1);
+  const cost = (species.feedCost || 5) * times;
   const energy = Number(state.petEnergy || 0);
   if (energy < cost) {
     return {
@@ -499,8 +579,8 @@ export function feedActivePet(targetPetId) {
     pet: after,
     energyLeft: state.petEnergy,
     message: after.stageIndex > before.stageIndex
-      ? `🎉 Tuyệt vời! ${species.name} đã tiến hóa lên cấp: ${after.current.stageName}!`
-      : `Yummy! ${species.name} vừa ăn ${species.foodIcon} ${species.foodName} (+${cost} XP)!`
+      ? `🎉 Tuyệt vời! ${species.name} đã tiến hóa lên Cấp ${after.stageIndex + 1}/8: ${after.current.stageName}!`
+      : `Yummy! ${species.name} vừa ăn ${times > 1 ? 'đại tiệc ' : ''}${species.foodIcon} ${species.foodName} (+${cost} XP)!`
   };
 }
 

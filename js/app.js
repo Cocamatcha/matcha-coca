@@ -156,11 +156,11 @@ function renderHome() {
       <section class="bento-pet-island" id="card-pet-island">
         <div class="bento-pet-top">
           <button class="pet-avatar-btn" id="btn-pet-play" title="Chạm để vuốt ve bạn thú cưng!" style="padding:0; overflow:hidden;">
-            <span class="clay-icon clay-pets ${pet.current.clayPos || 'obj-0-0'}" style="width:100%; height:100%; border-radius:20px; box-shadow:none;"></span>
+            <span class="clay-icon ${pet.species.claySheet || 'clay-pets'} ${pet.current.clayPos || 'obj-0-0'}" style="width:100%; height:100%; border-radius:20px; box-shadow:none;"></span>
           </button>
           <div style="flex:1; min-width:0;">
             <div style="display:flex; align-items:center; gap:6px; flex-wrap:wrap; margin-bottom:4px;">
-              <span class="pet-badge">${pet.species.name} • ${pet.current.stageName}</span>
+              <span class="pet-badge">${pet.species.name} • Cấp ${pet.stageIndex + 1}/8</span>
               <span class="pet-streak-pill">🔥 ${streakDays} ngày</span>
               <span class="pet-energy-pill">${pet.species.foodIcon} ${energy} ⚡</span>
             </div>
@@ -170,14 +170,14 @@ function renderHome() {
         <div>
           <div class="pet-xp-row" style="margin-bottom:10px;">
             <div class="pet-xp-bar" style="flex:1;"><div class="pet-xp-fill" style="width:${petProgress}%"></div></div>
-            <span class="pet-xp-text">${pet.next ? `${pet.xp}/${pet.next.minXp} XP → ${pet.next.stageName}` : `✨ Cấp tối đa (${pet.xp} XP)`}</span>
+            <span class="pet-xp-text">${pet.next ? `${pet.xp}/${pet.next.minXp} XP → ${pet.next.stageName}` : `🏆 MAX Cấp 8/8 (${pet.xp} XP)`}</span>
           </div>
           <div class="pet-action-row">
             <button class="btn-primary pet-action-btn" id="btn-feed-pet-home">
               ${pet.species.foodIcon} Cho ăn (-${pet.species.feedCost}⚡)
             </button>
             <button class="btn-secondary pet-action-btn" id="btn-open-cert">
-              🐾 Vườn thú (6) &amp; Sticker
+              🐾 Vườn thú (${PET_SPECIES.length}) &amp; Sticker
             </button>
           </div>
         </div>
@@ -761,26 +761,28 @@ function renderStickers() {
   const nextSticker = STICKER_CATALOG.find(s => state.totalStars < s.requiredStars) || null;
   const filteredStickers = STICKER_CATALOG.filter(st => {
     if (activeStickerFilter === 'animal') return st.collection === 'animal';
-    if (activeStickerFilter === 'brawl') return st.collection !== 'animal';
+    if (activeStickerFilter === 'xmas') return st.collection === 'xmas';
+    if (activeStickerFilter === 'brawl') return !st.collection;
     if (activeStickerFilter === 'unlocked') return state.totalStars >= st.requiredStars;
     if (activeStickerFilter === 'locked') return state.totalStars < st.requiredStars;
     if (activeStickerFilter === 'legend') return ['Thần thoại', 'Huyền thoại', 'Siêu huyền thoại'].includes(st.rarity);
     return true;
   });
   const animalCount = STICKER_CATALOG.filter(s => s.collection === 'animal').length;
-  const brawlCount = STICKER_CATALOG.length - animalCount;
+  const xmasCount = STICKER_CATALOG.filter(s => s.collection === 'xmas').length;
+  const brawlCount = STICKER_CATALOG.length - animalCount - xmasCount;
 
   mainEl.innerHTML = `
     <div class="view-header">
       <button class="btn-icon-back" id="btn-home">← Về trang chủ</button>
-      <h2 style="font-weight:900;">🏆 Vườn Thú Cưng &amp; ${STICKER_CATALOG.length} Sticker của ${state.profile.name}</h2>
+      <h2 style="font-weight:900;">🏆 Vườn ${PET_SPECIES.length} Thú Cưng &amp; ${STICKER_CATALOG.length} Sticker của ${state.profile.name}</h2>
     </div>
 
     <section class="category-block">
       <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:12px;">
         <div>
-          <h3 style="font-weight:900;">🐾 Vườn 6 Bạn Thú Cưng 3D Đất Sét (Mỗi thú có thức ăn &amp; cấp độ riêng)</h3>
-          <p class="category-desc">Bé học đúng 1 câu = <strong>+1 ⚡</strong> • Xong 1 bài = <strong>+3 ⚡</strong> • Nhiệm vụ ngày = <strong>+5 đến +12 ⚡</strong>. Cho ăn đủ <strong>20 → 60 → 140 XP</strong> để thú tiến hóa!</p>
+          <h3 style="font-weight:900;">🐾 Vườn ${PET_SPECIES.length} Bạn Thú Cưng 3D Đất Sét (8 Cấp Tiến Hóa • Tối đa 1.200 XP)</h3>
+          <p class="category-desc">Bé học đúng 1 câu = <strong>+1 ⚡</strong> • Xong 1 bài = <strong>+3 ⚡</strong> • Nhiệm vụ ngày = <strong>+5 đến +12 ⚡</strong>. Mốc tiến hóa 8 cấp: <strong>20 → 60 → 140 → 260 → 440 → 700 → 1.200 XP</strong>!</p>
         </div>
         <div class="pet-energy-pill" style="font-size:1rem; padding:8px 16px;">⚡ Kho năng lượng: <strong>${energy} ⚡</strong></div>
       </div>
@@ -797,23 +799,28 @@ function renderStickers() {
           return `
             <div class="pet-garden-card ${isSelected ? 'active' : ''}">
               <div class="pet-garden-top">
-                <span class="clay-icon clay-pets ${st.current.clayPos}" style="width:76px; height:76px; border-radius:18px;"></span>
+                <span class="clay-icon ${sp.claySheet || 'clay-pets'} ${st.current.clayPos}" style="width:76px; height:76px; border-radius:18px;"></span>
                 <div style="flex:1; text-align:left;">
-                  <div style="font-weight:900; font-size:1.05rem;">${sp.name} ${isSelected ? '<span class="pet-active-dot">Đang đi cùng</span>' : ''}</div>
-                  <div style="font-size:0.84rem; color:#0F766E; font-weight:800;">Cấp ${st.stageIndex + 1}/4 • ${st.current.stageName}</div>
+                  <div style="font-weight:900; font-size:1.02rem;">${sp.name} ${isSelected ? '<span class="pet-active-dot">Đang đi cùng</span>' : ''}</div>
+                  <div style="font-size:0.84rem; color:#0F766E; font-weight:800;">Cấp ${st.stageIndex + 1}/8 • ${st.current.stageName}</div>
                   <div style="font-size:0.8rem; color:#64748B; font-weight:700; margin-top:2px;">Thức ăn: ${sp.foodIcon} <strong>${sp.foodName}</strong> (${sp.feedCost}⚡/lần)</div>
                 </div>
               </div>
               <div class="pet-xp-row" style="margin:10px 0;">
                 <div class="pet-xp-bar" style="flex:1;"><div class="pet-xp-fill" style="width:${pct}%"></div></div>
-                <span class="pet-xp-text">${st.next ? `${st.xp}/${st.next.minXp} XP` : `MAX (${st.xp} XP)`}</span>
+                <span class="pet-xp-text">${st.next ? `${st.xp}/${st.next.minXp} XP` : `🏆 MAX (${st.xp} XP)`}</span>
               </div>
-              <div style="display:flex; gap:8px;">
-                <button type="button" class="btn-primary en-touch-btn btn-garden-feed" data-pet="${sp.id}" style="flex:1; padding:8px 10px; font-size:0.86rem;">
-                  ${sp.foodIcon} Cho ăn (-${sp.feedCost}⚡)
+              <div style="display:flex; gap:6px; flex-wrap:wrap;">
+                <button type="button" class="btn-primary en-touch-btn btn-garden-feed" data-pet="${sp.id}" data-mult="1" style="flex:1; padding:8px 8px; font-size:0.82rem;">
+                  ${sp.foodIcon} -${sp.feedCost}⚡
                 </button>
-                <button type="button" class="btn-secondary en-touch-btn btn-garden-pick" data-pet="${sp.id}" style="padding:8px 12px; font-size:0.86rem;">
-                  ${isSelected ? '✅ Đang chọn' : 'Chọn'}
+                ${energy >= 25 ? `
+                  <button type="button" class="btn-primary en-touch-btn btn-garden-feed" data-pet="${sp.id}" data-mult="5" style="background:linear-gradient(135deg,#F59E0B,#EA580C); padding:8px 9px; font-size:0.8rem;" title="Cho ăn đại tiệc +25 XP">
+                    🎉 -25⚡
+                  </button>
+                ` : ''}
+                <button type="button" class="btn-secondary en-touch-btn btn-garden-pick" data-pet="${sp.id}" style="padding:8px 10px; font-size:0.82rem;">
+                  ${isSelected ? '✅ Chọn' : 'Chọn'}
                 </button>
               </div>
             </div>
@@ -826,7 +833,7 @@ function renderStickers() {
       <div style="display:flex; justify-content:space-between; align-items:flex-start; flex-wrap:wrap; gap:12px; margin-bottom:12px;">
         <div>
           <h3 style="font-weight:900;">🎁 Bộ sưu tập ${STICKER_CATALOG.length} Sticker (${unlockedList.length}/${STICKER_CATALOG.length} • ⭐ ${state.totalStars})</h3>
-          <p class="category-desc">Gồm <strong>${animalCount} Sticker Động Vật 3D Đất Sét</strong> &amp; <strong>${brawlCount} Sticker Brawl Stars</strong>. Hoàn thành mỗi bài học/đề thi nhận <strong>1–3 ⭐</strong> để tự động mở khóa!</p>
+          <p class="category-desc">Gồm <strong>${animalCount} Động Vật 3D</strong> • <strong>${xmasCount} Giáng Sinh Noel</strong> • <strong>${brawlCount} Brawl Stars</strong>. Tích đủ mốc sao từ 0⭐ → 120⭐ để tự động mở khóa!</p>
         </div>
         ${nextSticker ? `
           <div class="next-sticker-pill">
@@ -838,20 +845,20 @@ function renderStickers() {
       <div class="sticker-rule-tiers">
         <span style="border-color:#38BDF8; color:#0284C7;">Khởi đầu: 0⭐</span>
         <span style="border-color:#22C55E; color:#15803D;">Hiếm: 1–5⭐</span>
-        <span style="border-color:#3B82F6; color:#1D4ED8;">Siêu hiếm: 6–10⭐</span>
-        <span style="border-color:#A855F7; color:#7E22CE;">Quý hiếm: 12–20⭐</span>
-        <span style="border-color:#EF4444; color:#B91C1C;">Thần thoại: 22–36⭐</span>
-        <span style="border-color:#F59E0B; color:#B45309;">Huyền thoại: 39–60⭐</span>
-        <span style="border-color:#F97316; color:#C2410C;">Siêu HT: 64–70⭐</span>
+        <span style="border-color:#3B82F6; color:#1D4ED8;">Siêu hiếm: 6–11⭐</span>
+        <span style="border-color:#A855F7; color:#7E22CE;">Quý hiếm: 12–21⭐</span>
+        <span style="border-color:#EF4444; color:#B91C1C;">Thần thoại: 22–38⭐</span>
+        <span style="border-color:#F59E0B; color:#B45309;">Huyền thoại: 39–66⭐</span>
+        <span style="border-color:#F97316; color:#C2410C;">Siêu HT: 64–120⭐</span>
       </div>
 
       <div class="en-mode-tabs" style="margin:12px 0 14px;">
         <button class="en-mode-tab ${activeStickerFilter === 'all' ? 'active' : ''}" data-sf="all">Tất cả (${STICKER_CATALOG.length})</button>
-        <button class="en-mode-tab ${activeStickerFilter === 'animal' ? 'active' : ''}" data-sf="animal">🐾 Động vật Đất Sét (${animalCount})</button>
+        <button class="en-mode-tab ${activeStickerFilter === 'xmas' ? 'active' : ''}" data-sf="xmas">🎄 Giáng Sinh (${xmasCount})</button>
+        <button class="en-mode-tab ${activeStickerFilter === 'animal' ? 'active' : ''}" data-sf="animal">🐾 Động vật (${animalCount})</button>
         <button class="en-mode-tab ${activeStickerFilter === 'brawl' ? 'active' : ''}" data-sf="brawl">⭐ Brawl Stars (${brawlCount})</button>
         <button class="en-mode-tab ${activeStickerFilter === 'unlocked' ? 'active' : ''}" data-sf="unlocked">✅ Đã mở (${unlockedList.length})</button>
         <button class="en-mode-tab ${activeStickerFilter === 'locked' ? 'active' : ''}" data-sf="locked">🔒 Chưa mở (${STICKER_CATALOG.length - unlockedList.length})</button>
-        <button class="en-mode-tab ${activeStickerFilter === 'legend' ? 'active' : ''}" data-sf="legend">👑 Thần thoại &amp; HT</button>
       </div>
 
       <div class="sticker-grid">
@@ -919,7 +926,7 @@ function renderStickers() {
   });
   mainEl.querySelectorAll('.btn-garden-feed').forEach(btn => {
     btn.onclick = () => {
-      const res = feedActivePet(btn.dataset.pet);
+      const res = feedActivePet(btn.dataset.pet, Number(btn.dataset.mult || 1));
       if (res.ok) {
         if (res.leveledUp) sound.playVictory();
         else sound.playCorrect();
