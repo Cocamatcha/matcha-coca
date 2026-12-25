@@ -9,6 +9,329 @@ export const preschoolData = {
   bgGradient: 'linear-gradient(135deg, #FFF3E0 0%, #FFE0B2 100%)',
   categories: [
     {
+      id: 'mn-sieu-tri-tue',
+      title: '🏆 Siêu Trí Tuệ Nhí (Trường Mầm Non Mậu Lương)',
+      badge: '27 câu chính thức',
+      icon: '🏆',
+      color: '#EF4444',
+      description: 'Bộ 27 câu hỏi Cuộc thi "Siêu Trí Tuệ" (2025–2026) kèm hình vẽ trực quan & giọng đọc giúp bé nhớ sâu',
+      lessons: [
+        {
+          id: 'mn-stt-mauluong-27',
+          title: 'Cuộc thi Siêu Trí Tuệ Nhí — Trọn bộ 27 câu có hình minh họa',
+          icon: '🏆',
+          type: 'image-choice',
+          keepExact: true,
+          stars: 3,
+          parentTip: 'Bộ 27 câu hỏi chuẩn cuộc thi Siêu Trí Tuệ Trường Mầm Non Mậu Lương. Ba mẹ cho bé nghe câu hỏi và tự bấm chọn đáp án để luyện phản xạ tự tin trên sân khấu nhé!',
+          questions: [
+            {
+              prompt: 'Câu 1: Các con đang tham gia cuộc thi gì?',
+              speak: 'Câu 1: Các con đang tham gia cuộc thi gì nào?',
+              options: [
+                { id: 'a', visual: '🏃', label: '1. Runs Kid' },
+                { id: 'b', visual: '⚽', label: '2. Ngày Hội Thể Thao' },
+                { id: 'c', visual: '🏆', label: '3. Siêu Trí Tuệ' }
+              ],
+              answer: 'c',
+              feedback: 'Chính xác! Chúng mình đang tham gia cuộc thi Siêu Trí Tuệ!'
+            },
+            {
+              prompt: 'Câu 2: Những hoạt động: Thức dậy, thể dục, đi học... diễn ra vào thời điểm nào trong ngày?',
+              speak: 'Câu 2: Những hoạt động sau đây: Thức dậy, thể dục, đi học, nói về thời điểm nào diễn ra trong ngày?',
+              options: [
+                { id: 'a', visual: '☀️', label: '1. Buổi sáng' },
+                { id: 'b', visual: '⛅', label: '2. Buổi chiều' },
+                { id: 'c', visual: '🌙', label: '3. Buổi tối' }
+              ],
+              answer: 'a',
+              feedback: 'Đúng rồi! Thức dậy, tập thể dục và đi học là vào buổi sáng!'
+            },
+            {
+              prompt: 'Câu 3: Khi tham gia giao thông, hành động nào sau đây là KHÔNG AN TOÀN?',
+              speak: 'Câu 3: Khi tham gia giao thông, hành động nào sau đây là không an toàn?',
+              options: [
+                { id: 'a', visual: '⚠️', label: '1. Không đội mũ bảo hiểm' },
+                { id: 'b', visual: '🚶‍♂️', label: '2. Mẹ dắt tay đi qua đường' },
+                { id: 'c', visual: '🧢', label: '3. Đội mũ bảo hiểm' }
+              ],
+              answer: 'a',
+              feedback: 'Giỏi lắm! Không đội mũ bảo hiểm khi đi xe máy là rất không an toàn.'
+            },
+            {
+              prompt: 'Câu 4: Vitamin A có tác dụng chính trên bộ phận nào trên cơ thể?',
+              speak: 'Câu 4: Vitamin A có tác dụng chính trên bộ phận nào trên cơ thể?',
+              options: [
+                { id: 'a', visual: '👀', label: '1. Mắt' },
+                { id: 'b', visual: '👄', label: '2. Miệng' },
+                { id: 'c', visual: '👃', label: '3. Mũi' }
+              ],
+              answer: 'a',
+              feedback: 'Chính xác! Vitamin A giúp đôi mắt của con luôn sáng khỏe!'
+            },
+            {
+              prompt: 'Câu 5: Khi đi tắm biển con nên đi cùng ai?',
+              speak: 'Câu 5: Khi đi tắm biển con nên đi cùng ai?',
+              options: [
+                { id: 'a', visual: '👶', label: '1. Đi một mình' },
+                { id: 'b', visual: '👨‍👩‍👧', label: '2. Đi cùng bố mẹ hoặc người lớn' },
+                { id: 'c', visual: '👫', label: '3. Đi cùng bạn nhỏ' }
+              ],
+              answer: 'b',
+              feedback: 'Rất ngoan! Đi tắm biển luôn phải đi cùng bố mẹ hoặc người lớn để đảm bảo an toàn.'
+            },
+            {
+              prompt: 'Câu 6: Điều gì giúp cơ thể khỏe mạnh và cao lớn hơn?',
+              speak: 'Câu 6: Điều gì giúp cơ thể khỏe mạnh và cao lớn hơn?',
+              options: [
+                { id: 'a', visual: '🧁', label: '1. Chỉ ăn bánh kẹo' },
+                { id: 'b', visual: '🍎', label: '2. Ăn uống đủ chất' },
+                { id: 'c', visual: '🌙', label: '3. Thức khuya mỗi ngày' }
+              ],
+              answer: 'b',
+              feedback: 'Tuyệt vời! Ăn uống đủ chất giúp cơ thể con khỏe mạnh và mau cao lớn!'
+            },
+            {
+              prompt: 'Câu 7: Nghe câu đố: "Không phải gừng / Mà rất cay / Bằng ngón tay / Mặc áo đỏ" — Là quả gì?',
+              speak: 'Câu 7: Bé hãy nghe câu đố sau: Không phải gừng, mà rất cay, bằng ngón tay, mặc áo đỏ. Đố bé là quả gì?',
+              options: [
+                { id: 'a', visual: '🌶️', label: '1. Quả ớt' },
+                { id: 'b', visual: '⚽', label: '2. Quả bóng' },
+                { id: 'c', visual: '🍅', label: '3. Quả gấc' }
+              ],
+              answer: 'a',
+              feedback: 'Chuẩn luôn! Quả ớt nhỏ bằng ngón tay, màu đỏ và rất cay!'
+            },
+            {
+              prompt: 'Câu 8: Hình gì có 3 cạnh, 3 góc giống như mái nhà?',
+              speak: 'Câu 8: Hình gì có ba cạnh, ba góc giống như mái nhà?',
+              options: [
+                { id: 'a', visual: '🔺', label: '1. Hình tam giác' },
+                { id: 'b', visual: '🔴', label: '2. Hình tròn' },
+                { id: 'c', visual: '🟦', label: '3. Hình vuông' }
+              ],
+              answer: 'a',
+              feedback: 'Đúng rồi! Hình tam giác có 3 cạnh và 3 góc giống hệt mái nhà!'
+            },
+            {
+              prompt: 'Câu 9: Trong hình ảnh sau đây có tất cả bao nhiêu con vật?',
+              speak: 'Câu 9: Con hãy chỉ tay đếm xem trong hình ảnh dưới đây có tất cả bao nhiêu con vật nhé!',
+              scene: { kind: 'count-animals', items: ['🐶', '🐱', '🐰', '🐘', '🦒', '🦆', '🐻'] },
+              options: [
+                { id: 'a', visual: '6️⃣', label: '1. 6 con vật' },
+                { id: 'b', visual: '5️⃣', label: '2. 5 con vật' },
+                { id: 'c', visual: '7️⃣', label: '3. 7 con vật' }
+              ],
+              answer: 'c',
+              feedback: 'Đếm giỏi quá! Trong tranh có tất cả 7 con vật: chó, mèo, thỏ, voi, hươu, vịt và gấu!'
+            },
+            {
+              prompt: 'Câu 10: Hình ảnh nào sau đây là Quốc kỳ của nước Việt Nam?',
+              speak: 'Câu 10: Hình ảnh nào sau đây là Quốc kỳ của nước Việt Nam?',
+              options: [
+                { id: 'a', visual: '🇻🇳', label: '1. Lá cờ Việt Nam' },
+                { id: 'b', visual: '🇺🇸', label: '2. Lá cờ nước Mỹ' },
+                { id: 'c', visual: '🇫🇷', label: '3. Lá cờ nước Pháp' }
+              ],
+              answer: 'a',
+              feedback: 'Tự hào quá! Quốc kỳ nước Việt Nam là lá cờ đỏ sao vàng năm cánh!'
+            },
+            {
+              prompt: 'Câu 11: Đồ vật nào dùng để chở đồ và người đi lại trên đường?',
+              speak: 'Câu 11: Đồ vật nào dùng để chở đồ và người đi lại trên đường?',
+              options: [
+                { id: 'a', visual: '🚗', label: '1. Xe cộ' },
+                { id: 'b', visual: '🪥', label: '2. Bàn chải đánh răng' },
+                { id: 'c', visual: '🤖', label: '3. Đồ chơi' }
+              ],
+              answer: 'a',
+              feedback: 'Chính xác! Xe cộ dùng để chở người và hàng hóa đi lại trên đường.'
+            },
+            {
+              prompt: 'Câu 12: Đồ vật nào TAN ĐƯỢC trong nước?',
+              speak: 'Câu 12: Đồ vật nào tan được trong nước?',
+              options: [
+                { id: 'a', visual: '🧊', label: '1. Đường' },
+                { id: 'b', visual: '🪨', label: '2. Sỏi' },
+                { id: 'c', visual: '🏖️', label: '3. Cát' }
+              ],
+              answer: 'a',
+              feedback: 'Rất thông minh! Đường tan được trong nước, còn sỏi và cát thì không tan.'
+            },
+            {
+              prompt: 'Câu 13: Con có 3 quả táo, ăn một quả thì còn mấy quả táo?',
+              speak: 'Câu 13: Con có ba quả táo, ăn một quả thì còn mấy quả táo?',
+              scene: { kind: 'apple-subtract', total: 3, eaten: 1 },
+              options: [
+                { id: 'a', visual: '2️⃣', label: '1. 2 quả táo' },
+                { id: 'b', visual: '3️⃣', label: '2. 3 quả táo' },
+                { id: 'c', visual: '1️⃣', label: '3. 1 quả táo' }
+              ],
+              answer: 'a',
+              feedback: 'Giỏi lắm! 3 quả táo ăn đi 1 quả thì còn lại 2 quả táo!'
+            },
+            {
+              prompt: 'Câu 14: Hình nào KHÔNG có cạnh?',
+              speak: 'Câu 14: Hình nào không có cạnh?',
+              options: [
+                { id: 'a', visual: '🔴', label: '1. Hình tròn' },
+                { id: 'b', visual: '🟦', label: '2. Hình vuông' },
+                { id: 'c', visual: '🔺', label: '3. Hình tam giác' }
+              ],
+              answer: 'a',
+              feedback: 'Chính xác! Hình tròn lăn được vì không có cạnh và không có góc!'
+            },
+            {
+              prompt: 'Câu 15: Trang phục truyền thống của người Việt Nam, thường mặc vào dịp Tết, lễ hội là gì?',
+              speak: 'Câu 15: Trang phục truyền thống của người Việt Nam, thường mặc vào dịp Tết, lễ hội là gì?',
+              options: [
+                { id: 'a', visual: '👕', label: '1. Quần áo' },
+                { id: 'b', visual: '👗', label: '2. Váy' },
+                { id: 'c', visual: '👘', label: '3. Áo dài' }
+              ],
+              answer: 'c',
+              feedback: 'Đúng rồi! Áo dài là trang phục truyền thống tuyệt đẹp của người Việt Nam!'
+            },
+            {
+              prompt: 'Câu 16: Khi có nhiều khói trong phòng, con nên đi như thế nào?',
+              speak: 'Câu 16: Khi có nhiều khói trong phòng, con nên đi như thế nào?',
+              options: [
+                { id: 'a', visual: '🙇', label: '1. Cúi thấp người và đi men sát tường' },
+                { id: 'b', visual: '⚠️', label: '2. Chen lấn xô đẩy' },
+                { id: 'c', visual: '🚶‍♂️', label: '3. Đi từ từ theo hàng' }
+              ],
+              answer: 'a',
+              feedback: 'Kỹ năng thoát hiểm rất chuẩn! Khói bay lên cao nên phải cúi thấp người và đi men sát tường.'
+            },
+            {
+              prompt: 'Câu 17: Con vật nào thường xuất hiện trong truyện cổ tích với tính cách tham lam, độc ác và hay bắt nạt các bạn nhỏ?',
+              speak: 'Câu 17: Con vật nào thường xuất hiện trong các câu chuyện cổ tích với tính cách tham lam, độc ác và hay bắt nạt các bạn nhỏ?',
+              options: [
+                { id: 'a', visual: '🐺', label: '1. Con sói' },
+                { id: 'b', visual: '🐱', label: '2. Con mèo' },
+                { id: 'c', visual: '🐥', label: '3. Con gà' }
+              ],
+              answer: 'a',
+              feedback: 'Đúng rồi! Trong truyện Cô bé quàng khăn đỏ hay Ba chú heo con, con sói rất gian ác và tham lam.'
+            },
+            {
+              prompt: 'Câu 18: Đâu KHÔNG PHẢI là hình ảnh bảo vệ môi trường?',
+              speak: 'Câu 18: Đâu không phải là hành động bảo vệ môi trường?',
+              options: [
+                { id: 'a', visual: '⚠️', label: '1. Vứt rác vào gốc cây' },
+                { id: 'b', visual: '🌳', label: '2. Trồng nhiều cây xanh' },
+                { id: 'c', visual: '🗑️', label: '3. Bỏ rác vào thùng' }
+              ],
+              answer: 'a',
+              feedback: 'Rất chuẩn! Vứt rác vào gốc cây làm bẩn môi trường; con luôn nhớ bỏ rác đúng thùng nhé!'
+            },
+            {
+              prompt: 'Câu 19: Trong các biển báo sau, biển báo nào dành cho NGƯỜI ĐI BỘ?',
+              speak: 'Câu 19: Trong các biển báo dưới đây, biển báo nào dành cho người đi bộ?',
+              options: [
+                { id: 'a', visual: '🚶‍♂️', label: '1. Hình 1 (Người đi bộ)' },
+                { id: 'b', visual: '⛔', label: '2. Hình 2 (Cấm đi ngược chiều)' },
+                { id: 'c', visual: '⚠️', label: '3. Hình 3 (Cảnh báo nguy hiểm)' }
+              ],
+              answer: 'a',
+              feedback: 'Chính xác! Biển báo màu xanh dương có hình người đang bước đi là biển dành cho người đi bộ!'
+            },
+            {
+              prompt: 'Câu 20: Kĩ năng kiểm soát hành động của bản thân nào KHÔNG ĐÚNG?',
+              speak: 'Câu 20: Kĩ năng kiểm soát hành động của bản thân nào sau đây là không đúng?',
+              options: [
+                { id: 'a', visual: '😭', label: '1. Hét to, khóc nhè' },
+                { id: 'b', visual: '😊', label: '2. Cười' },
+                { id: 'c', visual: '👫', label: '3. Chơi đoàn kết với bạn' }
+              ],
+              answer: 'a',
+              feedback: 'Ngoan lắm! Khi chưa vừa ý, con hít thở sâu và nói nhẹ nhàng, không hét to hay khóc nhè nhé!'
+            },
+            {
+              prompt: 'Câu 21: Thành phố nào là thủ đô của Việt Nam?',
+              speak: 'Câu 21: Thành phố nào là thủ đô của Việt Nam?',
+              options: [
+                { id: 'a', visual: '🇻🇳', label: '1. Thành phố Hà Nội' },
+                { id: 'b', visual: '🏙️', label: '2. Thành phố Hồ Chí Minh' },
+                { id: 'c', visual: '🚢', label: '3. Thành phố Hải Phòng' }
+              ],
+              answer: 'a',
+              feedback: 'Xuất sắc! Thủ đô của nước Việt Nam mình là Thành phố Hà Nội!'
+            },
+            {
+              prompt: 'Câu 22: Câu thơ dưới đây có trong bài thơ nào?',
+              speak: 'Câu 22: Nghỉ hè với bố, bé ra biển chơi, tưởng rằng biển nhỏ, mà to bằng trời. Câu thơ đó có trong bài thơ nào?',
+              scene: { kind: 'poem-card', lines: ['Nghỉ hè với bố / Bé ra biển chơi', 'Tưởng rằng biển nhỏ / Mà to bằng trời...'] },
+              options: [
+                { id: 'a', visual: '🌊', label: '1. Bài thơ: Bé nhìn biển' },
+                { id: 'b', visual: '🏖️', label: '2. Bài thơ: Bãi biển quê em' },
+                { id: 'c', visual: '🏝️', label: '3. Bài thơ: Sóng biển' }
+              ],
+              answer: 'a',
+              feedback: 'Thuộc thơ giỏi quá! Đó là bài thơ nổi tiếng "Bé nhìn biển" của nhà thơ Trần Mạnh Hảo!'
+            },
+            {
+              prompt: 'Câu 23: Có 6 quả táo, cô tách làm 2 phần bằng nhau như hình vẽ. Hỏi mỗi phần có bao nhiêu quả táo?',
+              speak: 'Câu 23: Có sáu quả táo, cô tách làm hai phần bằng nhau như trên hình vẽ. Hỏi mỗi phần sẽ có bao nhiêu quả táo?',
+              scene: { kind: 'apple-split', perGroup: 3 },
+              options: [
+                { id: 'a', visual: '3️⃣', label: '1. 3 quả' },
+                { id: 'b', visual: '2️⃣', label: '2. 2 quả' },
+                { id: 'c', visual: '4️⃣', label: '3. 4 quả' }
+              ],
+              answer: 'a',
+              feedback: 'Chuẩn luôn! 6 quả táo tách đều thành 2 phần thì mỗi phần có đúng 3 quả táo!'
+            },
+            {
+              prompt: 'Câu 24: "Elephant" là con vật nào?',
+              speak: 'Câu 24: Từ tiếng Anh Elephant là con vật nào?',
+              options: [
+                { id: 'a', visual: '🐶', label: '1. Con chó' },
+                { id: 'b', visual: '🐟', label: '2. Con cá' },
+                { id: 'c', visual: '🐘', label: '3. Con voi' }
+              ],
+              answer: 'c',
+              feedback: 'Giỏi tiếng Anh quá! Elephant (/ˈelɪfənt/) là Con voi!'
+            },
+            {
+              prompt: 'Câu 25: Số nào đứng SAU số 4?',
+              speak: 'Câu 25: Số nào đứng ngay sau số bốn?',
+              options: [
+                { id: 'a', visual: '3️⃣', label: '1. Số 3' },
+                { id: 'b', visual: '5️⃣', label: '2. Số 5' },
+                { id: 'c', visual: '2️⃣', label: '3. Số 2' }
+              ],
+              answer: 'b',
+              feedback: 'Chính xác! 1, 2, 3, 4 rồi đến số 5!'
+            },
+            {
+              prompt: 'Câu 26: Trong câu chuyện "Giọt nước tí xíu", Bạn Tí Xíu đã biến thành gì để bay lên trời?',
+              speak: 'Câu 26: Trong câu chuyện Giọt nước tí xíu, bạn Tí Xíu đã biến thành gì để bay lên trời?',
+              options: [
+                { id: 'a', visual: '🐦', label: '1. Biến thành con chim và bay lên trời' },
+                { id: 'b', visual: '🚀', label: '2. Biến thành siêu nhân và bay lên trời' },
+                { id: 'c', visual: '☁️', label: '3. Biến thành hơi nước và bay lên trời' }
+              ],
+              answer: 'c',
+              feedback: 'Nhớ chuyện siêu quá! Được ông Mặt Trời chiếu nắng ấm, Tí Xíu biến thành hơi nước bay lên tạo thành đám mây!'
+            },
+            {
+              prompt: 'Câu 27: Đây là hình ảnh của trò chơi dân gian nào?',
+              speak: 'Câu 27: Nhìn tranh nhé! Đây là hình ảnh của trò chơi dân gian nào?',
+              scene: { kind: 'folk-game' },
+              options: [
+                { id: 'a', visual: '🙈', label: '1. Bịt mắt bắt dê' },
+                { id: 'b', visual: '👏', label: '2. Nu na nu nống' },
+                { id: 'c', visual: '🐱', label: '3. Mèo đuổi chuột' }
+              ],
+              answer: 'a',
+              feedback: 'Hoan hô Siêu Trí Tuệ Nhí! Đó chính là trò chơi dân gian Bịt mắt bắt dê!'
+            }
+          ]
+        }
+      ]
+    },
+    {
       id: 'mn-thinking',
       title: 'Phát triển tư duy nền tảng',
       badge: '8–10 câu / bài',

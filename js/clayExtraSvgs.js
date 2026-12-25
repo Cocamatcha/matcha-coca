@@ -204,5 +204,58 @@ export const EXTRA_CLAY_SVGS = {
     <circle cx="36" cy="40" r="19" fill="#475569"/>
     <path d="M24 38 Q26 24 38 26 Q50 28 48 40 Q46 52 34 50 Q22 48 24 38 Z" fill="#FFFFFF"/>
     <circle cx="36" cy="38" r="7" fill="#FACC15" stroke="#F59E0B" stroke-width="2"/>
+  </svg>`,
+
+  // 🇻🇳 Quốc kỳ Việt Nam (Cờ đỏ sao vàng 5 cánh chuẩn)
+  '🇻🇳': () => `<svg class="clay-svg-icon" viewBox="0 0 80 80" aria-label="Quốc kỳ Việt Nam">
+    <rect x="8" y="16" width="64" height="46" rx="10" fill="#DA251D" stroke="#991B1B" stroke-width="2.5"/>
+    <polygon points="40,25 43.8,35.6 55,35.8 46,42.5 49.2,53.2 40,46.8 30.8,53.2 34,42.5 25,35.8 36.2,35.6" fill="#FFFF00"/>
+  </svg>`,
+
+  // 🇺🇸 Quốc kỳ Mỹ
+  '🇺🇸': () => `<svg class="clay-svg-icon" viewBox="0 0 80 80" aria-label="Lá cờ nước Mỹ">
+    <rect x="8" y="16" width="64" height="46" rx="10" fill="#FFFFFF" stroke="#94A3B8" stroke-width="2.5"/>
+    <rect x="9" y="18" width="62" height="6" fill="#DC2626"/>
+    <rect x="9" y="30" width="62" height="6" fill="#DC2626"/>
+    <rect x="9" y="42" width="62" height="6" fill="#DC2626"/>
+    <rect x="9" y="54" width="62" height="6" fill="#DC2626"/>
+    <rect x="8" y="16" width="28" height="24" rx="4" fill="#1D4ED8"/>
+    <circle cx="15" cy="23" r="2" fill="#FFFFFF"/><circle cx="22" cy="23" r="2" fill="#FFFFFF"/><circle cx="29" cy="23" r="2" fill="#FFFFFF"/>
+    <circle cx="18" cy="31" r="2" fill="#FFFFFF"/><circle cx="26" cy="31" r="2" fill="#FFFFFF"/>
+  </svg>`,
+
+  // 🇫🇷 Quốc kỳ Pháp
+  '🇫🇷': () => `<svg class="clay-svg-icon" viewBox="0 0 80 80" aria-label="Lá cờ nước Pháp">
+    <rect x="8" y="16" width="64" height="46" rx="10" fill="#FFFFFF" stroke="#94A3B8" stroke-width="2.5"/>
+    <path d="M18 17 H30 V61 H18 Q9 61 9 52 V26 Q9 17 18 17 Z" fill="#1D4ED8"/>
+    <path d="M50 17 H62 Q71 17 71 26 V52 Q71 61 62 61 H50 Z" fill="#DC2626"/>
+  </svg>`,
+
+  // 🚶‍♂️ Biển báo người đi bộ sang đường (I.423a — xanh dương)
+  '🚶‍♂️': () => `<svg class="clay-svg-icon" viewBox="0 0 80 80" aria-label="Biển báo người đi bộ sang đường">
+    <rect x="10" y="10" width="60" height="60" rx="14" fill="#2563EB" stroke="#1E40AF" stroke-width="3"/>
+    <polygon points="40,18 62,60 18,60" fill="#FFFFFF"/>
+    <circle cx="40" cy="32" r="4.5" fill="#0F172A"/>
+    <path d="M40 37 L38 48 L33 56 M38 48 L45 56 M34 42 L45 43" stroke="#0F172A" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+  </svg>`,
+
+  // ⛔ Biển cấm đi ngược chiều (P.102 — đỏ gạch trắng)
+  '⛔': () => `<svg class="clay-svg-icon" viewBox="0 0 80 80" aria-label="Biển cấm đi ngược chiều">
+    <circle cx="40" cy="40" r="30" fill="#DC2626" stroke="#991B1B" stroke-width="3"/>
+    <rect x="18" y="34" width="44" height="12" rx="4" fill="#FFFFFF"/>
+  </svg>`,
+
+  // ⚠️ Biển cảnh báo nguy hiểm (tam giác vàng viền đỏ)
+  '⚠️': () => `<svg class="clay-svg-icon" viewBox="0 0 80 80" aria-label="Biển cảnh báo nguy hiểm">
+    <path d="M40 10 L70 66 Q72 70 67 70 L13 70 Q8 70 10 66 Z" fill="#FACC15" stroke="#DC2626" stroke-width="5" stroke-linejoin="round"/>
+    <rect x="37" y="28" width="6" height="22" rx="3" fill="#0F172A"/>
+    <circle cx="40" cy="58" r="3.5" fill="#0F172A"/>
+  </svg>`,
+
+  // 🌶️ Quả ớt đỏ cay
+  '🌶️': () => `<svg class="clay-svg-icon" viewBox="0 0 80 80" aria-label="Quả ớt đỏ">
+    <path d="M52 14 Q58 20 52 26" fill="none" stroke="#16A34A" stroke-width="5" stroke-linecap="round"/>
+    <path d="M52 24 C60 34 50 62 22 66 C18 66 16 62 20 58 C34 50 38 36 42 24 C45 20 50 20 52 24 Z" fill="#EF4444" stroke="#B91C1C" stroke-width="2.5"/>
+    <path d="M44 30 Q40 44 28 54" fill="none" stroke="rgba(255,255,255,0.45)" stroke-width="3.5" stroke-linecap="round"/>
   </svg>`
 };

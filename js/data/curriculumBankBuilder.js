@@ -796,8 +796,8 @@ export function expandPreschoolDataset(data) {
     ...data,
     categories: data.categories.map(cat => ({
       ...cat,
-      badge: cat.badge ? '40 câu / bài' : cat.badge,
-      lessons: cat.lessons.map(expandPreschoolLesson)
+      badge: (cat.lessons && cat.lessons.every(l => l.keepExact)) ? cat.badge : (cat.badge ? '40 câu / bài' : cat.badge),
+      lessons: cat.lessons.map(l => (l.keepExact ? l : expandPreschoolLesson(l)))
     }))
   };
 }

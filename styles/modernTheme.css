@@ -3221,3 +3221,100 @@ body.zoom-locked {
   align-items: center;
   justify-content: center;
 }
+
+/* Khung hình minh họa cho Cuộc thi Siêu Trí Tuệ Nhí (27 câu Mầm non) */
+.stt-scene-meadow {
+  background: linear-gradient(180deg, #E0F2FE 0%, #DCFCE7 60%, #BBF7D0 100%);
+  min-height: 150px;
+}
+.stt-animal-grid {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+}
+.stt-animal-chip {
+  background: #FFFFFF;
+  border: 2px solid #86EFAC;
+  border-radius: 18px;
+  padding: 6px;
+  box-shadow: 0 4px 10px rgba(15, 23, 42, 0.08);
+}
+.stt-scene-apples,
+.stt-scene-split,
+.stt-scene-poem,
+.stt-scene-folk {
+  min-height: 150px;
+  background: linear-gradient(135deg, #FFFBEB 0%, #FEF3C7 100%);
+}
+.stt-apple-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+}
+.stt-apple-slot {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 8px;
+  background: #FFFFFF;
+  border-radius: 18px;
+  border: 2px solid #FDE68A;
+}
+.stt-apple-slot.is-eaten {
+  opacity: 0.45;
+  border-style: dashed;
+  border-color: #EF4444;
+}
+.stt-eaten-badge {
+  position: absolute;
+  bottom: -8px;
+  background: #EF4444;
+  color: #FFFFFF;
+  font-size: 0.7rem;
+  font-weight: 900;
+  padding: 2px 8px;
+  border-radius: 999px;
+}
+.stt-plate-wrap {
+  display: flex;
+  gap: 16px;
+  flex-wrap: wrap;
+  justify-content: center;
+  width: 100%;
+}
+.stt-plate {
+  background: #FFFFFF;
+  border: 3px solid #93C5FD;
+  border-radius: 22px;
+  padding: 10px 14px;
+  box-shadow: 0 6px 0 #DBEAFE;
+  text-align: center;
+}
+.stt-plate-label {
+  font-size: 0.8rem;
+  font-weight: 900;
+  color: #1D4ED8;
+  margin-bottom: 6px;
+}
+.stt-plate-items {
+  display: flex;
+  gap: 6px;
+  justify-content: center;
+}
+.stt-poem-box {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  background: #FFFFFF;
+  border: 2px solid #7DD3FC;
+  border-radius: 18px;
+  padding: 14px 18px;
+  font-weight: 800;
+  font-style: italic;
+  color: #0C4A6E;
+  font-size: 1rem;
+  line-height: 1.5;
+}
