@@ -3134,3 +3134,88 @@ body.xmas-mode .level-card-top::after {
   0%, 100% { transform: scale(1); opacity: 1; }
   50% { transform: scale(1.35); opacity: 0.6; }
 }
+
+/* Chế độ Khóa Zoom cảm ứng & Bộ chọn trong Góc Phụ huynh */
+html.zoom-locked,
+body.zoom-locked {
+  touch-action: manipulation;
+  -webkit-text-size-adjust: 100%;
+}
+.zoom-mode-picker {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin-top: 6px;
+}
+.zoom-mode-btn {
+  padding: 10px 8px;
+  border-radius: 12px;
+  border: 2px solid #CBD5E1;
+  background: #F8FAFC;
+  color: #334155;
+  font-weight: 800;
+  font-size: 0.84rem;
+  font-family: inherit;
+  cursor: pointer;
+}
+.zoom-mode-btn.active {
+  border-color: #2563EB;
+  background: #EFF6FF;
+  color: #1D4ED8;
+  box-shadow: 0 4px 10px rgba(37, 99, 235, 0.16);
+}
+
+/* Thanh thu phóng & tay nắm kéo giãn cho Bảng Nháp thả nổi */
+.scratchpad-panel {
+  max-width: calc(100vw - 16px) !important;
+}
+.sp-size-controls {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  flex-shrink: 0;
+}
+.sp-size-btn {
+  border: 1.5px solid rgba(255, 255, 255, 0.45);
+  background: rgba(255, 255, 255, 0.18);
+  color: #FFFFFF;
+  border-radius: 8px;
+  padding: 3px 7px;
+  font-size: 0.74rem;
+  font-weight: 900;
+  font-family: inherit;
+  cursor: pointer;
+}
+.sp-size-btn.active,
+.sp-size-btn:hover {
+  background: #FFFFFF;
+  color: #1E3A8A;
+}
+.sp-foot-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 4px 8px 8px 12px;
+}
+.sp-foot-row .sp-foot-hint {
+  padding: 0;
+  text-align: left;
+  flex: 1;
+}
+.sp-resize-handle {
+  width: 32px;
+  height: 32px;
+  border-radius: 10px;
+  border: 2px solid #93C5FD;
+  background: #EFF6FF;
+  color: #1D4ED8;
+  font-size: 1rem;
+  font-weight: 900;
+  cursor: nwse-resize;
+  touch-action: none;
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}

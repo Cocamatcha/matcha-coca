@@ -17,6 +17,7 @@ import {
 } from './storage.js';
 import { cocaWorkbooks } from './data/cocaWorkbooks.js';
 import { sound } from './audio.js';
+import { isZoomAllowed, setZoomAllowed } from './zoomControl.js';
 import { getAuthAccounts, updateAccountPassword } from './auth.js';
 
 let unlocked = false;
@@ -170,6 +171,14 @@ function renderDashboard(container, { onBack, onStateChange }) {
         <div class="form-group" style="display:flex; align-items:center; gap:8px;">
           <input type="checkbox" id="auto-read" ${state.settings.autoRead ? 'checked' : ''} />
           <label for="auto-read" style="margin:0; cursor:pointer;">Tự động đọc to câu hỏi (đọc trực tiếp tên ${state.profile.name.replace(/^Bé\s+/i, '')})</label>
+        </div>
+        <div class="form-group">
+          <label>📱 Chế độ thu phóng màn hình cảm ứng (iPad / Điện thoại)</label>
+          <div class="zoom-mode-picker" id="parent-zoom-picker">
+            <button type="button" class="zoom-mode-btn ${!isZoomAllowed() ? 'active' : ''}" data-zoom="locked">🔒 Cố định (Khóa zoom tay)</button>
+            <button type="button" class="zoom-mode-btn ${isZoomAllowed() ? 'active' : ''}" data-zoom="free">🔍 Mở zoom tay tự do</button>
+          </div>
+          <small style="color:#64748B; font-weight:700; display:block; margin-top:4px;">Khuyên dùng <strong>Cố định</strong> khi bé nhỏ chạm màn hình để tránh phóng to nhầm.</small>
         </div>
         <button class="btn-primary" id="btn-save-settings">Lưu cài đặt</button>
         <span id="save-toast" style="margin-left:10px; color:#2E7D32; font-weight:800;"></span>
@@ -391,6 +400,16 @@ function renderDashboard(container, { onBack, onStateChange }) {
       alert('Mã đồng bộ không hợp lệ, ba mẹ hãy copy lại đầy đủ nhé.');
     }
   };
+
+  container.querySelectorAll('#parent-zoom-picker .zoom-mode-btn').forEach(btn => {
+    btn.onclick = () => {
+      sound.playClick();
+      const allow = btn.dataset.zoom === 'free';
+      setZoomAllowed(allow);
+      container.querySelectorAll('#parent-zoom-picker .zoom-mode-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+    };
+  });
 
   container.querySelectorAll('.avatar-img-opt').forEach(btn => {
     btn.onclick = () => {

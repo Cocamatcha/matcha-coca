@@ -1,5 +1,5 @@
 // Bảng Nháp Thả Nổi cho bé đặt phép tính / vẽ hình bằng chuột, ngón tay hoặc bút cảm ứng
-// Icon 3D đất sét nổi gọn gàng, hỗ trợ nhiều màu mực, cục tẩy, hoàn tác và xóa sạch
+// Hỗ trợ Thu Phóng mượt mà (Nhỏ / Vừa / To, nút - / +, và kéo góc dưới phải) mà VẪN GIỮ NGUYÊN NÉT VẼ!
 
 import { sound } from './audio.js';
 
@@ -22,17 +22,24 @@ export function ensureFloatingScratchpad() {
   `;
   document.body.appendChild(fab);
 
-  // Cửa sổ Bảng Nháp thả nổi
+  // Cửa sổ Bảng Nháp thả nổi hỗ trợ thu phóng
   const panel = document.createElement('div');
   panel.id = 'floating-scratchpad-panel';
   panel.className = 'scratchpad-panel hidden';
   panel.innerHTML = `
     <div class="sp-header" id="sp-drag-handle">
-      <div style="display:flex; align-items:center; gap:8px;">
+      <div style="display:flex; align-items:center; gap:7px; min-width:0;">
         <span class="clay-icon clay-xs clay-sch obj-2-0" aria-hidden="true"></span>
-        <strong>Bảng Nháp Đặt Tính (Vẽ tay / Chuột / Bút)</strong>
+        <strong style="white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">Bảng Nháp</strong>
       </div>
-      <button type="button" class="sp-close-btn" id="sp-close" title="Thu gọn bảng nháp">✕</button>
+      <div class="sp-size-controls">
+        <button type="button" class="sp-size-btn" id="sp-zoom-out" title="Thu nhỏ bảng nháp">−</button>
+        <button type="button" class="sp-size-btn" data-sp-preset="sm" title="Cỡ nhỏ">Nhỏ</button>
+        <button type="button" class="sp-size-btn active" data-sp-preset="md" title="Cỡ vừa">Vừa</button>
+        <button type="button" class="sp-size-btn" data-sp-preset="lg" title="Cỡ to">To</button>
+        <button type="button" class="sp-size-btn" id="sp-zoom-in" title="Phóng to bảng nháp">+</button>
+        <button type="button" class="sp-close-btn" id="sp-close" title="Thu gọn bảng nháp">✕</button>
+      </div>
     </div>
 
     <div class="sp-toolbar">
@@ -51,9 +58,12 @@ export function ensureFloatingScratchpad() {
     </div>
 
     <div class="sp-canvas-wrap">
-      <canvas id="sp-canvas" width="520" height="320"></canvas>
+      <canvas id="sp-canvas" width="720" height="440"></canvas>
     </div>
-    <div class="sp-foot-hint">💡 Dùng ngón tay, chuột hoặc bút cảm ứng đặt phép tính cột dọc / gạch đếm hình thoải mái nhé!</div>
+    <div class="sp-foot-row">
+      <span class="sp-foot-hint">💡 Dùng tay/bút đặt tính • Kéo góc ↘ hoặc bấm Nhỏ/Vừa/To để thu phóng</span>
+      <button type="button" class="sp-resize-handle" id="sp-resize-handle" title="Kéo để phóng to / thu nhỏ bảng nháp" aria-label="Kéo để thay đổi kích thước bảng nháp">↘</button>
+    </div>
   `;
   document.body.appendChild(panel);
 
@@ -62,6 +72,24 @@ export function ensureFloatingScratchpad() {
   let penColor = '#1D4ED8';
   let isEraser = false;
   let drawing = false;
+  let currentWidth = Math.min(440, window.innerWidth - 24);
+
+  function applyPanelWidth(targetW, presetKey = null) {
+    const maxW = Math.min(780, window.innerWidth - 16);
+    const minW = Math.min(280, maxW);
+    currentWidth = Math.max(minW, Math.min(maxW, Math.round(targetW)));
+    panel.style.width = `${currentWidth}px`;
+
+    // Giữ bảng nháp không bị tràn ra ngoài cạnh phải màn hình khi phóng to
+    const rect = panel.getBoundingClientRect();
+    if (panel.style.left && rect.right > window.innerWidth - 8) {
+      panel.style.left = `${Math.max(8, window.innerWidth - currentWidth - 8)}px`;
+    }
+
+    panel.querySelectorAll('[data-sp-preset]').forEach(b => {
+      b.classList.toggle('active', Boolean(presetKey && b.dataset.spPreset === presetKey));
+    });
+  }
 
   function drawGridBg() {
     ctx.clearRect(0, 0, canvas.width, canvas.height);
@@ -69,13 +97,13 @@ export function ensureFloatingScratchpad() {
     ctx.fillRect(0, 0, canvas.width, canvas.height);
     ctx.strokeStyle = '#E2E8F0';
     ctx.lineWidth = 1;
-    for (let x = 26; x < canvas.width; x += 26) {
+    for (let x = 32; x < canvas.width; x += 32) {
       ctx.beginPath();
       ctx.moveTo(x, 0);
       ctx.lineTo(x, canvas.height);
       ctx.stroke();
     }
-    for (let y = 26; y < canvas.height; y += 26) {
+    for (let y = 32; y < canvas.height; y += 32) {
       ctx.beginPath();
       ctx.moveTo(0, y);
       ctx.lineTo(canvas.width, y);
@@ -92,6 +120,7 @@ export function ensureFloatingScratchpad() {
 
   drawGridBg();
   pushHistory();
+  applyPanelWidth(currentWidth, 'md');
 
   function getPos(e) {
     const rect = canvas.getBoundingClientRect();
@@ -109,7 +138,7 @@ export function ensureFloatingScratchpad() {
     ctx.beginPath();
     ctx.moveTo(pos.x, pos.y);
     ctx.strokeStyle = isEraser ? '#FFFDF7' : penColor;
-    ctx.lineWidth = isEraser ? 20 : 3.5;
+    ctx.lineWidth = isEraser ? 26 : 4.5;
     ctx.lineCap = 'round';
     ctx.lineJoin = 'round';
   });
@@ -130,11 +159,11 @@ export function ensureFloatingScratchpad() {
   canvas.addEventListener('pointerup', stopDraw);
   canvas.addEventListener('pointercancel', stopDraw);
 
-  // Kéo thả vị trí cửa sổ Bảng Nháp trên desktop
+  // Kéo thả vị trí cửa sổ Bảng Nháp
   const handle = panel.querySelector('#sp-drag-handle');
   let draggingPanel = false, offsetX = 0, offsetY = 0;
   handle.addEventListener('pointerdown', e => {
-    if (e.target.closest('#sp-close')) return;
+    if (e.target.closest('button')) return;
     draggingPanel = true;
     const rect = panel.getBoundingClientRect();
     offsetX = e.clientX - rect.left;
@@ -152,11 +181,49 @@ export function ensureFloatingScratchpad() {
   });
   handle.addEventListener('pointerup', () => { draggingPanel = false; });
 
-  // Events
+  // Kéo góc dưới bên phải để phóng to / thu nhỏ tự do (tay, chuột, Apple Pencil)
+  const resizeHandle = panel.querySelector('#sp-resize-handle');
+  let resizing = false, startX = 0, startW = 0;
+  resizeHandle.addEventListener('pointerdown', e => {
+    e.preventDefault();
+    e.stopPropagation();
+    resizing = true;
+    startX = e.clientX;
+    startW = panel.getBoundingClientRect().width;
+    resizeHandle.setPointerCapture(e.pointerId);
+  });
+  resizeHandle.addEventListener('pointermove', e => {
+    if (!resizing) return;
+    e.preventDefault();
+    applyPanelWidth(startW + (e.clientX - startX), null);
+  });
+  resizeHandle.addEventListener('pointerup', () => { resizing = false; });
+  resizeHandle.addEventListener('pointercancel', () => { resizing = false; });
+
+  // Nút cỡ nhanh Nhỏ / Vừa / To & − / +
+  panel.querySelectorAll('[data-sp-preset]').forEach(btn => {
+    btn.onclick = () => {
+      sound.playClick();
+      const key = btn.dataset.spPreset;
+      const w = key === 'sm' ? 310 : key === 'lg' ? Math.min(720, window.innerWidth - 20) : Math.min(440, window.innerWidth - 24);
+      applyPanelWidth(w, key);
+    };
+  });
+  panel.querySelector('#sp-zoom-out').onclick = () => {
+    sound.playClick();
+    applyPanelWidth(currentWidth - 70, null);
+  };
+  panel.querySelector('#sp-zoom-in').onclick = () => {
+    sound.playClick();
+    applyPanelWidth(currentWidth + 70, null);
+  };
+
+  // Events chính
   fab.onclick = () => {
     sound.playClick();
     scratchOpen = !scratchOpen;
     panel.classList.toggle('hidden', !scratchOpen);
+    if (scratchOpen) applyPanelWidth(currentWidth, null);
   };
   panel.querySelector('#sp-close').onclick = () => {
     sound.playClick();

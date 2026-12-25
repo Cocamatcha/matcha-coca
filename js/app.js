@@ -17,6 +17,7 @@ import { renderGrade2Hk1Hub } from './grade2Hk1Hub.js';
 import { setScratchpadVisible } from './scratchpad.js';
 import { initChristmasTheme, renderXmasHomeStripHtml, bindXmasHomeStrip } from './christmasTheme.js';
 import { initCloudSync, pullFromCloud } from './cloudSync.js';
+import { initZoomControl } from './zoomControl.js';
 import { mountPreprimaryBookHub } from './preprimaryBooks.js';
 import { mountKnttSection, renderKnttLessonPlayer } from './knttHub.js';
 import {
@@ -1048,7 +1049,8 @@ if (logoutBtn) {
     if (confirm('Bạn muốn đăng xuất khỏi tài khoản hiện tại?')) {
       sound.playClick();
       logout();
-      initChristmasTheme();
+      initZoomControl();
+initChristmasTheme();
 startAppWithAuth();
     }
   };
@@ -1112,6 +1114,7 @@ function startAppWithAuth() {
   }
 }
 
+initZoomControl();
 initChristmasTheme();
 startAppWithAuth();
 initCloudSync({
