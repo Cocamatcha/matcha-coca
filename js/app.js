@@ -16,8 +16,9 @@ import { renderExamArena } from './examArena/arenaHub.js';
 import { renderGrade2Hk1Hub } from './grade2Hk1Hub.js';
 import { setScratchpadVisible } from './scratchpad.js';
 import { initChristmasTheme, renderXmasHomeStripHtml, bindXmasHomeStrip } from './christmasTheme.js';
-import { initCloudSync, pullFromCloud } from './cloudSync.js';
+import { initCloudSync, pullFromCloud, pushToCloudNow, switchExtrasNamespace } from './cloudSync.js';
 import { initZoomControl } from './zoomControl.js';
+import { renderBalanceThinkingGame, renderSequenceThinkingGame } from './thinkingGames.js';
 import { mountPreprimaryBookHub } from './preprimaryBooks.js';
 import { mountKnttSection, renderKnttLessonPlayer } from './knttHub.js';
 import {
@@ -39,11 +40,14 @@ import {
   feedActivePet,
   claimDailyQuest,
   STICKER_CATALOG,
+  getStickerCost,
+  buySticker,
   getUnlockedStickers,
   getMasteredIds,
   getProfiles,
   getActiveProfileId,
-  switchProfile
+  switchProfile,
+  ensureCustomChildProfile
 } from './storage.js';
 
 const mainEl = document.getElementById('main-content');
@@ -71,13 +75,47 @@ function refreshHeader() {
   const activeId = getActiveProfileId();
   const profiles = getProfiles();
   headerStarsEl.textContent = state.totalStars;
-  document.querySelectorAll('.prof-chip').forEach(btn => {
-    const pid = btn.dataset.profId;
-    btn.classList.toggle('active', pid === activeId);
-    const pObj = profiles.find(p => p.id === pid);
-    const imgEl = btn.querySelector('.prof-chip-img');
-    if (imgEl && pObj && pObj.avatarImg) imgEl.src = pObj.avatarImg;
-  });
+
+  const switcherBar = document.getElementById('profile-switcher-bar');
+  if (switcherBar) {
+    switcherBar.innerHTML = profiles.map(p => `
+      <button class="prof-chip ${p.id === activeId ? 'active' : ''}" data-prof-id="${p.id}" title="Chuyển sang ${p.name} (${p.age} tuổi)">
+        <img src="${p.avatarImg}" alt="${p.name}" class="prof-chip-img" />
+        <span>${p.name.replace(/^Bé\s+/i, '').trim()} (${p.age}t)</span>
+      </button>
+    `).join('') + (profiles.length <= 1 ? `
+      <button class="prof-chip" id="btn-switch-or-create-kid" title="Đăng nhập hoặc tạo tài khoản bé mới">
+        <span>✨ Tạo / Đổi bé</span>
+      </button>
+    ` : '');
+
+    switcherBar.querySelectorAll('.prof-chip[data-prof-id]').forEach(btn => {
+      btn.onclick = () => {
+        const targetId = btn.dataset.profId;
+        if (!targetId) return;
+        sound.playClick();
+        closeMegaMenu();
+        const picked = getProfiles().find(p => p.id === targetId);
+        if (picked) {
+          switchProfile(picked.id);
+          if (picked.defaultGrade) selectedPrimaryGrade = picked.defaultGrade;
+          refreshHeader();
+          renderHome();
+        }
+      };
+    });
+
+    const createBtn = switcherBar.querySelector('#btn-switch-or-create-kid');
+    if (createBtn) {
+      createBtn.onclick = () => {
+        sound.playClick();
+        closeMegaMenu();
+        logout();
+        startAppWithAuth();
+      };
+    }
+  }
+
   const topImg = document.getElementById('topbar-child-img');
   const topName = document.getElementById('topbar-child-name');
   if (topImg && state.profile) {
@@ -114,7 +152,8 @@ function renderHome() {
   currentView = { name: 'home' };
   const state = loadState();
   const completedCount = Object.keys(state.completedLessons).length;
-  const unlockedStickers = getUnlockedStickers(state.totalStars).length;
+  const unlockedStickers = getUnlockedStickers(state).length;
+  const coins = Number(state.coins || 0);
   const pet = getPetStatus(state.profile.petId, state);
   const petProgress = pet.next
     ? Math.min(100, Math.round(((pet.xp - pet.current.minXp) / (pet.next.minXp - pet.current.minXp)) * 100))
@@ -143,8 +182,8 @@ function renderHome() {
             <span>Ngôi sao</span>
           </div>
           <div class="mini-stat">
-            <strong>📘 ${completedCount}</strong>
-            <span>Bài đã xong</span>
+            <strong>🪙 ${coins}</strong>
+            <span>Xu đổi quà</span>
           </div>
           <div class="mini-stat">
             <strong>🎁 ${unlockedStickers}/${STICKER_CATALOG.length}</strong>
@@ -156,7 +195,7 @@ function renderHome() {
       <section class="bento-pet-island" id="card-pet-island">
         <div class="bento-pet-top">
           <button class="pet-avatar-btn" id="btn-pet-play" title="Chạm để vuốt ve bạn thú cưng!" style="padding:0; overflow:hidden;">
-            <span class="clay-icon ${pet.species.claySheet || 'clay-pets'} ${pet.current.clayPos || 'obj-0-0'}" style="width:100%; height:100%; border-radius:20px; box-shadow:none;"></span>
+            <span class="clay-icon ${pet.species.claySheet || 'clay-pets'} ${pet.current.clayPos || 'obj-0-0'}" style="width:68px; height:68px; display:block; border-radius:20px; box-shadow:none;"></span>
           </button>
           <div style="flex:1; min-width:0;">
             <div style="display:flex; align-items:center; gap:6px; flex-wrap:wrap; margin-bottom:4px;">
@@ -460,8 +499,11 @@ function renderCategoryLevel(levelData) {
   ` : '';
 
   mainEl.innerHTML = `
-    <div class="view-header">
+    <div class="view-header" style="justify-content:space-between; flex-wrap:wrap; gap:8px;">
       <button class="btn-icon-back" id="btn-home">← Chọn lại độ tuổi</button>
+      <button class="btn-secondary" id="btn-level-view-mode" style="padding:7px 14px; font-size:0.86rem;">
+        ${useAdventureMap ? '📋 Chuyển sang Dạng Lưới' : '🗺️ Chuyển sang Bản đồ khám phá'}
+      </button>
     </div>
 
     <div class="level-banner" style="background:${levelData.bgGradient}; justify-content:space-between; flex-wrap:wrap;">
@@ -473,6 +515,17 @@ function renderCategoryLevel(levelData) {
         </div>
       </div>
       <button class="btn-primary en-touch-btn" id="btn-gen-cat-practice">⚡ Luyện tập vô hạn (10 câu mới)</button>
+    </div>
+
+    <div class="thinking-lab-bar">
+      <div class="tlb-info">
+        <strong>🧠 Phòng Luyện Tư Duy Sâu (Thưởng +15 🪙 Xu &amp; +5 ⚡)</strong>
+        <small>Thử thách logic đòi hỏi bé quan sát, so sánh và suy luận nhiều bước</small>
+      </div>
+      <div class="tlb-actions">
+        <button class="btn-primary" id="btn-play-balance" style="padding:9px 14px; font-size:0.86rem;">⚖️ Cân Thăng Bằng 3D</button>
+        <button class="btn-secondary" id="btn-play-sequence" style="padding:9px 14px; font-size:0.86rem;">🧩 Sắp Xếp Thứ Tự Logic</button>
+      </div>
     </div>
 
     ${workbookSectionHtml}
@@ -491,28 +544,70 @@ function renderCategoryLevel(levelData) {
           ${cat.badge ? `<span class="custom-badge">✨ ${cat.badge}</span>` : ''}
         </div>
 
-        <div class="lesson-list">
-          ${cat.lessons.map(lesson => {
-            const totalQ = lesson.totalItems || (lesson.questions || lesson.items || lesson.pairs || []).length;
-            const masteredQ = totalQ > 0 ? getMasteredIds(lesson.id).size : 0;
-            const isDone = Boolean(state.completedLessons[lesson.id]) || (totalQ > 0 && masteredQ >= totalQ);
-            return `
-              <button class="lesson-card ${isDone ? 'done' : ''}" data-cat="${cat.id}" data-lesson="${lesson.id}">
-                <div class="lesson-card-head">
-                  <span class="lesson-icon">${renderClayVisual(lesson.icon, 'sm')}</span>
-                  <span class="lesson-stars">${renderStarsBadge(lesson.id, state.completedLessons)}</span>
+        ${useAdventureMap ? `
+          <div class="adventure-map">
+            ${cat.lessons.map((lesson, idx) => {
+              const totalQ = lesson.totalItems || (lesson.questions || lesson.items || lesson.pairs || []).length;
+              const masteredQ = totalQ > 0 ? getMasteredIds(lesson.id).size : 0;
+              const isDone = Boolean(state.completedLessons[lesson.id]) || (totalQ > 0 && masteredQ >= totalQ);
+              const posPattern = ['pos-left', 'pos-center', 'pos-right', 'pos-center'];
+              const posCls = posPattern[idx % posPattern.length];
+              return `
+                <div class="adv-row ${posCls}">
+                  <button class="adv-node lesson-card ${isDone ? 'done' : ''}" data-cat="${cat.id}" data-lesson="${lesson.id}">
+                    <span class="adv-step-num">${isDone ? '✓ Đã chinh phục' : `Bài ${idx + 1}`}</span>
+                    <span class="lesson-icon">${renderClayVisual(lesson.icon, 'sm')}</span>
+                    <div class="adv-node-info">
+                      <div class="adv-node-title">${lesson.title}</div>
+                      <div class="adv-node-sub">${getLessonTypeLabel(lesson.type)}${totalQ > 0 ? ` • Đã thuộc ${masteredQ}/${totalQ}` : ''}</div>
+                    </div>
+                  </button>
                 </div>
-                <div class="lesson-name">${lesson.title}</div>
-                <div class="lesson-type-tag">${getLessonTypeLabel(lesson.type)}${totalQ > 0 ? ` • Đã thuộc ${masteredQ}/${totalQ}` : ''}</div>
-              </button>
-            `;
-          }).join('')}
-        </div>
+              `;
+            }).join('')}
+          </div>
+        ` : `
+          <div class="lesson-list">
+            ${cat.lessons.map(lesson => {
+              const totalQ = lesson.totalItems || (lesson.questions || lesson.items || lesson.pairs || []).length;
+              const masteredQ = totalQ > 0 ? getMasteredIds(lesson.id).size : 0;
+              const isDone = Boolean(state.completedLessons[lesson.id]) || (totalQ > 0 && masteredQ >= totalQ);
+              return `
+                <button class="lesson-card ${isDone ? 'done' : ''}" data-cat="${cat.id}" data-lesson="${lesson.id}">
+                  <div class="lesson-card-head">
+                    <span class="lesson-icon">${renderClayVisual(lesson.icon, 'sm')}</span>
+                    <span class="lesson-stars">${renderStarsBadge(lesson.id, state.completedLessons)}</span>
+                  </div>
+                  <div class="lesson-name">${lesson.title}</div>
+                  <div class="lesson-type-tag">${getLessonTypeLabel(lesson.type)}${totalQ > 0 ? ` • Đã thuộc ${masteredQ}/${totalQ}` : ''}</div>
+                </button>
+              `;
+            }).join('')}
+          </div>
+        `}
       </section>
     `).join('')}
   `;
 
   mainEl.querySelector('#btn-home').onclick = () => { sound.playClick(); renderHome(); };
+  const levelViewBtn = mainEl.querySelector('#btn-level-view-mode');
+  if (levelViewBtn) {
+    levelViewBtn.onclick = () => {
+      sound.playClick();
+      useAdventureMap = !useAdventureMap;
+      renderCategoryLevel(levelData);
+    };
+  }
+  const balBtn = mainEl.querySelector('#btn-play-balance');
+  if (balBtn) balBtn.onclick = () => {
+    sound.playClick();
+    renderBalanceThinkingGame(mainEl, levelData.id, { onBack: () => renderCategoryLevel(levelData), onReward: refreshHeader });
+  };
+  const seqBtn = mainEl.querySelector('#btn-play-sequence');
+  if (seqBtn) seqBtn.onclick = () => {
+    sound.playClick();
+    renderSequenceThinkingGame(mainEl, levelData.id, { onBack: () => renderCategoryLevel(levelData), onReward: refreshHeader });
+  };
   const ppBookHost = mainEl.querySelector('#preprimary-books-host');
   if (ppBookHost) {
     mountPreprimaryBookHub(ppBookHost, {
@@ -568,8 +663,11 @@ function renderPrimaryLevel() {
   const gradeObj = primaryData.grades.find(g => g.grade === selectedPrimaryGrade) || primaryData.grades[0];
 
   mainEl.innerHTML = `
-    <div class="view-header">
+    <div class="view-header" style="justify-content:space-between; flex-wrap:wrap; gap:8px;">
       <button class="btn-icon-back" id="btn-home">← Chọn lại độ tuổi</button>
+      <button class="btn-secondary" id="btn-primary-view-mode" style="padding:7px 14px; font-size:0.86rem;">
+        ${useAdventureMap ? '📋 Chuyển sang Dạng Lưới' : '🗺️ Chuyển sang Bản đồ khám phá'}
+      </button>
     </div>
 
     <div class="level-banner" style="background:${primaryData.bgGradient}">
@@ -596,7 +694,7 @@ function renderPrimaryLevel() {
           <div>
             <div class="hk1-promo-badge">🔥 LỊCH THI HK1 LỚP 2: TIẾNG ANH 28/12 • TOÁN &amp; TIẾNG VIỆT 06/01/2027</div>
             <h3>Trung tâm Ôn thi HK1 Lớp 2 (Toán • Tiếng Việt • Tiếng Anh)</h3>
-            <p>6 Đề Toán bấm giờ 40 phút + Tự luận • 6 Đề Tiếng Việt đọc hiểu &amp; văn mẫu • Đề cương Tiếng Anh Unit 1–8!</p>
+            <p>15 Đề Toán chuẩn phiếu thi giấy + 30 câu Bù lỗ hổng • 6 Đề Tiếng Việt • Đề cương Tiếng Anh Full Part A–B–C!</p>
           </div>
         </div>
         <button class="btn-primary en-touch-btn" id="btn-open-g2-hk1">Vào Ôn thi HK1 ngay →</button>
@@ -604,6 +702,17 @@ function renderPrimaryLevel() {
     ` : ''}
 
     ${selectedPrimaryGrade === 1 || selectedPrimaryGrade === 2 ? '<div id="kntt-primary-host"></div>' : ''}
+
+    <div class="thinking-lab-bar" style="margin-bottom:16px;">
+      <div class="tlb-info">
+        <strong>🧠 Phòng Luyện Tư Duy Toán Học (Thưởng +15 🪙 Xu &amp; +5 ⚡)</strong>
+        <small>Cân bằng biểu thức &amp; Sắp xếp logic tăng dần giúp bé tư duy nhanh hơn</small>
+      </div>
+      <div class="tlb-actions">
+        <button class="btn-primary" id="btn-pri-balance" style="padding:9px 14px; font-size:0.86rem;">⚖️ Cân Thăng Bằng 3D</button>
+        <button class="btn-secondary" id="btn-pri-sequence" style="padding:9px 14px; font-size:0.86rem;">🧩 Sắp Xếp Logic</button>
+      </div>
+    </div>
 
     <section class="category-block">
       <div class="category-head">
@@ -617,27 +726,63 @@ function renderPrimaryLevel() {
         <button class="btn-primary en-touch-btn" id="btn-gen-primary-math">⚡ Luyện Toán ${gradeObj.title} vô hạn (10 câu)</button>
       </div>
 
-      <div class="lesson-list">
-        ${gradeObj.lessons.map(lesson => {
-          const totalQ = (lesson.questions || []).length;
-          const masteredQ = getMasteredIds(lesson.id).size;
-          const isDone = Boolean(state.completedLessons[lesson.id]) || (totalQ > 0 && masteredQ >= totalQ);
-          return `
-            <button class="lesson-card ${isDone ? 'done' : ''}" data-lesson="${lesson.id}">
-              <div class="lesson-card-head">
-                <span class="lesson-icon">${renderClayVisual(lesson.icon, 'sm')}</span>
-                <span class="lesson-stars">${renderStarsBadge(lesson.id, state.completedLessons)}</span>
+      ${useAdventureMap ? `
+        <div class="adventure-map">
+          ${gradeObj.lessons.map((lesson, idx) => {
+            const totalQ = (lesson.questions || []).length;
+            const masteredQ = getMasteredIds(lesson.id).size;
+            const isDone = Boolean(state.completedLessons[lesson.id]) || (totalQ > 0 && masteredQ >= totalQ);
+            const posPattern = ['pos-left', 'pos-center', 'pos-right', 'pos-center'];
+            const posCls = posPattern[idx % posPattern.length];
+            return `
+              <div class="adv-row ${posCls}">
+                <button class="adv-node lesson-card ${isDone ? 'done' : ''}" data-lesson="${lesson.id}">
+                  <span class="adv-step-num">${isDone ? '✓ Đã xong' : `Chặng ${idx + 1}`}</span>
+                  <span class="lesson-icon">${renderClayVisual(lesson.icon, 'sm')}</span>
+                  <div class="adv-node-info">
+                    <div class="adv-node-title">${lesson.title}</div>
+                    <div class="adv-node-sub">${lesson.subject} • Đã thuộc ${masteredQ}/${totalQ} câu</div>
+                  </div>
+                </button>
               </div>
-              <div class="lesson-name">${lesson.title}</div>
-              <div class="lesson-type-tag">${lesson.subject} • Đã thuộc ${masteredQ}/${totalQ} câu</div>
-            </button>
-          `;
-        }).join('')}
-      </div>
+            `;
+          }).join('')}
+        </div>
+      ` : `
+        <div class="lesson-list">
+          ${gradeObj.lessons.map(lesson => {
+            const totalQ = (lesson.questions || []).length;
+            const masteredQ = getMasteredIds(lesson.id).size;
+            const isDone = Boolean(state.completedLessons[lesson.id]) || (totalQ > 0 && masteredQ >= totalQ);
+            return `
+              <button class="lesson-card ${isDone ? 'done' : ''}" data-lesson="${lesson.id}">
+                <div class="lesson-card-head">
+                  <span class="lesson-icon">${renderClayVisual(lesson.icon, 'sm')}</span>
+                  <span class="lesson-stars">${renderStarsBadge(lesson.id, state.completedLessons)}</span>
+                </div>
+                <div class="lesson-name">${lesson.title}</div>
+                <div class="lesson-type-tag">${lesson.subject} • Đã thuộc ${masteredQ}/${totalQ} câu</div>
+              </button>
+            `;
+          }).join('')}
+        </div>
+      `}
     </section>
   `;
 
   mainEl.querySelector('#btn-home').onclick = () => { sound.playClick(); renderHome(); };
+  const priViewBtn = mainEl.querySelector('#btn-primary-view-mode');
+  if (priViewBtn) priViewBtn.onclick = () => { sound.playClick(); useAdventureMap = !useAdventureMap; renderPrimaryLevel(); };
+  const priBalBtn = mainEl.querySelector('#btn-pri-balance');
+  if (priBalBtn) priBalBtn.onclick = () => {
+    sound.playClick();
+    renderBalanceThinkingGame(mainEl, 'primary', { onBack: renderPrimaryLevel, onReward: refreshHeader });
+  };
+  const priSeqBtn = mainEl.querySelector('#btn-pri-sequence');
+  if (priSeqBtn) priSeqBtn.onclick = () => {
+    sound.playClick();
+    renderSequenceThinkingGame(mainEl, 'primary', { onBack: renderPrimaryLevel, onReward: refreshHeader });
+  };
   const ppBookHost = mainEl.querySelector('#preprimary-books-host');
   if (ppBookHost) {
     mountPreprimaryBookHub(ppBookHost, {
@@ -757,15 +902,15 @@ function renderStickers() {
   const completedCount = Object.keys(state.completedLessons).length;
   const pet = getPetStatus(state.profile.petId, state);
   const energy = Number(state.petEnergy || 0);
-  const unlockedList = getUnlockedStickers(state.totalStars);
-  const nextSticker = STICKER_CATALOG.find(s => state.totalStars < s.requiredStars) || null;
+  const coins = Number(state.coins || 0);
+  const unlockedList = getUnlockedStickers(state);
+  const unlockedSet = new Set(unlockedList.map(s => s.id));
   const filteredStickers = STICKER_CATALOG.filter(st => {
     if (activeStickerFilter === 'animal') return st.collection === 'animal';
     if (activeStickerFilter === 'xmas') return st.collection === 'xmas';
     if (activeStickerFilter === 'brawl') return !st.collection;
-    if (activeStickerFilter === 'unlocked') return state.totalStars >= st.requiredStars;
-    if (activeStickerFilter === 'locked') return state.totalStars < st.requiredStars;
-    if (activeStickerFilter === 'legend') return ['Thần thoại', 'Huyền thoại', 'Siêu huyền thoại'].includes(st.rarity);
+    if (activeStickerFilter === 'unlocked') return unlockedSet.has(st.id);
+    if (activeStickerFilter === 'locked') return !unlockedSet.has(st.id);
     return true;
   });
   const animalCount = STICKER_CATALOG.filter(s => s.collection === 'animal').length;
@@ -832,24 +977,24 @@ function renderStickers() {
     <section class="category-block">
       <div style="display:flex; justify-content:space-between; align-items:flex-start; flex-wrap:wrap; gap:12px; margin-bottom:12px;">
         <div>
-          <h3 style="font-weight:900;">🎁 Bộ sưu tập ${STICKER_CATALOG.length} Sticker (${unlockedList.length}/${STICKER_CATALOG.length} • ⭐ ${state.totalStars})</h3>
-          <p class="category-desc">Gồm <strong>${animalCount} Động Vật 3D</strong> • <strong>${xmasCount} Giáng Sinh Noel</strong> • <strong>${brawlCount} Brawl Stars</strong>. Tích đủ mốc sao từ 0⭐ → 120⭐ để tự động mở khóa!</p>
+          <h3 style="font-weight:900;">🎁 Cửa Hàng Đổi ${STICKER_CATALOG.length} Sticker (${unlockedList.length}/${STICKER_CATALOG.length} đã sở hữu)</h3>
+          <p class="category-desc">Bé tự chọn Sticker mình thích để <strong>đổi bằng Xu thưởng (🪙)</strong>! Đúng 1 câu = <strong>+2 🪙</strong> • Xong 1 bài = <strong>+10 🪙</strong> • Nhiệm vụ ngày = <strong>+5 đến +12 🪙</strong> • Trò chơi Tư duy = <strong>+15 🪙</strong>.</p>
         </div>
-        ${nextSticker ? `
-          <div class="next-sticker-pill">
-            🎯 Mục tiêu kế tiếp: <strong>${nextSticker.name}</strong> (${nextSticker.rarity}) — Còn thiếu <strong>${nextSticker.requiredStars - state.totalStars} ⭐</strong>
-          </div>
-        ` : `<div class="next-sticker-pill" style="background:#DCFCE7; color:#15803D;">👑 Đã mở khóa trọn bộ ${STICKER_CATALOG.length}/${STICKER_CATALOG.length} Sticker!</div>`}
+        <div class="next-sticker-pill" style="background:#FEF3C7; border-color:#F59E0B; color:#B45309; font-size:1rem;">
+          🪙 Kho Xu của bé: <strong>${coins} Xu</strong>
+        </div>
       </div>
 
+      <div id="sticker-shop-msg" class="pet-garden-toast hidden"></div>
+
       <div class="sticker-rule-tiers">
-        <span style="border-color:#38BDF8; color:#0284C7;">Khởi đầu: 0⭐</span>
-        <span style="border-color:#22C55E; color:#15803D;">Hiếm: 1–5⭐</span>
-        <span style="border-color:#3B82F6; color:#1D4ED8;">Siêu hiếm: 6–11⭐</span>
-        <span style="border-color:#A855F7; color:#7E22CE;">Quý hiếm: 12–21⭐</span>
-        <span style="border-color:#EF4444; color:#B91C1C;">Thần thoại: 22–38⭐</span>
-        <span style="border-color:#F59E0B; color:#B45309;">Huyền thoại: 39–66⭐</span>
-        <span style="border-color:#F97316; color:#C2410C;">Siêu HT: 64–120⭐</span>
+        <span style="border-color:#38BDF8; color:#0284C7;">Khởi đầu: Miễn phí</span>
+        <span style="border-color:#22C55E; color:#15803D;">Hiếm: 15 🪙</span>
+        <span style="border-color:#3B82F6; color:#1D4ED8;">Siêu hiếm: 30 🪙</span>
+        <span style="border-color:#A855F7; color:#7E22CE;">Quý hiếm: 50 🪙</span>
+        <span style="border-color:#EF4444; color:#B91C1C;">Thần thoại: 80 🪙</span>
+        <span style="border-color:#F59E0B; color:#B45309;">Huyền thoại: 120 🪙</span>
+        <span style="border-color:#F97316; color:#C2410C;">Siêu HT: 180 🪙</span>
       </div>
 
       <div class="en-mode-tabs" style="margin:12px 0 14px;">
@@ -857,14 +1002,15 @@ function renderStickers() {
         <button class="en-mode-tab ${activeStickerFilter === 'xmas' ? 'active' : ''}" data-sf="xmas">🎄 Giáng Sinh (${xmasCount})</button>
         <button class="en-mode-tab ${activeStickerFilter === 'animal' ? 'active' : ''}" data-sf="animal">🐾 Động vật (${animalCount})</button>
         <button class="en-mode-tab ${activeStickerFilter === 'brawl' ? 'active' : ''}" data-sf="brawl">⭐ Brawl Stars (${brawlCount})</button>
-        <button class="en-mode-tab ${activeStickerFilter === 'unlocked' ? 'active' : ''}" data-sf="unlocked">✅ Đã mở (${unlockedList.length})</button>
-        <button class="en-mode-tab ${activeStickerFilter === 'locked' ? 'active' : ''}" data-sf="locked">🔒 Chưa mở (${STICKER_CATALOG.length - unlockedList.length})</button>
+        <button class="en-mode-tab ${activeStickerFilter === 'unlocked' ? 'active' : ''}" data-sf="unlocked">✅ Đã đổi (${unlockedList.length})</button>
+        <button class="en-mode-tab ${activeStickerFilter === 'locked' ? 'active' : ''}" data-sf="locked">🛒 Chưa đổi (${STICKER_CATALOG.length - unlockedList.length})</button>
       </div>
 
       <div class="sticker-grid">
         ${filteredStickers.map(st => {
-          const isUnlocked = state.totalStars >= st.requiredStars;
-          const missing = Math.max(0, st.requiredStars - state.totalStars);
+          const isUnlocked = unlockedSet.has(st.id);
+          const cost = getStickerCost(st);
+          const canBuy = !isUnlocked && coins >= cost;
           const visualHtml = st.img
             ? `<img src="${st.img}" alt="${st.name}" class="brawl-sticker-img" style="object-fit:cover; padding:2px;" />`
             : st.sheet
@@ -875,7 +1021,11 @@ function renderStickers() {
               ${visualHtml}
               <span class="rarity-pill" style="background:${st.rarityColor || '#38BDF8'};">${st.rarity || 'Hiếm'}</span>
               <div class="sticker-name">${st.name}</div>
-              <div class="sticker-req">${isUnlocked ? '✅ Đã mở khóa' : `🔒 Mốc ${st.requiredStars} ⭐ (thiếu ${missing} ⭐)`}</div>
+              ${isUnlocked
+                ? `<div class="sticker-req" style="color:#15803D;">✅ Đã sở hữu</div>`
+                : `<button type="button" class="sticker-buy-btn ${canBuy ? 'ready' : ''}" data-buy-st="${st.id}">
+                     ${canBuy ? `🪙 Đổi mở (${cost} Xu)` : `🔒 Cần ${cost} 🪙`}
+                   </button>`}
             </div>
           `;
         }).join('')}
@@ -951,6 +1101,28 @@ function renderStickers() {
       sound.playClick();
       activeStickerFilter = btn.dataset.sf;
       renderStickers();
+    };
+  });
+  mainEl.querySelectorAll('[data-buy-st]').forEach(btn => {
+    btn.onclick = () => {
+      const res = buySticker(btn.dataset.buySt);
+      if (res.ok) {
+        sound.playVictory();
+        refreshHeader();
+        renderStickers();
+        const toast = mainEl.querySelector('#sticker-shop-msg');
+        if (toast) {
+          toast.textContent = res.message;
+          toast.classList.remove('hidden');
+        }
+      } else {
+        sound.playWrong();
+        const toast = mainEl.querySelector('#sticker-shop-msg');
+        if (toast) {
+          toast.textContent = res.message;
+          toast.classList.remove('hidden');
+        }
+      }
     };
   });
 }
@@ -1092,6 +1264,17 @@ if (scrollTopBtn) {
 
 // Khởi chạy cùng màn hình Đăng nhập Tên + Mật khẩu
 function bootSession(session) {
+  if (session && session.syncKey) {
+    switchExtrasNamespace(session.syncKey);
+  }
+  if (session && session.isCustom) {
+    ensureCustomChildProfile({
+      profileId: session.profileId,
+      name: (session.displayName || session.username || 'Bé yêu').split(' (')[0].trim(),
+      age: session.age || 5,
+      avatarImg: session.avatarImg || './images/avatars/dino-mint.png'
+    });
+  }
   if (session && session.profileId) {
     switchProfile(session.profileId);
     const prof = getProfiles().find(p => p.id === session.profileId);
@@ -1109,10 +1292,14 @@ function startAppWithAuth() {
     refreshHeader();
     renderHome();
     renderLoginGate(overlay, {
-      onLoginSuccess: session => {
+      onLoginSuccess: (session, opts = {}) => {
         sound.playCorrect();
         bootSession(session);
-        pullFromCloud({ force: true });
+        if (opts.isNewAccount) {
+          pushToCloudNow();
+        } else {
+          pullFromCloud({ force: true });
+        }
       }
     });
   } else {

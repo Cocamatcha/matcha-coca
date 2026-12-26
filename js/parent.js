@@ -18,7 +18,8 @@ import {
 import { cocaWorkbooks } from './data/cocaWorkbooks.js';
 import { sound } from './audio.js';
 import { isZoomAllowed, setZoomAllowed } from './zoomControl.js';
-import { getAuthAccounts, updateAccountPassword } from './auth.js';
+import { pullFromCloud, pushToCloudNow } from './cloudSync.js';
+import { getAuthAccounts, getAuthSession, isFamilyUsername, updateAccountPassword } from './auth.js';
 
 let unlocked = false;
 
@@ -131,6 +132,7 @@ function renderDashboard(container, { onBack, onStateChange }) {
         <p style="margin-bottom:6px; display:flex; align-items:center; gap:8px;"><span class="clay-icon clay-xs clay-main clay-pos-1-0"></span> Tiền tiểu học: <strong>${countByLevel.preprimary}</strong> bài đã hoàn thành</p>
         <p style="margin-bottom:14px; display:flex; align-items:center; gap:8px;"><span class="clay-icon clay-xs clay-main clay-pos-2-0"></span> Tiểu học: <strong>${countByLevel.primary}</strong> bài đã hoàn thành</p>
         <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <button class="btn-primary" id="btn-sync-cloud-now">☁️ Đồng bộ Cloud ngay</button>
           <button class="btn-secondary" id="btn-export-json">📥 Sao lưu JSON</button>
           <button class="btn-secondary" id="btn-import-json">📤 Khôi phục JSON</button>
           <button class="btn-secondary" id="btn-copy-sync">📋 Copy mã đồng bộ</button>
@@ -231,12 +233,17 @@ function renderDashboard(container, { onBack, onStateChange }) {
     </div>
 
     <div class="parent-card" style="margin-top:16px;">
-      <h3 style="margin-bottom:8px;">🔐 Đổi mật khẩu đăng nhập (Coca • Matcha • Phụ huynh)</h3>
+      <h3 style="margin-bottom:8px;">🔐 Đổi mật khẩu đăng nhập</h3>
       <div style="display:flex; gap:10px; flex-wrap:wrap; align-items:flex-end;">
         <div class="form-group" style="margin:0; min-width:170px;">
           <label>Tài khoản</label>
           <select id="pwd-account" class="form-select">
-            ${getAuthAccounts().map(a => `<option value="${a.username}">${a.username} — ${a.displayName}</option>`).join('')}
+            ${(() => {
+              const cur = getAuthSession();
+              const isFam = !cur || isFamilyUsername(cur.username);
+              const list = getAuthAccounts().filter(a => isFam ? isFamilyUsername(a.username) : a.username.toLowerCase() === String(cur.username).toLowerCase());
+              return list.map(a => `<option value="${a.username}">${a.username} — ${a.displayName}</option>`).join('');
+            })()}
           </select>
         </div>
         <div class="form-group" style="margin:0; flex:1; min-width:170px;">
@@ -336,6 +343,23 @@ function renderDashboard(container, { onBack, onStateChange }) {
     };
   });
 
+  const syncNowBtn = container.querySelector('#btn-sync-cloud-now');
+  if (syncNowBtn) {
+    syncNowBtn.onclick = async () => {
+      syncNowBtn.disabled = true;
+      syncNowBtn.textContent = '⏳ Đang đồng bộ Cloud...';
+      const ok = await pullFromCloud({ force: true });
+      if (ok) await pushToCloudNow();
+      syncNowBtn.disabled = false;
+      syncNowBtn.textContent = ok ? '✅ Đã đồng bộ Cloud!' : '⚠️ Chưa kết nối được Cloud';
+      if (ok) {
+        sound.playCorrect();
+        onStateChange();
+      }
+      setTimeout(() => { syncNowBtn.textContent = '☁️ Đồng bộ Cloud ngay'; }, 2500);
+    };
+  }
+
   container.querySelector('#btn-export-json').onclick = () => {
     const json = exportBackupJson();
     const blob = new Blob([json], { type: 'application/json' });
@@ -420,16 +444,17 @@ function renderDashboard(container, { onBack, onStateChange }) {
     };
   });
 
-  container.querySelector('#btn-change-pwd').onclick = () => {
+  container.querySelector('#btn-change-pwd').onclick = async () => {
     const acc = container.querySelector('#pwd-account').value;
     const newPwd = container.querySelector('#pwd-new-val').value;
     try {
       updateAccountPassword(acc, newPwd);
+      await pushToCloudNow();
       sound.playCorrect();
       container.querySelector('#pwd-new-val').value = '';
       const t = container.querySelector('#pwd-toast');
-      t.textContent = `✓ Đã đổi mật khẩu cho "${acc}"!`;
-      setTimeout(() => (t.textContent = ''), 2500);
+      t.textContent = `✓ Đã đổi mật khẩu & đồng bộ Cloud cho "${acc}"!`;
+      setTimeout(() => (t.textContent = ''), 3000);
     } catch (err) {
       alert(err.message);
     }

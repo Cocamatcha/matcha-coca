@@ -2,6 +2,42 @@
 
 const LEGACY_STORAGE_KEY = 'be_hoc_vui_state_v1';
 const MULTI_STORAGE_KEY = 'matcha_coca_profiles_v2';
+const FAMILY_SYNC_KEY = 'mc_family_matcha_coca_cloud_v2';
+const AUTH_SESSION_STORAGE_KEY = 'matcha_coca_auth_session_v1';
+
+function readRawSession() {
+  try {
+    const raw = localStorage.getItem(AUTH_SESSION_STORAGE_KEY) || sessionStorage.getItem(AUTH_SESSION_STORAGE_KEY);
+    return raw ? JSON.parse(raw) : null;
+  } catch (e) {
+    return null;
+  }
+}
+
+export function isCustomAccountSession() {
+  const s = readRawSession();
+  return Boolean(s && s.syncKey && s.syncKey !== FAMILY_SYNC_KEY);
+}
+
+export function getActiveStorageKey() {
+  const s = readRawSession();
+  if (s && s.syncKey && s.syncKey !== FAMILY_SYNC_KEY) {
+    return `matcha_coca_user_${s.syncKey}_v2`;
+  }
+  return MULTI_STORAGE_KEY;
+}
+
+function buildLevelMetaFromAge(age) {
+  const a = Math.max(3, Math.min(12, Number(age) || 5));
+  if (a <= 4) {
+    return { gradeLabel: `Mầm non (${a} tuổi)`, defaultLevel: 'preschool', defaultGrade: 1, autoRead: true, dailyLimitMinutes: 25 };
+  }
+  if (a === 5) {
+    return { gradeLabel: `Tiền tiểu học (${a} tuổi)`, defaultLevel: 'preprimary', defaultGrade: 1, autoRead: true, dailyLimitMinutes: 30 };
+  }
+  const g = Math.max(1, Math.min(5, a - 5));
+  return { gradeLabel: `Tiểu học • Lớp ${g} (${a} tuổi)`, defaultLevel: 'primary', defaultGrade: g, autoRead: false, dailyLimitMinutes: 40 };
+}
 
 export const AVATAR_GALLERY = [
   { id: 'colt', name: 'Colt', img: './images/brawl-colt.png' },
@@ -292,9 +328,31 @@ export function getPetStatus(petId, stateOrStars) {
   return { species, current, next, xp, stageIndex };
 }
 
+const DEFAULT_PET_XP = {
+  chick: 0, dino: 0, cat: 0, dog: 0, rabbit: 0, tree: 0,
+  panda: 0, fox: 0, unicorn: 0, capybara: 0, penguin: 0, reindeer: 0
+};
+const STARTER_STICKER_IDS = ['bs-shelly', 'ani-panda', 'xmas-santa'];
+
+export function getStickerCost(sticker) {
+  if (!sticker) return 20;
+  if (sticker.requiredStars === 0 || STARTER_STICKER_IDS.includes(sticker.id)) return 0;
+  const byRarity = {
+    'Khởi đầu': 0,
+    'Hiếm': 15,
+    'Siêu hiếm': 30,
+    'Quý hiếm': 50,
+    'Thần thoại': 80,
+    'Huyền thoại': 120,
+    'Siêu huyền thoại': 180
+  };
+  return byRarity[sticker.rarity] !== undefined ? byRarity[sticker.rarity] : 25;
+}
+
 function makeProfileState(overrides = {}) {
   const today = new Date().toISOString().slice(0, 10);
   return {
+    updatedAt: new Date().toISOString(),
     profile: {
       id: overrides.id || 'coca',
       name: overrides.name || 'Bé Coca',
@@ -310,8 +368,10 @@ function makeProfileState(overrides = {}) {
     masteredQuestions: {},
     questionHistory: [],
     totalStars: 0,
+    coins: 20,
+    unlockedStickers: [...STARTER_STICKER_IDS],
     petEnergy: 5,
-    petXp: { chick: 0, dino: 0, cat: 0, dog: 0, rabbit: 0, tree: 0 },
+    petXp: { ...DEFAULT_PET_XP },
     streak: { count: 0, lastActiveDate: null },
     dailyQuests: { date: today, questionsToday: 0, lessonsToday: 0, claimed: [] },
     settings: {
@@ -373,8 +433,13 @@ function normalizeChildState(raw, fallback) {
     questionHistory: Array.isArray(raw && raw.questionHistory) ? raw.questionHistory : [],
     customPreschoolLessons: Array.isArray(raw && raw.customPreschoolLessons) ? raw.customPreschoolLessons : [],
     totalStars: Number((raw && raw.totalStars) || 0),
+    coins: raw && raw.coins !== undefined ? Number(raw.coins) : Math.max(20, Number((raw && raw.totalStars) || 0) * 10),
+    unlockedStickers: Array.isArray(raw && raw.unlockedStickers)
+      ? Array.from(new Set([...STARTER_STICKER_IDS, ...raw.unlockedStickers]))
+      : [...STARTER_STICKER_IDS],
     petEnergy: raw && raw.petEnergy !== undefined ? Number(raw.petEnergy) : 5,
-    petXp: { chick: 0, dino: 0, cat: 0, dog: 0, rabbit: 0, tree: 0, ...((raw && raw.petXp) || {}) },
+    petXp: { ...DEFAULT_PET_XP, ...((raw && raw.petXp) || {}) },
+    updatedAt: (raw && raw.updatedAt) || new Date().toISOString(),
     streak: (raw && raw.streak) ? { count: Number(raw.streak.count || 0), lastActiveDate: raw.streak.lastActiveDate || null } : { count: 0, lastActiveDate: null },
     dailyQuests: (raw && raw.dailyQuests && raw.dailyQuests.date === today)
       ? { date: today, questionsToday: Number(raw.dailyQuests.questionsToday || 0), lessonsToday: Number(raw.dailyQuests.lessonsToday || 0), claimed: Array.isArray(raw.dailyQuests.claimed) ? raw.dailyQuests.claimed : [] }
@@ -391,10 +456,69 @@ function normalizeChildState(raw, fallback) {
   return merged;
 }
 
+function createDefaultStoreForSession() {
+  const s = readRawSession();
+  if (s && s.syncKey && s.syncKey !== FAMILY_SYNC_KEY) {
+    const pid = s.profileId || s.username || 'kid';
+    const age = Number(s.age) || 5;
+    const meta = buildLevelMetaFromAge(age);
+    const displayName = (s.displayName || s.username || 'Bé yêu').split(' (')[0].trim();
+    return {
+      activeProfileId: pid,
+      profiles: {
+        [pid]: makeProfileState({
+          id: pid,
+          name: displayName,
+          age,
+          gradeLabel: meta.gradeLabel,
+          defaultLevel: meta.defaultLevel,
+          defaultGrade: meta.defaultGrade,
+          avatar: '⭐',
+          avatarImg: s.avatarImg || './images/avatars/dino-mint.png',
+          petId: 'chick',
+          dailyLimitMinutes: meta.dailyLimitMinutes,
+          autoRead: meta.autoRead
+        })
+      }
+    };
+  }
+  return createDefaultStore();
+}
+
+export function ensureCustomChildProfile({ profileId, name, age = 5, avatarImg = './images/avatars/dino-mint.png' } = {}) {
+  const store = loadStore();
+  const pid = profileId || store.activeProfileId;
+  const meta = buildLevelMetaFromAge(age);
+  if (!store.profiles[pid]) {
+    store.profiles[pid] = makeProfileState({
+      id: pid,
+      name: name || 'Bé yêu',
+      age: Number(age) || 5,
+      gradeLabel: meta.gradeLabel,
+      defaultLevel: meta.defaultLevel,
+      defaultGrade: meta.defaultGrade,
+      avatar: '⭐',
+      avatarImg,
+      petId: 'chick',
+      dailyLimitMinutes: meta.dailyLimitMinutes,
+      autoRead: meta.autoRead
+    });
+  } else {
+    const p = store.profiles[pid].profile;
+    if (name && (!p.name || p.name === 'Bé yêu')) p.name = name;
+    if (avatarImg && !p.avatarImg) p.avatarImg = avatarImg;
+  }
+  store.activeProfileId = pid;
+  saveStore(store);
+  return store.profiles[pid];
+}
+
 function loadStore() {
-  const defaults = createDefaultStore();
+  const storageKey = getActiveStorageKey();
+  const isCustom = isCustomAccountSession();
+  const defaults = createDefaultStoreForSession();
   try {
-    const rawMulti = localStorage.getItem(MULTI_STORAGE_KEY);
+    const rawMulti = localStorage.getItem(storageKey);
     if (rawMulti) {
       const parsed = JSON.parse(rawMulti);
       const profiles = {};
@@ -402,7 +526,7 @@ function loadStore() {
       ids.forEach(id => {
         profiles[id] = normalizeChildState(parsed.profiles && parsed.profiles[id], defaults.profiles[id]);
       });
-      // Keep any extra custom profiles if present
+      // Keep any extra custom profiles if present in this isolated store
       if (parsed.profiles) {
         Object.keys(parsed.profiles).forEach(id => {
           if (!profiles[id]) {
@@ -410,25 +534,28 @@ function loadStore() {
           }
         });
       }
-      const activeId = profiles[parsed.activeProfileId] ? parsed.activeProfileId : 'coca';
+      const fallbackId = Object.keys(profiles)[0] || 'coca';
+      const activeId = profiles[parsed.activeProfileId] ? parsed.activeProfileId : fallbackId;
       return { activeProfileId: activeId, profiles };
     }
 
-    // Tự động chuyển đổi dữ liệu cũ v1 vào hồ sơ Bé Coca để không mất tiến độ
-    const rawLegacy = localStorage.getItem(LEGACY_STORAGE_KEY);
-    if (rawLegacy) {
-      const legacy = JSON.parse(rawLegacy);
-      defaults.profiles.coca = normalizeChildState({
-        ...legacy,
-        profile: {
-          ...defaults.profiles.coca.profile,
-          ...(legacy.profile || {}),
-          name: legacy.profile && legacy.profile.name && legacy.profile.name !== 'Bé yêu'
-            ? legacy.profile.name
-            : 'Bé Coca'
-        }
-      }, defaults.profiles.coca);
-      saveStore(defaults);
+    // Chỉ chuyển đổi dữ liệu cũ v1 vào hồ sơ Bé Coca (không áp dụng cho tài khoản bé mới)
+    if (!isCustom) {
+      const rawLegacy = localStorage.getItem(LEGACY_STORAGE_KEY);
+      if (rawLegacy) {
+        const legacy = JSON.parse(rawLegacy);
+        defaults.profiles.coca = normalizeChildState({
+          ...legacy,
+          profile: {
+            ...defaults.profiles.coca.profile,
+            ...(legacy.profile || {}),
+            name: legacy.profile && legacy.profile.name && legacy.profile.name !== 'Bé yêu'
+              ? legacy.profile.name
+              : 'Bé Coca'
+          }
+        }, defaults.profiles.coca);
+        saveStore(defaults);
+      }
     }
     return defaults;
   } catch (e) {
@@ -438,7 +565,8 @@ function loadStore() {
 
 function saveStore(store) {
   try {
-    localStorage.setItem(MULTI_STORAGE_KEY, JSON.stringify(store));
+    const storageKey = getActiveStorageKey();
+    localStorage.setItem(storageKey, JSON.stringify(store));
     if (typeof window !== 'undefined' && typeof window.dispatchEvent === 'function') {
       window.dispatchEvent(new CustomEvent('mc-storage-dirty'));
     }
@@ -482,6 +610,7 @@ export function loadState() {
 
 export function saveState(childState) {
   const store = loadStore();
+  childState.updatedAt = new Date().toISOString();
   store.profiles[store.activeProfileId] = childState;
   saveStore(store);
 }
@@ -502,7 +631,7 @@ export function importBackupJson(jsonText) {
   if (!incoming || !incoming.profiles) {
     throw new Error('File sao lưu không hợp lệ.');
   }
-  const defaults = createDefaultStore();
+  const defaults = createDefaultStoreForSession();
   const nextProfiles = {};
   Object.keys(defaults.profiles).forEach(id => {
     nextProfiles[id] = normalizeChildState(incoming.profiles[id], defaults.profiles[id]);
@@ -512,7 +641,8 @@ export function importBackupJson(jsonText) {
       nextProfiles[id] = normalizeChildState(incoming.profiles[id], makeProfileState({ id }));
     }
   });
-  const activeProfileId = nextProfiles[incoming.activeProfileId] ? incoming.activeProfileId : 'coca';
+  const fallbackId = Object.keys(nextProfiles)[0] || 'coca';
+  const activeProfileId = nextProfiles[incoming.activeProfileId] ? incoming.activeProfileId : fallbackId;
   const nextStore = { activeProfileId, profiles: nextProfiles };
   saveStore(nextStore);
   return nextStore;
@@ -530,11 +660,22 @@ export function recordLessonCompletion(lessonId, starsEarned, levelId) {
     date: new Date().toISOString()
   };
   state.totalStars = (state.totalStars || 0) + Math.max(0, delta);
-  // Thưởng năng lượng nuôi thú & cập nhật Nhiệm vụ ngày + Chuỗi ngày (Streak)
+  // Thưởng Xu đổi Sticker (+10 🪙), năng lượng nuôi thú (+3 ⚡) & cập nhật Nhiệm vụ ngày + Chuỗi ngày
+  state.coins = Number(state.coins || 0) + 10;
   state.petEnergy = Number(state.petEnergy || 0) + 3;
   touchStreakAndQuest(state, { lessonsDelta: 1 });
   saveState(state);
   return { state, newlyEarnedStars: Math.max(0, delta) };
+}
+
+export function awardBonusRewards({ coins = 0, energy = 0, stars = 0 } = {}) {
+  const state = loadState();
+  state.coins = Number(state.coins || 0) + Number(coins || 0);
+  state.petEnergy = Number(state.petEnergy || 0) + Number(energy || 0);
+  state.totalStars = Number(state.totalStars || 0) + Number(stars || 0);
+  touchStreakAndQuest(state, { questionsDelta: 1 });
+  saveState(state);
+  return state;
 }
 
 function touchStreakAndQuest(state, { questionsDelta = 0, lessonsDelta = 0 } = {}) {
@@ -597,6 +738,7 @@ export function claimDailyQuest(questId) {
   if (val < def.target) return { ok: false };
   state.dailyQuests.claimed.push(questId);
   state.petEnergy = Number(state.petEnergy || 0) + def.reward;
+  state.coins = Number(state.coins || 0) + def.reward;
   saveState(state);
   return { ok: true, reward: def.reward, state };
 }
@@ -679,6 +821,7 @@ export function markQuestionMastered(lessonId, qid) {
   if (!state.masteredQuestions[lessonId].includes(qid)) {
     state.masteredQuestions[lessonId].push(qid);
     state.petEnergy = Number(state.petEnergy || 0) + 1;
+    state.coins = Number(state.coins || 0) + 2;
   }
   touchStreakAndQuest(state, { questionsDelta: 1 });
   state.questionHistory = state.questionHistory || [];
@@ -719,6 +862,44 @@ export function resetLessonMastery(lessonId) {
   saveState(state);
 }
 
-export function getUnlockedStickers(totalStars) {
-  return STICKER_CATALOG.filter(s => totalStars >= s.requiredStars);
+export function getUnlockedStickers(stateOrStars) {
+  let unlockedIds = STARTER_STICKER_IDS;
+  if (stateOrStars && typeof stateOrStars === 'object') {
+    unlockedIds = Array.isArray(stateOrStars.unlockedStickers) ? stateOrStars.unlockedStickers : STARTER_STICKER_IDS;
+  } else {
+    const st = loadState();
+    unlockedIds = Array.isArray(st.unlockedStickers) ? st.unlockedStickers : STARTER_STICKER_IDS;
+  }
+  const set = new Set([...STARTER_STICKER_IDS, ...unlockedIds]);
+  return STICKER_CATALOG.filter(s => set.has(s.id));
+}
+
+export function buySticker(stickerId) {
+  const st = STICKER_CATALOG.find(s => s.id === stickerId);
+  if (!st) return { ok: false, message: 'Không tìm thấy Sticker này.' };
+  const state = loadState();
+  state.unlockedStickers = Array.isArray(state.unlockedStickers)
+    ? Array.from(new Set([...STARTER_STICKER_IDS, ...state.unlockedStickers]))
+    : [...STARTER_STICKER_IDS];
+  if (state.unlockedStickers.includes(stickerId)) {
+    return { ok: false, message: `${st.name} đã có trong bộ sưu tập rồi!` };
+  }
+  const cost = getStickerCost(st);
+  const coins = Number(state.coins || 0);
+  if (coins < cost) {
+    return {
+      ok: false,
+      coinsLeft: coins,
+      message: `Cần ${cost} 🪙 Xu để đổi ${st.name} (bé đang có ${coins} 🪙). Học thêm bài để kiếm Xu nhé!`
+    };
+  }
+  state.coins = coins - cost;
+  state.unlockedStickers.push(stickerId);
+  saveState(state);
+  return {
+    ok: true,
+    coinsLeft: state.coins,
+    sticker: st,
+    message: `🎉 Chúc mừng! Bé đã đổi thành công Sticker "${st.name}" (-${cost} 🪙)!`
+  };
 }

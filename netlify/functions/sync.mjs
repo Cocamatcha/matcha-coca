@@ -1,6 +1,10 @@
-// Netlify Function v2: Đồng bộ tiến độ học tập Cloud bằng Netlify Blobs (Zero-Config)
+// Netlify Function v2 (ESM .mjs): Đồng bộ Cloud an toàn theo tài khoản bằng Netlify Blobs
 // Endpoint: GET/POST /api/sync
 import { getStore } from '@netlify/blobs';
+
+export const config = {
+  path: '/api/sync'
+};
 
 const CORS_HEADERS = {
   'Content-Type': 'application/json; charset=utf-8',
@@ -51,7 +55,7 @@ export default async (req) => {
         data: body.data
       };
       const serialized = JSON.stringify(payload);
-      if (serialized.length > 900000) {
+      if (serialized.length > 950000) {
         return new Response(JSON.stringify({ ok: false, error: 'Payload too large' }), { status: 413, headers: CORS_HEADERS });
       }
       await store.set(key, serialized);

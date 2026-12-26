@@ -846,12 +846,12 @@ h1, h2, h3, .brand-name, .level-title, .hero-title, .section-heading {
 .clay-nat { background-image: url('../images/clay-food-nature.png'); background-size: 400% 400%; }
 .clay-sch { background-image: url('../images/clay-school-daily.png'); background-size: 400% 400%; }
 .clay-en { background-image: url('../images/clay-english-extra.png'); background-size: 400% 400%; }
-.clay-pets { background-image: url('../images/clay-pets.png'); background-size: 400% 400%; }
-.clay-pets-2 { background-image: url('../images/clay-pets-2.png'); background-size: 400% 400%; }
-.clay-xmas { background-image: url('../images/clay-xmas.png'); background-size: 400% 400%; }
-.clay-st-ani1 { background-image: url('../images/stickers-animals-1.png'); background-size: 400% 400%; }
-.clay-st-ani2 { background-image: url('../images/stickers-animals-2.png'); background-size: 400% 400%; }
-.clay-st-ani3 { background-image: url('../images/stickers-animals-3.png'); background-size: 400% 400%; }
+.clay-pets { background-image: url('../images/clay-pets.png'); background-size: 400% 400% !important; }
+.clay-pets-2 { background-image: url('../images/clay-pets-2.png'); background-size: 400% 400% !important; }
+.clay-xmas { background-image: url('../images/clay-xmas.png'); background-size: 400% 400% !important; }
+.clay-st-ani1 { background-image: url('../images/stickers-animals-1.png'); background-size: 400% 400% !important; }
+.clay-st-ani2 { background-image: url('../images/stickers-animals-2.png'); background-size: 400% 400% !important; }
+.clay-st-ani3 { background-image: url('../images/stickers-animals-3.png'); background-size: 400% 400% !important; }
 
 /* Bộ chuyển đổi 2 bé hiện cả 2 icon Colt (Coca) & Jessie (Matcha) */
 .dual-profile-switcher {
@@ -3317,4 +3317,217 @@ body.zoom-locked {
   color: #0C4A6E;
   font-size: 1rem;
   line-height: 1.5;
+}
+
+/* Nút đổi Xu mở Sticker */
+.sticker-buy-btn {
+  margin-top: 6px;
+  width: 100%;
+  padding: 6px 8px;
+  border-radius: 999px;
+  border: 2px solid #CBD5E1;
+  background: #F1F5F9;
+  color: #64748B;
+  font-size: 0.78rem;
+  font-weight: 900;
+  font-family: inherit;
+  cursor: pointer;
+}
+.sticker-buy-btn.ready {
+  border-color: #F59E0B;
+  background: linear-gradient(135deg, #FBBF24 0%, #F97316 100%);
+  color: #FFFFFF;
+  box-shadow: 0 4px 10px rgba(249, 115, 22, 0.28);
+}
+
+/* Thanh Phòng Luyện Tư Duy Sâu (Cân Thăng Bằng 3D & Sắp Xếp Logic) */
+.thinking-lab-bar {
+  background: linear-gradient(135deg, #EEF2FF 0%, #FDF2F8 100%);
+  border: 2px solid #C7D2FE;
+  border-radius: 22px;
+  padding: 14px 18px;
+  margin-bottom: 18px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+.tlb-info {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.tlb-info strong { color: #312E81; font-size: 1rem; }
+.tlb-info small { color: #475569; font-weight: 700; font-size: 0.84rem; }
+.tlb-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+
+/* Trò chơi 1: Cân Thăng Bằng 3D */
+.balance-stage {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 26px 14px 14px;
+  margin: 12px auto 18px;
+  background: linear-gradient(180deg, #F0F9FF 0%, #E0F2FE 100%);
+  border: 3px solid #BAE6FD;
+  border-radius: 24px;
+  max-width: 560px;
+}
+.balance-beam {
+  width: 100%;
+  max-width: 460px;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  border-bottom: 8px solid #D97706;
+  border-radius: 6px;
+  padding: 0 12px 10px;
+  transition: transform 0.45s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+.balance-beam.tilted-left { transform: rotate(-7deg); }
+.balance-beam.balanced { transform: rotate(0deg); border-bottom-color: #16A34A; }
+.balance-pan {
+  background: #FFFFFF;
+  border: 3px solid #93C5FD;
+  border-radius: 18px;
+  padding: 10px 12px;
+  min-width: 140px;
+  text-align: center;
+  box-shadow: 0 6px 14px rgba(15, 23, 42, 0.08);
+}
+.bal-math-pill {
+  font-size: 1.45rem;
+  font-weight: 900;
+  color: #1E3A8A;
+}
+.bal-pan-cap {
+  font-size: 0.8rem;
+  font-weight: 800;
+  color: #475569;
+  margin-top: 4px;
+}
+.bal-plus-q {
+  font-size: 1.25rem;
+  font-weight: 900;
+  color: #EA580C;
+  margin-left: 4px;
+}
+.balance-pivot {
+  width: 0;
+  height: 0;
+  border-left: 24px solid transparent;
+  border-right: 24px solid transparent;
+  border-bottom: 34px solid #B45309;
+  margin-top: -2px;
+}
+
+/* Trò chơi 2: Sắp Xếp Thứ Tự Logic */
+.seq-slots-row {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+  margin-top: 14px;
+}
+.seq-slot {
+  min-height: 104px;
+  border: 2.5px dashed #94A3B8;
+  border-radius: 18px;
+  background: #F8FAFC;
+  padding: 8px 6px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  text-align: center;
+  font-weight: 800;
+  position: relative;
+}
+.seq-slot.filled {
+  border-style: solid;
+  border-color: #22C55E;
+  background: #F0FDF4;
+}
+.seq-num {
+  position: absolute;
+  top: 6px;
+  left: 8px;
+  font-size: 0.74rem;
+  font-weight: 900;
+  color: #1D4ED8;
+  background: #DBEAFE;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+@media (max-width: 560px) {
+  .seq-slots-row { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .balance-pan { min-width: 118px; padding: 8px; }
+}
+
+/* === TAB ĐĂNG NHẬP & TẠO TÀI KHOẢN BÉ MỚI === */
+.login-mode-tabs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  background: #F1F5F9;
+  padding: 5px;
+  border-radius: 16px;
+  margin-bottom: 14px;
+}
+.login-mode-tab {
+  border: none;
+  background: transparent;
+  padding: 10px 12px;
+  border-radius: 12px;
+  font-weight: 900;
+  font-size: 0.92rem;
+  color: #64748B;
+  cursor: pointer;
+  transition: all 0.16s ease;
+}
+.login-mode-tab.active {
+  background: #FFFFFF;
+  color: #EA580C;
+  box-shadow: 0 3px 10px rgba(15, 23, 42, 0.08);
+}
+.reg-avatar-strip {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(52px, 1fr));
+  gap: 8px;
+  max-height: 132px;
+  overflow-y: auto;
+  padding: 6px;
+  background: #F8FAFC;
+  border: 2px solid #E2E8F0;
+  border-radius: 14px;
+}
+.reg-avatar-opt {
+  width: 50px;
+  height: 50px;
+  padding: 4px;
+  border-radius: 14px;
+  border: 2.5px solid transparent;
+  background: #FFFFFF;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.14s ease, border-color 0.14s ease;
+}
+.reg-avatar-opt img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  border-radius: 10px;
+}
+.reg-avatar-opt.active {
+  border-color: #F97316;
+  background: #FFF7ED;
+  transform: scale(1.06);
+  box-shadow: 0 4px 10px rgba(249, 115, 22, 0.22);
 }
