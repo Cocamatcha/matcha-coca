@@ -18,7 +18,9 @@ import { setScratchpadVisible } from './scratchpad.js';
 import { initChristmasTheme, renderXmasHomeStripHtml, bindXmasHomeStrip } from './christmasTheme.js';
 import { initCloudSync, pullFromCloud, pushToCloudNow, switchExtrasNamespace } from './cloudSync.js';
 import { initZoomControl } from './zoomControl.js';
+import { initSecurityGuard } from './securityGuard.js';
 import { renderBalanceThinkingGame, renderSequenceThinkingGame } from './thinkingGames.js';
+import { renderArcadeHub } from './arcadeGames.js';
 import { mountPreprimaryBookHub } from './preprimaryBooks.js';
 import { mountKnttSection, renderKnttLessonPlayer } from './knttHub.js';
 import {
@@ -269,6 +271,18 @@ function renderHome() {
       </section>
     </div>
 
+    <section class="spotlight-card" id="card-open-arcade" role="button" tabindex="0" style="margin-bottom:20px; background:linear-gradient(135deg,#FFF7ED,#FEF3C7 55%,#FCE7F3); border:2px solid #FDBA74;">
+      <div class="spot-head-row">
+        <span class="clay-icon clay-tabs clay-pos-1-0" style="width:62px; height:62px;" aria-hidden="true"></span>
+        <div>
+          <span class="spot-pill" style="background:#EA580C; color:#FFFFFF;">🎮 MỚI • 5 GAME TỰ HỌC TƯƠNG TÁC</span>
+          <h3 style="margin-top:6px;">Khu Vui Chơi Học Tập: Bắn Bóng Bay • Đập Chuột Chũi • Hứng Quả • Cầu Kho Báu • Vòng Quay</h3>
+        </div>
+      </div>
+      <p>Thiết kế riêng cho <strong>bé tự học ở nhà</strong> (tự động chia cấp Mầm non 3–5t &amp; Tiểu học 6–10t) — vừa chơi vừa tích <strong>🪙 Xu đổi Sticker &amp; ⚡ Nuôi thú cưng</strong>!</p>
+      <button class="spot-cta" id="btn-open-arcade">Chơi ngay 5 Game Tự Học →</button>
+    </section>
+
     <h2 class="section-heading">🎯 Chọn độ tuổi của bé</h2>
     <div class="level-grid">
       <button class="level-card" data-level="preschool" style="background:${preschoolData.bgGradient}; --card-accent:${preschoolData.themeColor}">
@@ -374,10 +388,13 @@ function renderHome() {
   }
   const openEn = () => { sound.playClick(); renderEnglishHub(mainEl, { onBack: renderHome }); };
   const openArena = () => { sound.playClick(); renderExamArena(mainEl, { onBack: renderHome }); };
+  const openArcade = () => { sound.playClick(); renderArcadeHub(mainEl, { onBack: renderHome, onReward: refreshHeader }); };
   const enCard = mainEl.querySelector('#card-open-en-hub');
   if (enCard) enCard.onclick = openEn;
   const arenaCard = mainEl.querySelector('#card-open-arena');
   if (arenaCard) arenaCard.onclick = openArena;
+  const arcadeCard = mainEl.querySelector('#card-open-arcade');
+  if (arcadeCard) arcadeCard.onclick = openArcade;
 
   mainEl.querySelectorAll('.level-card').forEach(card => {
     card.onclick = () => {
@@ -908,6 +925,7 @@ function renderStickers() {
   const filteredStickers = STICKER_CATALOG.filter(st => {
     if (activeStickerFilter === 'animal') return st.collection === 'animal';
     if (activeStickerFilter === 'xmas') return st.collection === 'xmas';
+    if (activeStickerFilter === 'ninja') return st.collection === 'ninja';
     if (activeStickerFilter === 'brawl') return !st.collection;
     if (activeStickerFilter === 'unlocked') return unlockedSet.has(st.id);
     if (activeStickerFilter === 'locked') return !unlockedSet.has(st.id);
@@ -915,7 +933,8 @@ function renderStickers() {
   });
   const animalCount = STICKER_CATALOG.filter(s => s.collection === 'animal').length;
   const xmasCount = STICKER_CATALOG.filter(s => s.collection === 'xmas').length;
-  const brawlCount = STICKER_CATALOG.length - animalCount - xmasCount;
+  const ninjaCount = STICKER_CATALOG.filter(s => s.collection === 'ninja').length;
+  const brawlCount = STICKER_CATALOG.length - animalCount - xmasCount - ninjaCount;
 
   mainEl.innerHTML = `
     <div class="view-header">
@@ -999,6 +1018,7 @@ function renderStickers() {
 
       <div class="en-mode-tabs" style="margin:12px 0 14px;">
         <button class="en-mode-tab ${activeStickerFilter === 'all' ? 'active' : ''}" data-sf="all">Tất cả (${STICKER_CATALOG.length})</button>
+        <button class="en-mode-tab ${activeStickerFilter === 'ninja' ? 'active' : ''}" data-sf="ninja">🥷 Ninja (${ninjaCount})</button>
         <button class="en-mode-tab ${activeStickerFilter === 'xmas' ? 'active' : ''}" data-sf="xmas">🎄 Giáng Sinh (${xmasCount})</button>
         <button class="en-mode-tab ${activeStickerFilter === 'animal' ? 'active' : ''}" data-sf="animal">🐾 Động vật (${animalCount})</button>
         <button class="en-mode-tab ${activeStickerFilter === 'brawl' ? 'active' : ''}" data-sf="brawl">⭐ Brawl Stars (${brawlCount})</button>
@@ -1127,24 +1147,61 @@ function renderStickers() {
   });
 }
 
-// Sự kiện thanh điều hướng Mega Menu trên cùng
+// Sự kiện thanh điều hướng Mega Menu trên cùng (định vị động theo chiều cao topbar, không bao giờ bị che)
 const megaPanel = document.getElementById('mega-explore-panel');
+const megaBackdrop = document.getElementById('mega-explore-backdrop');
 const megaBtn = document.getElementById('btn-mega-explore');
+const closeMegaBtn = document.getElementById('btn-close-mega');
+
+function positionMegaPanel() {
+  if (!megaPanel) return;
+  const topbar = document.querySelector('.mega-topbar');
+  const rect = topbar ? topbar.getBoundingClientRect() : null;
+  const topPx = rect ? Math.max(60, Math.min(160, Math.round(rect.bottom + 8))) : 72;
+  megaPanel.style.top = `${topPx}px`;
+  megaPanel.style.maxHeight = `calc(100dvh - ${topPx + 14}px)`;
+}
+
 function closeMegaMenu() {
   if (megaPanel) megaPanel.classList.add('hidden');
+  if (megaBackdrop) megaBackdrop.classList.add('hidden');
   if (megaBtn) megaBtn.setAttribute('aria-expanded', 'false');
+}
+
+function toggleMegaMenu() {
+  if (!megaPanel) return;
+  const willOpen = megaPanel.classList.contains('hidden');
+  if (willOpen) {
+    positionMegaPanel();
+    megaPanel.classList.remove('hidden');
+    if (megaBackdrop) megaBackdrop.classList.remove('hidden');
+    if (megaBtn) megaBtn.setAttribute('aria-expanded', 'true');
+  } else {
+    closeMegaMenu();
+  }
 }
 
 if (megaBtn && megaPanel) {
   megaBtn.onclick = e => {
     e.stopPropagation();
     sound.playClick();
-    const isHidden = megaPanel.classList.toggle('hidden');
-    megaBtn.setAttribute('aria-expanded', String(!isHidden));
+    toggleMegaMenu();
   };
+  if (megaBackdrop) megaBackdrop.onclick = () => closeMegaMenu();
+  if (closeMegaBtn) closeMegaBtn.onclick = () => { sound.playClick(); closeMegaMenu(); };
+  window.addEventListener('resize', () => {
+    if (megaPanel && !megaPanel.classList.contains('hidden')) positionMegaPanel();
+  }, { passive: true });
   document.addEventListener('click', e => {
     const wrap = document.getElementById('mega-explore-wrap');
-    if (wrap && !wrap.contains(e.target)) closeMegaMenu();
+    const qBtn = document.getElementById('btn-quick-child');
+    if (
+      megaPanel && !megaPanel.contains(e.target) &&
+      (!wrap || !wrap.contains(e.target)) &&
+      (!qBtn || !qBtn.contains(e.target))
+    ) {
+      closeMegaMenu();
+    }
   });
 }
 
@@ -1161,6 +1218,7 @@ document.querySelectorAll('[data-mega-action]').forEach(btn => {
       renderGrade2Hk1Hub(mainEl, { onBack: renderPrimaryLevel, onStarsChange: refreshHeader });
     } else if (act === 'arena') renderExamArena(mainEl, { onBack: renderHome });
     else if (act === 'english') renderEnglishHub(mainEl, { onBack: renderHome });
+    else if (act === 'arcade') renderArcadeHub(mainEl, { onBack: renderHome, onReward: refreshHeader });
   };
 });
 
@@ -1173,10 +1231,7 @@ if (quickChildBtn) {
   quickChildBtn.onclick = e => {
     e.stopPropagation();
     sound.playClick();
-    if (megaPanel) {
-      const isHidden = megaPanel.classList.toggle('hidden');
-      if (megaBtn) megaBtn.setAttribute('aria-expanded', String(!isHidden));
-    }
+    toggleMegaMenu();
   };
 }
 
@@ -1227,10 +1282,9 @@ if (logoutBtn) {
   logoutBtn.onclick = () => {
     if (confirm('Bạn muốn đăng xuất khỏi tài khoản hiện tại?')) {
       sound.playClick();
+      closeMegaMenu();
       logout();
-      initZoomControl();
-initChristmasTheme();
-startAppWithAuth();
+      startAppWithAuth();
     }
   };
 }
@@ -1308,6 +1362,7 @@ function startAppWithAuth() {
   }
 }
 
+initSecurityGuard();
 initZoomControl();
 initChristmasTheme();
 startAppWithAuth();

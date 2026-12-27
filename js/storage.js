@@ -52,7 +52,14 @@ export const AVATAR_GALLERY = [
   { id: 'dino-blue', name: 'Khủng long Xanh dương', img: './images/avatars/dino-blue.png' },
   { id: 'dino-yellow', name: 'Khủng long Vàng', img: './images/avatars/dino-yellow.png' },
   { id: 'dino-egg', name: 'Trứng Khủng long', img: './images/avatars/dino-egg.png' },
-  { id: 'dino-trex', name: 'T-Rex Cười', img: './images/avatars/dino-trex.png' }
+  { id: 'dino-trex', name: 'T-Rex Cười', img: './images/avatars/dino-trex.png' },
+  { id: 'ninja-naruto', name: 'Ninja Tóc Vàng', img: './images/avatars/ninja-naruto.webp' },
+  { id: 'ninja-sasuke', name: 'Ninja Kiếm Sét', img: './images/avatars/ninja-sasuke.webp' },
+  { id: 'ninja-sakura', name: 'Ninja Sakura', img: './images/avatars/ninja-sakura.webp' },
+  { id: 'ninja-kakashi', name: 'Ninja Tóc Bạc', img: './images/avatars/ninja-kakashi.webp' },
+  { id: 'ninja-gaara', name: 'Ninja Hồ Lô', img: './images/avatars/ninja-gaara.webp' },
+  { id: 'ninja-pink', name: 'Ninja Tóc Hồng', img: './images/avatars/ninja-pink.webp' },
+  { id: 'ninja-shadow', name: 'Ninja Bóng Đêm', img: './images/avatars/ninja-shadow.webp' }
 ];
 
 export const STICKER_CATALOG = [
@@ -168,7 +175,16 @@ export const STICKER_CATALOG = [
   { id: 'xmas-sleigh', collection: 'xmas', name: 'Xe Trượt Tuyết Quà', rarity: 'Huyền thoại', rarityColor: '#F59E0B', sheet: 'clay-xmas', pos: 'obj-0-3', icon: '🛷', requiredStars: 52 },
   { id: 'xmas-star', collection: 'xmas', name: 'Ngôi Sao Noel Cười', rarity: 'Huyền thoại', rarityColor: '#F59E0B', sheet: 'clay-xmas', pos: 'obj-1-3', icon: '🌟', requiredStars: 66 },
   { id: 'xmas-cocoa', collection: 'xmas', name: 'Cốc Ca Cao Kẹo Dẻo', rarity: 'Siêu huyền thoại', rarityColor: '#F97316', sheet: 'clay-xmas', pos: 'obj-2-3', icon: '☕', requiredStars: 95 },
-  { id: 'xmas-penguin', collection: 'xmas', name: 'Cánh Cụt Đội Mũ Noel', rarity: 'Siêu huyền thoại', rarityColor: '#F97316', sheet: 'clay-xmas', pos: 'obj-3-3', icon: '🐧', requiredStars: 120 }
+  { id: 'xmas-penguin', collection: 'xmas', name: 'Cánh Cụt Đội Mũ Noel', rarity: 'Siêu huyền thoại', rarityColor: '#F97316', sheet: 'clay-xmas', pos: 'obj-3-3', icon: '🐧', requiredStars: 120 },
+
+  // ===== BỘ 7 STICKER NINJA CHIBI SIÊU NGẦU =====
+  { id: 'ninja-pink', collection: 'ninja', name: 'Ninja Tóc Hồng', rarity: 'Hiếm', rarityColor: '#22C55E', img: './images/avatars/ninja-pink.webp', icon: '🥷', requiredStars: 2 },
+  { id: 'ninja-sakura', collection: 'ninja', name: 'Ninja Sakura', rarity: 'Siêu hiếm', rarityColor: '#3B82F6', img: './images/avatars/ninja-sakura.webp', icon: '🌸', requiredStars: 6 },
+  { id: 'ninja-shadow', collection: 'ninja', name: 'Ninja Bóng Đêm', rarity: 'Quý hiếm', rarityColor: '#A855F7', img: './images/avatars/ninja-shadow.webp', icon: '🌙', requiredStars: 14 },
+  { id: 'ninja-gaara', collection: 'ninja', name: 'Ninja Hồ Lô', rarity: 'Quý hiếm', rarityColor: '#A855F7', img: './images/avatars/ninja-gaara.webp', icon: '🏺', requiredStars: 18 },
+  { id: 'ninja-naruto', collection: 'ninja', name: 'Ninja Tóc Vàng', rarity: 'Thần thoại', rarityColor: '#EF4444', img: './images/avatars/ninja-naruto.webp', icon: '⚡', requiredStars: 26 },
+  { id: 'ninja-sasuke', collection: 'ninja', name: 'Ninja Kiếm Sét', rarity: 'Huyền thoại', rarityColor: '#F59E0B', img: './images/avatars/ninja-sasuke.webp', icon: '⚔️', requiredStars: 42 },
+  { id: 'ninja-kakashi', collection: 'ninja', name: 'Ninja Tóc Bạc', rarity: 'Huyền thoại', rarityColor: '#F59E0B', img: './images/avatars/ninja-kakashi.webp', icon: '🌪️', requiredStars: 48 }
 ];
 
 // Hàm tạo lộ trình 8 cấp tiến hóa dài hơi (0 -> 20 -> 60 -> 140 -> 260 -> 440 -> 700 -> 1200 XP)

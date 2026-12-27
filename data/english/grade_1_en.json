@@ -235,6 +235,608 @@
           "read": "đắc"
         }
       ]
+    },
+    {
+      "unit": 4,
+      "code": "g1_classroom",
+      "label": "Unit 5",
+      "title_en": "In the Classroom",
+      "title_vi": "Trong lớp học",
+      "icon": "🎒",
+      "sample_sentences": [
+        "This is my pencil.",
+        "Open your book!",
+        "I have a new bag."
+      ],
+      "vocab": [
+        {
+          "id": "g1_cl0",
+          "en": "book",
+          "ipa": "/bʊk/",
+          "read": "búc",
+          "vi": "quyển sách",
+          "media": {
+            "type": "emoji_or_text",
+            "value": "📘"
+          }
+        },
+        {
+          "id": "g1_cl1",
+          "en": "pencil",
+          "ipa": "/ˈpensl/",
+          "read": "pen-xồ",
+          "vi": "bút chì",
+          "media": {
+            "type": "emoji_or_text",
+            "value": "✏️"
+          }
+        },
+        {
+          "id": "g1_cl2",
+          "en": "bag",
+          "ipa": "/bæɡ/",
+          "read": "béc",
+          "vi": "cặp sách",
+          "media": {
+            "type": "emoji_or_text",
+            "value": "🎒"
+          }
+        },
+        {
+          "id": "g1_cl3",
+          "en": "ruler",
+          "ipa": "/ˈruːlər/",
+          "read": "ru-lơ",
+          "vi": "thước kẻ",
+          "media": {
+            "type": "emoji_or_text",
+            "value": "📏"
+          }
+        },
+        {
+          "id": "g1_cl4",
+          "en": "desk",
+          "ipa": "/desk/",
+          "read": "đét-xk",
+          "vi": "bàn học",
+          "media": {
+            "type": "emoji_or_text",
+            "value": "🪑"
+          }
+        }
+      ]
+    },
+    {
+      "unit": 5,
+      "code": "g1_garden",
+      "label": "Unit 6",
+      "title_en": "In the Garden",
+      "title_vi": "Trong khu vườn",
+      "icon": "🌻",
+      "sample_sentences": [
+        "There is a butterfly!",
+        "Look at the green frog.",
+        "I see a red apple."
+      ],
+      "vocab": [
+        {
+          "id": "g1_gd0",
+          "en": "bird",
+          "ipa": "/bɜːrd/",
+          "read": "bớt",
+          "vi": "con chim",
+          "media": {
+            "type": "emoji_or_text",
+            "value": "🐦"
+          }
+        },
+        {
+          "id": "g1_gd1",
+          "en": "frog",
+          "ipa": "/frɒɡ/",
+          "read": "fróc",
+          "vi": "con ếch",
+          "media": {
+            "type": "emoji_or_text",
+            "value": "🐸"
+          }
+        },
+        {
+          "id": "g1_gd2",
+          "en": "butterfly",
+          "ipa": "/ˈbʌtərflaɪ/",
+          "read": "bắt-tơ-flai",
+          "vi": "con bướm",
+          "media": {
+            "type": "emoji_or_text",
+            "value": "🦋"
+          }
+        },
+        {
+          "id": "g1_gd3",
+          "en": "bee",
+          "ipa": "/biː/",
+          "read": "bi",
+          "vi": "con ong",
+          "media": {
+            "type": "emoji_or_text",
+            "value": "🐝"
+          }
+        },
+        {
+          "id": "g1_gd4",
+          "en": "leaf",
+          "ipa": "/liːf/",
+          "read": "li-f",
+          "vi": "chiếc lá",
+          "media": {
+            "type": "emoji_or_text",
+            "value": "🍃"
+          }
+        }
+      ]
+    },
+    {
+      "unit": 6,
+      "code": "g1_clothes",
+      "label": "Unit 7",
+      "title_en": "My Clothes",
+      "title_vi": "Trang phục của em",
+      "icon": "👕",
+      "sample_sentences": [
+        "Put on your hat!",
+        "I like my blue shirt.",
+        "Nice shoes!"
+      ],
+      "vocab": [
+        {
+          "id": "g1_ct0",
+          "en": "hat",
+          "ipa": "/hæt/",
+          "read": "hét",
+          "vi": "cái mũ",
+          "media": {
+            "type": "emoji_or_text",
+            "value": "🧢"
+          }
+        },
+        {
+          "id": "g1_ct1",
+          "en": "shirt",
+          "ipa": "/ʃɜːrt/",
+          "read": "sớt",
+          "vi": "áo sơ mi",
+          "media": {
+            "type": "emoji_or_text",
+            "value": "👕"
+          }
+        },
+        {
+          "id": "g1_ct2",
+          "en": "dress",
+          "ipa": "/dres/",
+          "read": "đrét",
+          "vi": "chiếc váy",
+          "media": {
+            "type": "emoji_or_text",
+            "value": "👗"
+          }
+        },
+        {
+          "id": "g1_ct3",
+          "en": "shoes",
+          "ipa": "/ʃuːz/",
+          "read": "su-z",
+          "vi": "đôi giày",
+          "media": {
+            "type": "emoji_or_text",
+            "value": "👟"
+          }
+        },
+        {
+          "id": "g1_ct4",
+          "en": "socks",
+          "ipa": "/sɒks/",
+          "read": "xóc-x",
+          "vi": "đôi tất",
+          "media": {
+            "type": "emoji_or_text",
+            "value": "🧦"
+          }
+        }
+      ]
+    },
+    {
+      "unit": 7,
+      "code": "g1_home",
+      "label": "Unit 8",
+      "title_en": "At Home",
+      "title_vi": "Ở nhà của em",
+      "icon": "🏠",
+      "sample_sentences": [
+        "Welcome to my house!",
+        "This is my bed.",
+        "Sit on the chair."
+      ],
+      "vocab": [
+        {
+          "id": "g1_hm0",
+          "en": "house",
+          "ipa": "/haʊs/",
+          "read": "hao-x",
+          "vi": "ngôi nhà",
+          "media": {
+            "type": "emoji_or_text",
+            "value": "🏠"
+          }
+        },
+        {
+          "id": "g1_hm1",
+          "en": "bed",
+          "ipa": "/bed/",
+          "read": "bét",
+          "vi": "cái giường",
+          "media": {
+            "type": "emoji_or_text",
+            "value": "🛏️"
+          }
+        },
+        {
+          "id": "g1_hm2",
+          "en": "chair",
+          "ipa": "/tʃeər/",
+          "read": "che-ơ",
+          "vi": "cái ghế",
+          "media": {
+            "type": "emoji_or_text",
+            "value": "🪑"
+          }
+        },
+        {
+          "id": "g1_hm3",
+          "en": "table",
+          "ipa": "/ˈteɪbl/",
+          "read": "tây-bồ",
+          "vi": "cái bàn",
+          "media": {
+            "type": "emoji_or_text",
+            "value": "🪵"
+          }
+        },
+        {
+          "id": "g1_hm4",
+          "en": "clock",
+          "ipa": "/klɒk/",
+          "read": "clóc",
+          "vi": "đồng hồ",
+          "media": {
+            "type": "emoji_or_text",
+            "value": "⏰"
+          }
+        }
+      ]
+    }
+  ],
+  "stories": [
+    {
+      "id": "g1_story_1",
+      "unit": 1,
+      "title": "In the school playground (Sân trường)",
+      "hint": "Ba mẹ đóng vai Matcha, bé đóng vai Coca đọc luân phiên từng câu nhé!",
+      "lines": [
+        {
+          "speaker": "Matcha",
+          "en": "Hi Coca! Look at the ball!",
+          "vi": "Chào Coca! Nhìn quả bóng kìa!"
+        },
+        {
+          "speaker": "Coca",
+          "en": "Wow! Hi, I'm Bill.",
+          "vi": "Oa! Thích quá! (Sân trường)"
+        },
+        {
+          "speaker": "Matcha",
+          "en": "Do you like bike?",
+          "vi": "Em có thích xe đạp không?"
+        },
+        {
+          "speaker": "Coca",
+          "en": "Yes! Look at the ball! And book too!",
+          "vi": "Có ạ! Và cả quyển sách nữa!"
+        }
+      ],
+      "quiz": [
+        {
+          "prompt": "Từ \"ball\" trong truyện nghĩa là gì?",
+          "answer": "quả bóng",
+          "distractor": "quyển sách"
+        },
+        {
+          "prompt": "Coca thích thêm bạn/món nào nữa?",
+          "answer": "bike (xe đạp)",
+          "distractor": "robot (người máy)"
+        }
+      ]
+    },
+    {
+      "id": "g1_story_2",
+      "unit": 2,
+      "title": "In the dining room (Trong phòng ăn)",
+      "hint": "Ba mẹ đóng vai Matcha, bé đóng vai Coca đọc luân phiên từng câu nhé!",
+      "lines": [
+        {
+          "speaker": "Matcha",
+          "en": "Hi Coca! Look at the cake!",
+          "vi": "Chào Coca! Nhìn bánh ngọt kìa!"
+        },
+        {
+          "speaker": "Coca",
+          "en": "Wow! I have a cake.",
+          "vi": "Oa! Thích quá! (Trong phòng ăn)"
+        },
+        {
+          "speaker": "Matcha",
+          "en": "Do you like cup?",
+          "vi": "Em có thích cái cốc không?"
+        },
+        {
+          "speaker": "Coca",
+          "en": "Yes! I have a cup. And car too!",
+          "vi": "Có ạ! Và cả ô tô đồ chơi nữa!"
+        }
+      ],
+      "quiz": [
+        {
+          "prompt": "Từ \"cake\" trong truyện nghĩa là gì?",
+          "answer": "bánh ngọt",
+          "distractor": "ô tô đồ chơi"
+        },
+        {
+          "prompt": "Coca thích thêm bạn/món nào nữa?",
+          "answer": "cup (cái cốc)",
+          "distractor": "robot (người máy)"
+        }
+      ]
+    },
+    {
+      "id": "g1_story_3",
+      "unit": 3,
+      "title": "At the street market (Ở khu chợ phố)",
+      "hint": "Ba mẹ đóng vai Matcha, bé đóng vai Coca đọc luân phiên từng câu nhé!",
+      "lines": [
+        {
+          "speaker": "Matcha",
+          "en": "Hi Coca! Look at the apple!",
+          "vi": "Chào Coca! Nhìn quả táo kìa!"
+        },
+        {
+          "speaker": "Coca",
+          "en": "Wow! This is my apple.",
+          "vi": "Oa! Thích quá! (Ở khu chợ phố)"
+        },
+        {
+          "speaker": "Matcha",
+          "en": "Do you like hat?",
+          "vi": "Em có thích cái mũ không?"
+        },
+        {
+          "speaker": "Coca",
+          "en": "Yes! That is a hat. And can too!",
+          "vi": "Có ạ! Và cả lon nước nữa!"
+        }
+      ],
+      "quiz": [
+        {
+          "prompt": "Từ \"apple\" trong truyện nghĩa là gì?",
+          "answer": "quả táo",
+          "distractor": "lon nước"
+        },
+        {
+          "prompt": "Coca thích thêm bạn/món nào nữa?",
+          "answer": "hat (cái mũ)",
+          "distractor": "robot (người máy)"
+        }
+      ]
+    },
+    {
+      "id": "g1_story_4",
+      "unit": 4,
+      "title": "In the bedroom (Trong phòng ngủ)",
+      "hint": "Ba mẹ đóng vai Matcha, bé đóng vai Coca đọc luân phiên từng câu nhé!",
+      "lines": [
+        {
+          "speaker": "Matcha",
+          "en": "Hi Coca! Look at the bed!",
+          "vi": "Chào Coca! Nhìn cái giường kìa!"
+        },
+        {
+          "speaker": "Coca",
+          "en": "Wow! This is my bed.",
+          "vi": "Oa! Thích quá! (Trong phòng ngủ)"
+        },
+        {
+          "speaker": "Matcha",
+          "en": "Do you like desk?",
+          "vi": "Em có thích bàn học không?"
+        },
+        {
+          "speaker": "Coca",
+          "en": "Yes! It's a desk. And door too!",
+          "vi": "Có ạ! Và cả cánh cửa nữa!"
+        }
+      ],
+      "quiz": [
+        {
+          "prompt": "Từ \"bed\" trong truyện nghĩa là gì?",
+          "answer": "cái giường",
+          "distractor": "cánh cửa"
+        },
+        {
+          "prompt": "Coca thích thêm bạn/món nào nữa?",
+          "answer": "desk (bàn học)",
+          "distractor": "robot (người máy)"
+        }
+      ]
+    },
+    {
+      "id": "g1_story_5",
+      "unit": 4,
+      "title": "In the Classroom (Trong lớp học)",
+      "hint": "Ba mẹ đóng vai Matcha, bé đóng vai Coca đọc luân phiên từng câu nhé!",
+      "lines": [
+        {
+          "speaker": "Matcha",
+          "en": "Hi Coca! Look at the book!",
+          "vi": "Chào Coca! Nhìn quyển sách kìa!"
+        },
+        {
+          "speaker": "Coca",
+          "en": "Wow! This is my pencil.",
+          "vi": "Oa! Thích quá! (Trong lớp học)"
+        },
+        {
+          "speaker": "Matcha",
+          "en": "Do you like pencil?",
+          "vi": "Em có thích bút chì không?"
+        },
+        {
+          "speaker": "Coca",
+          "en": "Yes! Open your book! And bag too!",
+          "vi": "Có ạ! Và cả cặp sách nữa!"
+        }
+      ],
+      "quiz": [
+        {
+          "prompt": "Từ \"book\" trong truyện nghĩa là gì?",
+          "answer": "quyển sách",
+          "distractor": "cặp sách"
+        },
+        {
+          "prompt": "Coca thích thêm bạn/món nào nữa?",
+          "answer": "pencil (bút chì)",
+          "distractor": "robot (người máy)"
+        }
+      ]
+    },
+    {
+      "id": "g1_story_6",
+      "unit": 5,
+      "title": "In the Garden (Trong khu vườn)",
+      "hint": "Ba mẹ đóng vai Matcha, bé đóng vai Coca đọc luân phiên từng câu nhé!",
+      "lines": [
+        {
+          "speaker": "Matcha",
+          "en": "Hi Coca! Look at the bird!",
+          "vi": "Chào Coca! Nhìn con chim kìa!"
+        },
+        {
+          "speaker": "Coca",
+          "en": "Wow! There is a butterfly!",
+          "vi": "Oa! Thích quá! (Trong khu vườn)"
+        },
+        {
+          "speaker": "Matcha",
+          "en": "Do you like frog?",
+          "vi": "Em có thích con ếch không?"
+        },
+        {
+          "speaker": "Coca",
+          "en": "Yes! Look at the green frog. And butterfly too!",
+          "vi": "Có ạ! Và cả con bướm nữa!"
+        }
+      ],
+      "quiz": [
+        {
+          "prompt": "Từ \"bird\" trong truyện nghĩa là gì?",
+          "answer": "con chim",
+          "distractor": "con bướm"
+        },
+        {
+          "prompt": "Coca thích thêm bạn/món nào nữa?",
+          "answer": "frog (con ếch)",
+          "distractor": "robot (người máy)"
+        }
+      ]
+    },
+    {
+      "id": "g1_story_7",
+      "unit": 6,
+      "title": "My Clothes (Trang phục của em)",
+      "hint": "Ba mẹ đóng vai Matcha, bé đóng vai Coca đọc luân phiên từng câu nhé!",
+      "lines": [
+        {
+          "speaker": "Matcha",
+          "en": "Hi Coca! Look at the hat!",
+          "vi": "Chào Coca! Nhìn cái mũ kìa!"
+        },
+        {
+          "speaker": "Coca",
+          "en": "Wow! Put on your hat!",
+          "vi": "Oa! Thích quá! (Trang phục của em)"
+        },
+        {
+          "speaker": "Matcha",
+          "en": "Do you like shirt?",
+          "vi": "Em có thích áo sơ mi không?"
+        },
+        {
+          "speaker": "Coca",
+          "en": "Yes! I like my blue shirt. And dress too!",
+          "vi": "Có ạ! Và cả chiếc váy nữa!"
+        }
+      ],
+      "quiz": [
+        {
+          "prompt": "Từ \"hat\" trong truyện nghĩa là gì?",
+          "answer": "cái mũ",
+          "distractor": "chiếc váy"
+        },
+        {
+          "prompt": "Coca thích thêm bạn/món nào nữa?",
+          "answer": "shirt (áo sơ mi)",
+          "distractor": "robot (người máy)"
+        }
+      ]
+    },
+    {
+      "id": "g1_story_8",
+      "unit": 7,
+      "title": "At Home (Ở nhà của em)",
+      "hint": "Ba mẹ đóng vai Matcha, bé đóng vai Coca đọc luân phiên từng câu nhé!",
+      "lines": [
+        {
+          "speaker": "Matcha",
+          "en": "Hi Coca! Look at the house!",
+          "vi": "Chào Coca! Nhìn ngôi nhà kìa!"
+        },
+        {
+          "speaker": "Coca",
+          "en": "Wow! Welcome to my house!",
+          "vi": "Oa! Thích quá! (Ở nhà của em)"
+        },
+        {
+          "speaker": "Matcha",
+          "en": "Do you like bed?",
+          "vi": "Em có thích cái giường không?"
+        },
+        {
+          "speaker": "Coca",
+          "en": "Yes! This is my bed. And chair too!",
+          "vi": "Có ạ! Và cả cái ghế nữa!"
+        }
+      ],
+      "quiz": [
+        {
+          "prompt": "Từ \"house\" trong truyện nghĩa là gì?",
+          "answer": "ngôi nhà",
+          "distractor": "cái ghế"
+        },
+        {
+          "prompt": "Coca thích thêm bạn/món nào nữa?",
+          "answer": "bed (cái giường)",
+          "distractor": "robot (người máy)"
+        }
+      ]
     }
   ]
 }

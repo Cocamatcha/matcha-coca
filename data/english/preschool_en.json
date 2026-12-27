@@ -282,6 +282,608 @@
           "read": "gren-pa"
         }
       ]
+    },
+    {
+      "unit": 4,
+      "code": "pre_family",
+      "label": "Chủ đề 5",
+      "title_en": "My Family",
+      "title_vi": "Gia đình yêu thương",
+      "icon": "👨‍👩‍👧‍👦",
+      "sample_sentences": [
+        "I love Mommy!",
+        "I love Daddy!",
+        "Hello, Baby!"
+      ],
+      "vocab": [
+        {
+          "id": "pre_fam0",
+          "en": "mommy",
+          "ipa": "/ˈmɒmi/",
+          "read": "mó-mi",
+          "vi": "mẹ",
+          "media": {
+            "type": "emoji_or_text",
+            "value": "👩"
+          }
+        },
+        {
+          "id": "pre_fam1",
+          "en": "daddy",
+          "ipa": "/ˈdædi/",
+          "read": "đé-đi",
+          "vi": "bố",
+          "media": {
+            "type": "emoji_or_text",
+            "value": "👨"
+          }
+        },
+        {
+          "id": "pre_fam2",
+          "en": "baby",
+          "ipa": "/ˈbeɪbi/",
+          "read": "bây-bi",
+          "vi": "em bé",
+          "media": {
+            "type": "emoji_or_text",
+            "value": "👶"
+          }
+        },
+        {
+          "id": "pre_fam3",
+          "en": "sister",
+          "ipa": "/ˈsɪstər/",
+          "read": "xít-tơ",
+          "vi": "chị / em gái",
+          "media": {
+            "type": "emoji_or_text",
+            "value": "👧"
+          }
+        },
+        {
+          "id": "pre_fam4",
+          "en": "brother",
+          "ipa": "/ˈbrʌðər/",
+          "read": "bra-đơ",
+          "vi": "anh / em trai",
+          "media": {
+            "type": "emoji_or_text",
+            "value": "👦"
+          }
+        }
+      ]
+    },
+    {
+      "unit": 5,
+      "code": "pre_body",
+      "label": "Chủ đề 6",
+      "title_en": "My Body",
+      "title_vi": "Cơ thể của bé",
+      "icon": "👀",
+      "sample_sentences": [
+        "Touch your nose!",
+        "Clap your hands!",
+        "Open your eyes!"
+      ],
+      "vocab": [
+        {
+          "id": "pre_bd0",
+          "en": "eyes",
+          "ipa": "/aɪz/",
+          "read": "ai-z",
+          "vi": "đôi mắt",
+          "media": {
+            "type": "emoji_or_text",
+            "value": "👀"
+          }
+        },
+        {
+          "id": "pre_bd1",
+          "en": "nose",
+          "ipa": "/nəʊz/",
+          "read": "nâu-z",
+          "vi": "cái mũi",
+          "media": {
+            "type": "emoji_or_text",
+            "value": "👃"
+          }
+        },
+        {
+          "id": "pre_bd2",
+          "en": "mouth",
+          "ipa": "/maʊθ/",
+          "read": "mao-th",
+          "vi": "cái miệng",
+          "media": {
+            "type": "emoji_or_text",
+            "value": "👄"
+          }
+        },
+        {
+          "id": "pre_bd3",
+          "en": "ears",
+          "ipa": "/ɪəz/",
+          "read": "ia-z",
+          "vi": "đôi tai",
+          "media": {
+            "type": "emoji_or_text",
+            "value": "👂"
+          }
+        },
+        {
+          "id": "pre_bd4",
+          "en": "hand",
+          "ipa": "/hænd/",
+          "read": "hen-đ",
+          "vi": "bàn tay",
+          "media": {
+            "type": "emoji_or_text",
+            "value": "✋"
+          }
+        }
+      ]
+    },
+    {
+      "unit": 6,
+      "code": "pre_toys",
+      "label": "Chủ đề 7",
+      "title_en": "My Toys",
+      "title_vi": "Đồ chơi của bé",
+      "icon": "🧸",
+      "sample_sentences": [
+        "My red car!",
+        "A cute teddy!",
+        "Bounce the ball!"
+      ],
+      "vocab": [
+        {
+          "id": "pre_ty0",
+          "en": "ball",
+          "ipa": "/bɔːl/",
+          "read": "bôn",
+          "vi": "quả bóng",
+          "media": {
+            "type": "emoji_or_text",
+            "value": "⚽"
+          }
+        },
+        {
+          "id": "pre_ty1",
+          "en": "car",
+          "ipa": "/kɑːr/",
+          "read": "ca",
+          "vi": "xe ô tô",
+          "media": {
+            "type": "emoji_or_text",
+            "value": "🚗"
+          }
+        },
+        {
+          "id": "pre_ty2",
+          "en": "teddy",
+          "ipa": "/ˈtedi/",
+          "read": "té-đi",
+          "vi": "gấu bông",
+          "media": {
+            "type": "emoji_or_text",
+            "value": "🧸"
+          }
+        },
+        {
+          "id": "pre_ty3",
+          "en": "doll",
+          "ipa": "/dɒl/",
+          "read": "đon",
+          "vi": "búp bê",
+          "media": {
+            "type": "emoji_or_text",
+            "value": "🪆"
+          }
+        },
+        {
+          "id": "pre_ty4",
+          "en": "kite",
+          "ipa": "/kaɪt/",
+          "read": "kai-t",
+          "vi": "cái diều",
+          "media": {
+            "type": "emoji_or_text",
+            "value": "🪁"
+          }
+        }
+      ]
+    },
+    {
+      "unit": 7,
+      "code": "pre_nature",
+      "label": "Chủ đề 8",
+      "title_en": "Sky & Nature",
+      "title_vi": "Bầu trời & Thiên nhiên",
+      "icon": "☀️",
+      "sample_sentences": [
+        "Look at the sun!",
+        "Pretty flower!",
+        "Twinkle star!"
+      ],
+      "vocab": [
+        {
+          "id": "pre_nt0",
+          "en": "sun",
+          "ipa": "/sʌn/",
+          "read": "xăn",
+          "vi": "mặt trời",
+          "media": {
+            "type": "emoji_or_text",
+            "value": "☀️"
+          }
+        },
+        {
+          "id": "pre_nt1",
+          "en": "moon",
+          "ipa": "/muːn/",
+          "read": "mun",
+          "vi": "mặt trăng",
+          "media": {
+            "type": "emoji_or_text",
+            "value": "🌙"
+          }
+        },
+        {
+          "id": "pre_nt2",
+          "en": "star",
+          "ipa": "/stɑːr/",
+          "read": "xta",
+          "vi": "ngôi sao",
+          "media": {
+            "type": "emoji_or_text",
+            "value": "⭐"
+          }
+        },
+        {
+          "id": "pre_nt3",
+          "en": "flower",
+          "ipa": "/ˈflaʊər/",
+          "read": "flao-ơ",
+          "vi": "bông hoa",
+          "media": {
+            "type": "emoji_or_text",
+            "value": "🌸"
+          }
+        },
+        {
+          "id": "pre_nt4",
+          "en": "tree",
+          "ipa": "/triː/",
+          "read": "tri",
+          "vi": "cái cây",
+          "media": {
+            "type": "emoji_or_text",
+            "value": "🌳"
+          }
+        }
+      ]
+    }
+  ],
+  "stories": [
+    {
+      "id": "pre_story_1",
+      "unit": 0,
+      "title": "Colours (Màu sắc)",
+      "hint": "Ba mẹ đóng vai Matcha, bé đóng vai Coca đọc luân phiên từng câu nhé!",
+      "lines": [
+        {
+          "speaker": "Matcha",
+          "en": "Hi Coca! Look at the red!",
+          "vi": "Chào Coca! Nhìn màu đỏ kìa!"
+        },
+        {
+          "speaker": "Coca",
+          "en": "Wow! Red!",
+          "vi": "Oa! Thích quá! (Màu sắc)"
+        },
+        {
+          "speaker": "Matcha",
+          "en": "Do you like blue?",
+          "vi": "Em có thích màu xanh dương không?"
+        },
+        {
+          "speaker": "Coca",
+          "en": "Yes! Blue! And yellow too!",
+          "vi": "Có ạ! Và cả màu vàng nữa!"
+        }
+      ],
+      "quiz": [
+        {
+          "prompt": "Từ \"red\" trong truyện nghĩa là gì?",
+          "answer": "màu đỏ",
+          "distractor": "màu vàng"
+        },
+        {
+          "prompt": "Coca thích thêm bạn/món nào nữa?",
+          "answer": "blue (màu xanh dương)",
+          "distractor": "robot (người máy)"
+        }
+      ]
+    },
+    {
+      "id": "pre_story_2",
+      "unit": 1,
+      "title": "Animals (Con vật quanh bé)",
+      "hint": "Ba mẹ đóng vai Matcha, bé đóng vai Coca đọc luân phiên từng câu nhé!",
+      "lines": [
+        {
+          "speaker": "Matcha",
+          "en": "Hi Coca! Look at the cat!",
+          "vi": "Chào Coca! Nhìn con mèo kìa!"
+        },
+        {
+          "speaker": "Coca",
+          "en": "Wow! Hello, cat!",
+          "vi": "Oa! Thích quá! (Con vật quanh bé)"
+        },
+        {
+          "speaker": "Matcha",
+          "en": "Do you like dog?",
+          "vi": "Em có thích con chó không?"
+        },
+        {
+          "speaker": "Coca",
+          "en": "Yes! A big dog! And duck too!",
+          "vi": "Có ạ! Và cả con vịt nữa!"
+        }
+      ],
+      "quiz": [
+        {
+          "prompt": "Từ \"cat\" trong truyện nghĩa là gì?",
+          "answer": "con mèo",
+          "distractor": "con vịt"
+        },
+        {
+          "prompt": "Coca thích thêm bạn/món nào nữa?",
+          "answer": "dog (con chó)",
+          "distractor": "robot (người máy)"
+        }
+      ]
+    },
+    {
+      "id": "pre_story_3",
+      "unit": 2,
+      "title": "Yummy Fruits (Hoa quả ngon)",
+      "hint": "Ba mẹ đóng vai Matcha, bé đóng vai Coca đọc luân phiên từng câu nhé!",
+      "lines": [
+        {
+          "speaker": "Matcha",
+          "en": "Hi Coca! Look at the apple!",
+          "vi": "Chào Coca! Nhìn quả táo kìa!"
+        },
+        {
+          "speaker": "Coca",
+          "en": "Wow! Yummy apple!",
+          "vi": "Oa! Thích quá! (Hoa quả ngon)"
+        },
+        {
+          "speaker": "Matcha",
+          "en": "Do you like banana?",
+          "vi": "Em có thích quả chuối không?"
+        },
+        {
+          "speaker": "Coca",
+          "en": "Yes! I like banana! And grapes too!",
+          "vi": "Có ạ! Và cả chùm nho nữa!"
+        }
+      ],
+      "quiz": [
+        {
+          "prompt": "Từ \"apple\" trong truyện nghĩa là gì?",
+          "answer": "quả táo",
+          "distractor": "chùm nho"
+        },
+        {
+          "prompt": "Coca thích thêm bạn/món nào nữa?",
+          "answer": "banana (quả chuối)",
+          "distractor": "robot (người máy)"
+        }
+      ]
+    },
+    {
+      "id": "pre_story_4",
+      "unit": 3,
+      "title": "My Family (Gia đình của bé)",
+      "hint": "Ba mẹ đóng vai Matcha, bé đóng vai Coca đọc luân phiên từng câu nhé!",
+      "lines": [
+        {
+          "speaker": "Matcha",
+          "en": "Hi Coca! Look at the mom!",
+          "vi": "Chào Coca! Nhìn mẹ kìa!"
+        },
+        {
+          "speaker": "Coca",
+          "en": "Wow! I love Mom!",
+          "vi": "Oa! Thích quá! (Gia đình của bé)"
+        },
+        {
+          "speaker": "Matcha",
+          "en": "Do you like dad?",
+          "vi": "Em có thích bố không?"
+        },
+        {
+          "speaker": "Coca",
+          "en": "Yes! I love Dad! And baby too!",
+          "vi": "Có ạ! Và cả em bé nữa!"
+        }
+      ],
+      "quiz": [
+        {
+          "prompt": "Từ \"mom\" trong truyện nghĩa là gì?",
+          "answer": "mẹ",
+          "distractor": "em bé"
+        },
+        {
+          "prompt": "Coca thích thêm bạn/món nào nữa?",
+          "answer": "dad (bố)",
+          "distractor": "robot (người máy)"
+        }
+      ]
+    },
+    {
+      "id": "pre_story_5",
+      "unit": 4,
+      "title": "My Family (Gia đình yêu thương)",
+      "hint": "Ba mẹ đóng vai Matcha, bé đóng vai Coca đọc luân phiên từng câu nhé!",
+      "lines": [
+        {
+          "speaker": "Matcha",
+          "en": "Hi Coca! Look at the mommy!",
+          "vi": "Chào Coca! Nhìn mẹ kìa!"
+        },
+        {
+          "speaker": "Coca",
+          "en": "Wow! I love Mommy!",
+          "vi": "Oa! Thích quá! (Gia đình yêu thương)"
+        },
+        {
+          "speaker": "Matcha",
+          "en": "Do you like daddy?",
+          "vi": "Em có thích bố không?"
+        },
+        {
+          "speaker": "Coca",
+          "en": "Yes! I love Daddy! And baby too!",
+          "vi": "Có ạ! Và cả em bé nữa!"
+        }
+      ],
+      "quiz": [
+        {
+          "prompt": "Từ \"mommy\" trong truyện nghĩa là gì?",
+          "answer": "mẹ",
+          "distractor": "em bé"
+        },
+        {
+          "prompt": "Coca thích thêm bạn/món nào nữa?",
+          "answer": "daddy (bố)",
+          "distractor": "robot (người máy)"
+        }
+      ]
+    },
+    {
+      "id": "pre_story_6",
+      "unit": 5,
+      "title": "My Body (Cơ thể của bé)",
+      "hint": "Ba mẹ đóng vai Matcha, bé đóng vai Coca đọc luân phiên từng câu nhé!",
+      "lines": [
+        {
+          "speaker": "Matcha",
+          "en": "Hi Coca! Look at the eyes!",
+          "vi": "Chào Coca! Nhìn đôi mắt kìa!"
+        },
+        {
+          "speaker": "Coca",
+          "en": "Wow! Touch your nose!",
+          "vi": "Oa! Thích quá! (Cơ thể của bé)"
+        },
+        {
+          "speaker": "Matcha",
+          "en": "Do you like nose?",
+          "vi": "Em có thích cái mũi không?"
+        },
+        {
+          "speaker": "Coca",
+          "en": "Yes! Clap your hands! And mouth too!",
+          "vi": "Có ạ! Và cả cái miệng nữa!"
+        }
+      ],
+      "quiz": [
+        {
+          "prompt": "Từ \"eyes\" trong truyện nghĩa là gì?",
+          "answer": "đôi mắt",
+          "distractor": "cái miệng"
+        },
+        {
+          "prompt": "Coca thích thêm bạn/món nào nữa?",
+          "answer": "nose (cái mũi)",
+          "distractor": "robot (người máy)"
+        }
+      ]
+    },
+    {
+      "id": "pre_story_7",
+      "unit": 6,
+      "title": "My Toys (Đồ chơi của bé)",
+      "hint": "Ba mẹ đóng vai Matcha, bé đóng vai Coca đọc luân phiên từng câu nhé!",
+      "lines": [
+        {
+          "speaker": "Matcha",
+          "en": "Hi Coca! Look at the ball!",
+          "vi": "Chào Coca! Nhìn quả bóng kìa!"
+        },
+        {
+          "speaker": "Coca",
+          "en": "Wow! My red car!",
+          "vi": "Oa! Thích quá! (Đồ chơi của bé)"
+        },
+        {
+          "speaker": "Matcha",
+          "en": "Do you like car?",
+          "vi": "Em có thích xe ô tô không?"
+        },
+        {
+          "speaker": "Coca",
+          "en": "Yes! A cute teddy! And teddy too!",
+          "vi": "Có ạ! Và cả gấu bông nữa!"
+        }
+      ],
+      "quiz": [
+        {
+          "prompt": "Từ \"ball\" trong truyện nghĩa là gì?",
+          "answer": "quả bóng",
+          "distractor": "gấu bông"
+        },
+        {
+          "prompt": "Coca thích thêm bạn/món nào nữa?",
+          "answer": "car (xe ô tô)",
+          "distractor": "robot (người máy)"
+        }
+      ]
+    },
+    {
+      "id": "pre_story_8",
+      "unit": 7,
+      "title": "Sky & Nature (Bầu trời & Thiên nhiên)",
+      "hint": "Ba mẹ đóng vai Matcha, bé đóng vai Coca đọc luân phiên từng câu nhé!",
+      "lines": [
+        {
+          "speaker": "Matcha",
+          "en": "Hi Coca! Look at the sun!",
+          "vi": "Chào Coca! Nhìn mặt trời kìa!"
+        },
+        {
+          "speaker": "Coca",
+          "en": "Wow! Look at the sun!",
+          "vi": "Oa! Thích quá! (Bầu trời & Thiên nhiên)"
+        },
+        {
+          "speaker": "Matcha",
+          "en": "Do you like moon?",
+          "vi": "Em có thích mặt trăng không?"
+        },
+        {
+          "speaker": "Coca",
+          "en": "Yes! Pretty flower! And star too!",
+          "vi": "Có ạ! Và cả ngôi sao nữa!"
+        }
+      ],
+      "quiz": [
+        {
+          "prompt": "Từ \"sun\" trong truyện nghĩa là gì?",
+          "answer": "mặt trời",
+          "distractor": "ngôi sao"
+        },
+        {
+          "prompt": "Coca thích thêm bạn/món nào nữa?",
+          "answer": "moon (mặt trăng)",
+          "distractor": "robot (người máy)"
+        }
+      ]
     }
   ]
 }

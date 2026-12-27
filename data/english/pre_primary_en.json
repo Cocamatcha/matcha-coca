@@ -248,6 +248,608 @@
           "read": "x-ta"
         }
       ]
+    },
+    {
+      "unit": 4,
+      "code": "pp_shapes",
+      "label": "Chủ đề 5",
+      "title_en": "Fun Shapes",
+      "title_vi": "Hình khối vui nhộn",
+      "icon": "🔺",
+      "sample_sentences": [
+        "It is a circle.",
+        "It is a square.",
+        "I see a star!"
+      ],
+      "vocab": [
+        {
+          "id": "pp_sh0",
+          "en": "circle",
+          "ipa": "/ˈsɜːkl/",
+          "read": "xơ-cồ",
+          "vi": "hình tròn",
+          "media": {
+            "type": "emoji_or_text",
+            "value": "⭕"
+          }
+        },
+        {
+          "id": "pp_sh1",
+          "en": "square",
+          "ipa": "/skweər/",
+          "read": "xque-ơ",
+          "vi": "hình vuông",
+          "media": {
+            "type": "emoji_or_text",
+            "value": "🟦"
+          }
+        },
+        {
+          "id": "pp_sh2",
+          "en": "triangle",
+          "ipa": "/ˈtraɪæŋɡl/",
+          "read": "trai-en-gồ",
+          "vi": "hình tam giác",
+          "media": {
+            "type": "emoji_or_text",
+            "value": "🔺"
+          }
+        },
+        {
+          "id": "pp_sh3",
+          "en": "heart",
+          "ipa": "/hɑːrt/",
+          "read": "ha-t",
+          "vi": "hình trái tim",
+          "media": {
+            "type": "emoji_or_text",
+            "value": "❤️"
+          }
+        },
+        {
+          "id": "pp_sh4",
+          "en": "star",
+          "ipa": "/stɑːr/",
+          "read": "xta",
+          "vi": "hình ngôi sao",
+          "media": {
+            "type": "emoji_or_text",
+            "value": "⭐"
+          }
+        }
+      ]
+    },
+    {
+      "unit": 5,
+      "code": "pp_weather",
+      "label": "Chủ đề 6",
+      "title_en": "Weather",
+      "title_vi": "Thời tiết quanh bé",
+      "icon": "⛅",
+      "sample_sentences": [
+        "It is sunny today!",
+        "It is rainy.",
+        "Look at the rainbow!"
+      ],
+      "vocab": [
+        {
+          "id": "pp_wt0",
+          "en": "sunny",
+          "ipa": "/ˈsʌni/",
+          "read": "xăn-ni",
+          "vi": "trời nắng",
+          "media": {
+            "type": "emoji_or_text",
+            "value": "☀️"
+          }
+        },
+        {
+          "id": "pp_wt1",
+          "en": "rainy",
+          "ipa": "/ˈreɪni/",
+          "read": "rây-ni",
+          "vi": "trời mưa",
+          "media": {
+            "type": "emoji_or_text",
+            "value": "🌧️"
+          }
+        },
+        {
+          "id": "pp_wt2",
+          "en": "cloudy",
+          "ipa": "/ˈklaʊdi/",
+          "read": "clao-đi",
+          "vi": "nhiều mây",
+          "media": {
+            "type": "emoji_or_text",
+            "value": "☁️"
+          }
+        },
+        {
+          "id": "pp_wt3",
+          "en": "windy",
+          "ipa": "/ˈwɪndi/",
+          "read": "uyn-đi",
+          "vi": "có gió",
+          "media": {
+            "type": "emoji_or_text",
+            "value": "🌬️"
+          }
+        },
+        {
+          "id": "pp_wt4",
+          "en": "rainbow",
+          "ipa": "/ˈreɪnbəʊ/",
+          "read": "rây-bâu",
+          "vi": "cầu vồng",
+          "media": {
+            "type": "emoji_or_text",
+            "value": "🌈"
+          }
+        }
+      ]
+    },
+    {
+      "unit": 6,
+      "code": "pp_food",
+      "label": "Chủ đề 7",
+      "title_en": "Yummy Food",
+      "title_vi": "Món ngon của bé",
+      "icon": "🍕",
+      "sample_sentences": [
+        "I like milk.",
+        "Yummy cake!",
+        "Pass me the bread, please."
+      ],
+      "vocab": [
+        {
+          "id": "pp_fd0",
+          "en": "milk",
+          "ipa": "/mɪlk/",
+          "read": "miu-k",
+          "vi": "sữa tươi",
+          "media": {
+            "type": "emoji_or_text",
+            "value": "🥛"
+          }
+        },
+        {
+          "id": "pp_fd1",
+          "en": "cake",
+          "ipa": "/keɪk/",
+          "read": "kây-k",
+          "vi": "bánh kem",
+          "media": {
+            "type": "emoji_or_text",
+            "value": "🎂"
+          }
+        },
+        {
+          "id": "pp_fd2",
+          "en": "bread",
+          "ipa": "/bred/",
+          "read": "bret",
+          "vi": "bánh mì",
+          "media": {
+            "type": "emoji_or_text",
+            "value": "🍞"
+          }
+        },
+        {
+          "id": "pp_fd3",
+          "en": "egg",
+          "ipa": "/eɡ/",
+          "read": "éc",
+          "vi": "quả trứng",
+          "media": {
+            "type": "emoji_or_text",
+            "value": "🥚"
+          }
+        },
+        {
+          "id": "pp_fd4",
+          "en": "juice",
+          "ipa": "/dʒuːs/",
+          "read": "giu-x",
+          "vi": "nước ép",
+          "media": {
+            "type": "emoji_or_text",
+            "value": "🧃"
+          }
+        }
+      ]
+    },
+    {
+      "unit": 7,
+      "code": "pp_actions",
+      "label": "Chủ đề 8",
+      "title_en": "Action Verbs",
+      "title_vi": "Động tác vui khỏe",
+      "icon": "🏃",
+      "sample_sentences": [
+        "I can run!",
+        "Jump up high!",
+        "Let us dance together!"
+      ],
+      "vocab": [
+        {
+          "id": "pp_ac0",
+          "en": "run",
+          "ipa": "/rʌn/",
+          "read": "răn",
+          "vi": "chạy",
+          "media": {
+            "type": "emoji_or_text",
+            "value": "🏃"
+          }
+        },
+        {
+          "id": "pp_ac1",
+          "en": "jump",
+          "ipa": "/dʒʌmp/",
+          "read": "dăm-p",
+          "vi": "nhảy lên",
+          "media": {
+            "type": "emoji_or_text",
+            "value": "🦘"
+          }
+        },
+        {
+          "id": "pp_ac2",
+          "en": "sing",
+          "ipa": "/sɪŋ/",
+          "read": "xinh",
+          "vi": "hát",
+          "media": {
+            "type": "emoji_or_text",
+            "value": "🎤"
+          }
+        },
+        {
+          "id": "pp_ac3",
+          "en": "dance",
+          "ipa": "/dɑːns/",
+          "read": "đan-x",
+          "vi": "nhảy múa",
+          "media": {
+            "type": "emoji_or_text",
+            "value": "💃"
+          }
+        },
+        {
+          "id": "pp_ac4",
+          "en": "sleep",
+          "ipa": "/sliːp/",
+          "read": "xli-p",
+          "vi": "ngủ ngoan",
+          "media": {
+            "type": "emoji_or_text",
+            "value": "😴"
+          }
+        }
+      ]
+    }
+  ],
+  "stories": [
+    {
+      "id": "pp_story_1",
+      "unit": 0,
+      "title": "Greetings (Chào hỏi lễ phép)",
+      "hint": "Ba mẹ đóng vai Matcha, bé đóng vai Coca đọc luân phiên từng câu nhé!",
+      "lines": [
+        {
+          "speaker": "Matcha",
+          "en": "Hi Coca! Look at the hello!",
+          "vi": "Chào Coca! Nhìn xin chào kìa!"
+        },
+        {
+          "speaker": "Coca",
+          "en": "Wow! Hello! I'm Coca.",
+          "vi": "Oa! Thích quá! (Chào hỏi lễ phép)"
+        },
+        {
+          "speaker": "Matcha",
+          "en": "Do you like goodbye?",
+          "vi": "Em có thích tạm biệt không?"
+        },
+        {
+          "speaker": "Coca",
+          "en": "Yes! Good morning! And please too!",
+          "vi": "Có ạ! Và cả làm ơn nữa!"
+        }
+      ],
+      "quiz": [
+        {
+          "prompt": "Từ \"hello\" trong truyện nghĩa là gì?",
+          "answer": "xin chào",
+          "distractor": "làm ơn"
+        },
+        {
+          "prompt": "Coca thích thêm bạn/món nào nữa?",
+          "answer": "goodbye (tạm biệt)",
+          "distractor": "robot (người máy)"
+        }
+      ]
+    },
+    {
+      "id": "pp_story_2",
+      "unit": 1,
+      "title": "Numbers & Counting (Số đếm 1–5)",
+      "hint": "Ba mẹ đóng vai Matcha, bé đóng vai Coca đọc luân phiên từng câu nhé!",
+      "lines": [
+        {
+          "speaker": "Matcha",
+          "en": "Hi Coca! Look at the one!",
+          "vi": "Chào Coca! Nhìn số một kìa!"
+        },
+        {
+          "speaker": "Coca",
+          "en": "Wow! One apple.",
+          "vi": "Oa! Thích quá! (Số đếm 1–5)"
+        },
+        {
+          "speaker": "Matcha",
+          "en": "Do you like two?",
+          "vi": "Em có thích số hai không?"
+        },
+        {
+          "speaker": "Coca",
+          "en": "Yes! Three balls. And three too!",
+          "vi": "Có ạ! Và cả số ba nữa!"
+        }
+      ],
+      "quiz": [
+        {
+          "prompt": "Từ \"one\" trong truyện nghĩa là gì?",
+          "answer": "số một",
+          "distractor": "số ba"
+        },
+        {
+          "prompt": "Coca thích thêm bạn/món nào nữa?",
+          "answer": "two (số hai)",
+          "distractor": "robot (người máy)"
+        }
+      ]
+    },
+    {
+      "id": "pp_story_3",
+      "unit": 2,
+      "title": "School Bag (Đồ dùng vào Lớp 1)",
+      "hint": "Ba mẹ đóng vai Matcha, bé đóng vai Coca đọc luân phiên từng câu nhé!",
+      "lines": [
+        {
+          "speaker": "Matcha",
+          "en": "Hi Coca! Look at the book!",
+          "vi": "Chào Coca! Nhìn quyển sách kìa!"
+        },
+        {
+          "speaker": "Coca",
+          "en": "Wow! It's a book.",
+          "vi": "Oa! Thích quá! (Đồ dùng vào Lớp 1)"
+        },
+        {
+          "speaker": "Matcha",
+          "en": "Do you like pencil?",
+          "vi": "Em có thích bút chì không?"
+        },
+        {
+          "speaker": "Coca",
+          "en": "Yes! It's a pencil. And bag too!",
+          "vi": "Có ạ! Và cả cặp sách nữa!"
+        }
+      ],
+      "quiz": [
+        {
+          "prompt": "Từ \"book\" trong truyện nghĩa là gì?",
+          "answer": "quyển sách",
+          "distractor": "cặp sách"
+        },
+        {
+          "prompt": "Coca thích thêm bạn/món nào nữa?",
+          "answer": "pencil (bút chì)",
+          "distractor": "robot (người máy)"
+        }
+      ]
+    },
+    {
+      "id": "pp_story_4",
+      "unit": 3,
+      "title": "Fun Shapes (Hình khối vui)",
+      "hint": "Ba mẹ đóng vai Matcha, bé đóng vai Coca đọc luân phiên từng câu nhé!",
+      "lines": [
+        {
+          "speaker": "Matcha",
+          "en": "Hi Coca! Look at the circle!",
+          "vi": "Chào Coca! Nhìn hình tròn kìa!"
+        },
+        {
+          "speaker": "Coca",
+          "en": "Wow! It's a circle.",
+          "vi": "Oa! Thích quá! (Hình khối vui)"
+        },
+        {
+          "speaker": "Matcha",
+          "en": "Do you like square?",
+          "vi": "Em có thích hình vuông không?"
+        },
+        {
+          "speaker": "Coca",
+          "en": "Yes! Look at the star! And triangle too!",
+          "vi": "Có ạ! Và cả hình tam giác nữa!"
+        }
+      ],
+      "quiz": [
+        {
+          "prompt": "Từ \"circle\" trong truyện nghĩa là gì?",
+          "answer": "hình tròn",
+          "distractor": "hình tam giác"
+        },
+        {
+          "prompt": "Coca thích thêm bạn/món nào nữa?",
+          "answer": "square (hình vuông)",
+          "distractor": "robot (người máy)"
+        }
+      ]
+    },
+    {
+      "id": "pp_story_5",
+      "unit": 4,
+      "title": "Fun Shapes (Hình khối vui nhộn)",
+      "hint": "Ba mẹ đóng vai Matcha, bé đóng vai Coca đọc luân phiên từng câu nhé!",
+      "lines": [
+        {
+          "speaker": "Matcha",
+          "en": "Hi Coca! Look at the circle!",
+          "vi": "Chào Coca! Nhìn hình tròn kìa!"
+        },
+        {
+          "speaker": "Coca",
+          "en": "Wow! It is a circle.",
+          "vi": "Oa! Thích quá! (Hình khối vui nhộn)"
+        },
+        {
+          "speaker": "Matcha",
+          "en": "Do you like square?",
+          "vi": "Em có thích hình vuông không?"
+        },
+        {
+          "speaker": "Coca",
+          "en": "Yes! It is a square. And triangle too!",
+          "vi": "Có ạ! Và cả hình tam giác nữa!"
+        }
+      ],
+      "quiz": [
+        {
+          "prompt": "Từ \"circle\" trong truyện nghĩa là gì?",
+          "answer": "hình tròn",
+          "distractor": "hình tam giác"
+        },
+        {
+          "prompt": "Coca thích thêm bạn/món nào nữa?",
+          "answer": "square (hình vuông)",
+          "distractor": "robot (người máy)"
+        }
+      ]
+    },
+    {
+      "id": "pp_story_6",
+      "unit": 5,
+      "title": "Weather (Thời tiết quanh bé)",
+      "hint": "Ba mẹ đóng vai Matcha, bé đóng vai Coca đọc luân phiên từng câu nhé!",
+      "lines": [
+        {
+          "speaker": "Matcha",
+          "en": "Hi Coca! Look at the sunny!",
+          "vi": "Chào Coca! Nhìn trời nắng kìa!"
+        },
+        {
+          "speaker": "Coca",
+          "en": "Wow! It is sunny today!",
+          "vi": "Oa! Thích quá! (Thời tiết quanh bé)"
+        },
+        {
+          "speaker": "Matcha",
+          "en": "Do you like rainy?",
+          "vi": "Em có thích trời mưa không?"
+        },
+        {
+          "speaker": "Coca",
+          "en": "Yes! It is rainy. And cloudy too!",
+          "vi": "Có ạ! Và cả nhiều mây nữa!"
+        }
+      ],
+      "quiz": [
+        {
+          "prompt": "Từ \"sunny\" trong truyện nghĩa là gì?",
+          "answer": "trời nắng",
+          "distractor": "nhiều mây"
+        },
+        {
+          "prompt": "Coca thích thêm bạn/món nào nữa?",
+          "answer": "rainy (trời mưa)",
+          "distractor": "robot (người máy)"
+        }
+      ]
+    },
+    {
+      "id": "pp_story_7",
+      "unit": 6,
+      "title": "Yummy Food (Món ngon của bé)",
+      "hint": "Ba mẹ đóng vai Matcha, bé đóng vai Coca đọc luân phiên từng câu nhé!",
+      "lines": [
+        {
+          "speaker": "Matcha",
+          "en": "Hi Coca! Look at the milk!",
+          "vi": "Chào Coca! Nhìn sữa tươi kìa!"
+        },
+        {
+          "speaker": "Coca",
+          "en": "Wow! I like milk.",
+          "vi": "Oa! Thích quá! (Món ngon của bé)"
+        },
+        {
+          "speaker": "Matcha",
+          "en": "Do you like cake?",
+          "vi": "Em có thích bánh kem không?"
+        },
+        {
+          "speaker": "Coca",
+          "en": "Yes! Yummy cake! And bread too!",
+          "vi": "Có ạ! Và cả bánh mì nữa!"
+        }
+      ],
+      "quiz": [
+        {
+          "prompt": "Từ \"milk\" trong truyện nghĩa là gì?",
+          "answer": "sữa tươi",
+          "distractor": "bánh mì"
+        },
+        {
+          "prompt": "Coca thích thêm bạn/món nào nữa?",
+          "answer": "cake (bánh kem)",
+          "distractor": "robot (người máy)"
+        }
+      ]
+    },
+    {
+      "id": "pp_story_8",
+      "unit": 7,
+      "title": "Action Verbs (Động tác vui khỏe)",
+      "hint": "Ba mẹ đóng vai Matcha, bé đóng vai Coca đọc luân phiên từng câu nhé!",
+      "lines": [
+        {
+          "speaker": "Matcha",
+          "en": "Hi Coca! Look at the run!",
+          "vi": "Chào Coca! Nhìn chạy kìa!"
+        },
+        {
+          "speaker": "Coca",
+          "en": "Wow! I can run!",
+          "vi": "Oa! Thích quá! (Động tác vui khỏe)"
+        },
+        {
+          "speaker": "Matcha",
+          "en": "Do you like jump?",
+          "vi": "Em có thích nhảy lên không?"
+        },
+        {
+          "speaker": "Coca",
+          "en": "Yes! Jump up high! And sing too!",
+          "vi": "Có ạ! Và cả hát nữa!"
+        }
+      ],
+      "quiz": [
+        {
+          "prompt": "Từ \"run\" trong truyện nghĩa là gì?",
+          "answer": "chạy",
+          "distractor": "hát"
+        },
+        {
+          "prompt": "Coca thích thêm bạn/món nào nữa?",
+          "answer": "jump (nhảy lên)",
+          "distractor": "robot (người máy)"
+        }
+      ]
     }
   ]
 }

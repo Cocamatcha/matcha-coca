@@ -8,13 +8,27 @@ import { AVATAR_GALLERY, ensureCustomChildProfile } from './storage.js';
 const AUTH_ACCOUNTS_KEY = 'matcha_coca_auth_accounts_v1';
 const AUTH_SESSION_KEY = 'matcha_coca_auth_session_v1';
 const SYNC_ENDPOINT = '/api/sync';
-const FAMILY_USERNAMES = ['coca', 'matcha', 'phuhuynh'];
+const FAMILY_USERNAMES = ['coca', 'matcha'];
 const FAMILY_SYNC_KEY = 'mc_family_matcha_coca_cloud_v2';
+const ADMIN_CRED_HASH = 'adm_63380543dbc92871c38eee93';
+
+function hashAdminCreds(email, pwd) {
+  const seed = 'mc_adm_2026_salt:' + String(email || '').trim().toLowerCase() + '::' + String(pwd || '').trim();
+  let h1 = 0x811c9dc5;
+  let h2 = 0x9e3779b9;
+  let h3 = 0x85ebca6b;
+  for (let i = 0; i < seed.length; i++) {
+    const c = seed.charCodeAt(i);
+    h1 = Math.imul(h1 ^ c, 0x01000193);
+    h2 = Math.imul(h2 ^ (c + i), 0x27d4eb2d);
+    h3 = Math.imul(h3 ^ (c * 31), 0x165667b1);
+  }
+  return 'adm_' + (h1 >>> 0).toString(16).padStart(8, '0') + (h2 >>> 0).toString(16).padStart(8, '0') + (h3 >>> 0).toString(16).padStart(8, '0');
+}
 
 const DEFAULT_ACCOUNTS = [
   { username: 'coca', password: '1234', displayName: 'Bé Coca (4 tuổi)', profileId: 'coca', age: 4, avatarImg: './images/brawl-colt.png', role: 'child', isCustom: false },
-  { username: 'matcha', password: '1234', displayName: 'Bé Matcha (7 tuổi)', profileId: 'matcha', age: 7, avatarImg: './images/brawl-jessie.png', role: 'child', isCustom: false },
-  { username: 'phuhuynh', password: '123456', displayName: 'Ba Mẹ (Phụ huynh)', profileId: 'matcha', age: 7, avatarImg: './images/logo-brawl-star.png', role: 'parent', isCustom: false }
+  { username: 'matcha', password: '1234', displayName: 'Bé Matcha (7 tuổi)', profileId: 'matcha', age: 7, avatarImg: './images/brawl-jessie.png', role: 'child', isCustom: false }
 ];
 
 export function normalizeUsername(raw) {
@@ -28,7 +42,9 @@ export function normalizeUsername(raw) {
 }
 
 export function isFamilyUsername(username) {
-  return FAMILY_USERNAMES.includes(normalizeUsername(username));
+  const raw = String(username || '').trim().toLowerCase();
+  if (raw.includes('@')) return true;
+  return FAMILY_USERNAMES.includes(normalizeUsername(raw));
 }
 
 export function getAuthAccounts() {
@@ -37,7 +53,9 @@ export function getAuthAccounts() {
     if (!raw) return DEFAULT_ACCOUNTS.map(a => ({ ...a }));
     const parsed = JSON.parse(raw);
     if (!Array.isArray(parsed) || !parsed.length) return DEFAULT_ACCOUNTS.map(a => ({ ...a }));
-    return parsed;
+    // Ẩn tài khoản phuhuynh cũ khỏi màn hình công khai (Admin nay đăng nhập kín bằng Gmail riêng)
+    const filtered = parsed.filter(a => a && normalizeUsername(a.username) !== 'phuhuynh');
+    return filtered.length ? filtered : DEFAULT_ACCOUNTS.map(a => ({ ...a }));
   } catch (e) {
     return DEFAULT_ACCOUNTS.map(a => ({ ...a }));
   }
@@ -118,6 +136,51 @@ export function isAuthenticated() {
   return Boolean(getAuthSession());
 }
 
+export function isAdminSession() {
+  const s = getAuthSession();
+  return Boolean(s && s.role === 'admin' && s.adminProof === ADMIN_CRED_HASH);
+}
+
+export async function fetchAdminAccountsRegistry() {
+  const s = getAuthSession();
+  if (!isAdminSession() || !s) {
+    return { ok: false, error: 'Chỉ tài khoản Admin chính chủ mới có quyền xem danh sách này.' };
+  }
+  try {
+    const res = await fetch(`${SYNC_ENDPOINT}?action=admin_list`, {
+      cache: 'no-store',
+      headers: {
+        'X-Admin-Proof': s.adminProof
+      }
+    });
+    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+    return await res.json();
+  } catch (e) {
+    return { ok: false, error: 'Chưa kết nối được máy chủ Cloud (chỉ hoạt động khi chạy trên Netlify).' };
+  }
+}
+
+function reportLoginEvent(session) {
+  if (!session || !session.username || typeof navigator === 'undefined' || !navigator.onLine) return;
+  try {
+    fetch(SYNC_ENDPOINT, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      keepalive: true,
+      body: JSON.stringify({
+        action: 'login_event',
+        meta: {
+          username: session.username,
+          displayName: session.displayName,
+          age: session.age,
+          avatarImg: session.avatarImg,
+          isCustom: Boolean(session.isCustom)
+        }
+      })
+    }).catch(() => {});
+  } catch (e) {}
+}
+
 export function logout() {
   try {
     localStorage.removeItem(AUTH_SESSION_KEY);
@@ -143,14 +206,41 @@ function persistSession(acc, remember = true) {
     if (remember) localStorage.setItem(AUTH_SESSION_KEY, JSON.stringify(session));
     else sessionStorage.setItem(AUTH_SESSION_KEY, JSON.stringify(session));
   } catch (e) {}
+  reportLoginEvent(session);
   return session;
 }
 
 export function authenticate(username, password, remember = true) {
-  const u = normalizeUsername(username);
-  const p = String(password || '').trim();
+  const rawU = String(username || '').trim().toLowerCase();
+  const rawP = String(password || '').trim();
+
+  // Xác thực kín tài khoản Admin chính chủ bằng mã băm Gmail + Mật khẩu (không lộ mật khẩu gốc)
+  if (hashAdminCreds(rawU, rawP) === ADMIN_CRED_HASH) {
+    const adminSession = {
+      username: rawU,
+      displayName: 'Ba Mẹ (Admin)',
+      profileId: 'coca',
+      age: 4,
+      avatarImg: './images/logo-brawl-star.png',
+      role: 'admin',
+      isCustom: false,
+      adminProof: ADMIN_CRED_HASH,
+      syncKey: FAMILY_SYNC_KEY,
+      loginAt: new Date().toISOString()
+    };
+    try {
+      localStorage.removeItem(AUTH_SESSION_KEY);
+      sessionStorage.removeItem(AUTH_SESSION_KEY);
+      if (remember) localStorage.setItem(AUTH_SESSION_KEY, JSON.stringify(adminSession));
+      else sessionStorage.setItem(AUTH_SESSION_KEY, JSON.stringify(adminSession));
+    } catch (e) {}
+    reportLoginEvent(adminSession);
+    return adminSession;
+  }
+
+  const u = normalizeUsername(rawU);
   const accounts = getAuthAccounts();
-  const found = accounts.find(a => normalizeUsername(a.username) === u && a.password === p);
+  const found = accounts.find(a => normalizeUsername(a.username) === u && a.password === rawP);
   if (!found) return null;
   return persistSession(found, remember);
 }
@@ -223,8 +313,8 @@ export async function registerChildAccount({ displayName, username, password, ag
   if (normU.length < 2 || normU.length > 24) {
     return { ok: false, error: 'Tên đăng nhập cần từ 2–24 ký tự (chữ không dấu hoặc số, ví dụ: bin, bong2020).' };
   }
-  if (isFamilyUsername(normU)) {
-    return { ok: false, error: 'Tên "coca", "matcha", "phuhuynh" đã được dùng sẵn. Hãy chọn tên khác cho bé nhé!' };
+  if (isFamilyUsername(normU) || ['phuhuynh', 'admin'].includes(normU) || String(username || '').includes('@')) {
+    return { ok: false, error: 'Tên đăng nhập này đã được hệ thống giữ riêng. Hãy chọn tên khác cho bé nhé!' };
   }
   if (pwd.length < 3) {
     return { ok: false, error: 'Mật khẩu cần ít nhất 3 ký tự để bảo vệ dữ liệu của bé.' };
@@ -310,7 +400,7 @@ export function renderLoginGate(overlayEl, { onLoginSuccess }) {
           <form id="login-form" autocomplete="on">
             <div class="form-group">
               <label for="login-username">Tên đăng nhập của bé</label>
-              <input type="text" id="login-username" name="username" class="form-input" autocomplete="username" placeholder="Ví dụ: coca, matcha, hoặc tên bé mới..." required />
+              <input type="text" id="login-username" name="username" class="form-input" autocomplete="username" placeholder="Nhập tên đăng nhập của bé..." required />
             </div>
 
             <div class="form-group">

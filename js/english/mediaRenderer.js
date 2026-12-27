@@ -87,3 +87,15 @@ export function hydrateSprites(rootEl) {
 export function speakEnglish(text, rate = 0.88) {
   sound.speak(text, 'en-US', rate);
 }
+
+export function speakEnglishSlow(text) {
+  sound.speak(text, 'en-US', 0.68);
+}
+
+export function stopSpeaking() {
+  try {
+    if (typeof window !== 'undefined' && window.speechSynthesis) {
+      window.speechSynthesis.cancel();
+    }
+  } catch (e) {}
+}

@@ -19,7 +19,7 @@ import { cocaWorkbooks } from './data/cocaWorkbooks.js';
 import { sound } from './audio.js';
 import { isZoomAllowed, setZoomAllowed } from './zoomControl.js';
 import { pullFromCloud, pushToCloudNow } from './cloudSync.js';
-import { getAuthAccounts, getAuthSession, isFamilyUsername, updateAccountPassword } from './auth.js';
+import { getAuthAccounts, getAuthSession, isFamilyUsername, isAdminSession, fetchAdminAccountsRegistry, updateAccountPassword } from './auth.js';
 
 let unlocked = false;
 
@@ -232,6 +232,21 @@ function renderDashboard(container, { onBack, onStateChange }) {
       </div>
     </div>
 
+    ${isAdminSession() ? `
+    <div class="parent-card" style="margin-top:16px; border:2px solid #FDBA74; background:linear-gradient(135deg,#FFFBEB,#FFFFFF);">
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:10px;">
+        <div>
+          <h3 style="margin:0 0 4px; color:#9A3412;">🛡️ Bảng Theo Dõi Tài Khoản Đăng Nhập (Chỉ Admin)</h3>
+          <p style="margin:0; font-size:0.86rem; color:#78350F; font-weight:700;">
+            Tài khoản Admin mặc định quản lý <strong>Bé Coca &amp; Bé Matcha</strong> và theo dõi toàn bộ tài khoản bạn bè đã đăng ký / đăng nhập trên hệ thống.
+          </p>
+        </div>
+        <button class="btn-primary" id="btn-refresh-admin-list" style="padding:8px 14px; font-size:0.86rem;">🔄 Làm mới danh sách</button>
+      </div>
+      <div id="admin-accounts-box" style="font-size:0.88rem; color:#475569; font-weight:700;">⏳ Đang tải danh sách tài khoản từ Cloud...</div>
+    </div>
+    ` : ''}
+
     <div class="parent-card" style="margin-top:16px;">
       <h3 style="margin-bottom:8px;">🔐 Đổi mật khẩu đăng nhập</h3>
       <div style="display:flex; gap:10px; flex-wrap:wrap; align-items:flex-end;">
@@ -323,6 +338,75 @@ function renderDashboard(container, { onBack, onStateChange }) {
   let selectedAvatarImg = currentAvatarImg;
 
   container.querySelector('#parent-back').onclick = () => { sound.playClick(); onBack(); };
+
+  if (isAdminSession()) {
+    const adminBox = container.querySelector('#admin-accounts-box');
+    const loadAdminList = async () => {
+      if (!adminBox) return;
+      adminBox.innerHTML = '⏳ Đang tải danh sách tài khoản từ Cloud...';
+      const res = await fetchAdminAccountsRegistry();
+      if (!res || !res.ok) {
+        adminBox.innerHTML = `<p style="color:#B45309; margin:0;">⚠️ ${(res && res.error) || 'Không tải được danh sách.'}</p>`;
+        return;
+      }
+      const rows = res.accounts || [];
+      if (!rows.length) {
+        adminBox.innerHTML = `<p style="margin:0; color:#64748B;">Chưa có lượt đăng nhập Cloud nào được ghi nhận (hệ thống sẽ tự ghi nhận ngay khi các tài khoản đăng nhập sau khi deploy).</p>`;
+        return;
+      }
+      const fmtTime = iso => {
+        if (!iso) return '—';
+        try {
+          const d = new Date(iso);
+          return `${String(d.getDate()).padStart(2, '0')}/${String(d.getMonth() + 1).padStart(2, '0')} ${String(d.getHours()).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0')}`;
+        } catch (e) { return '—'; }
+      };
+      const customCount = rows.filter(r => r.isCustom).length;
+      adminBox.innerHTML = `
+        <div style="display:flex; gap:10px; flex-wrap:wrap; margin-bottom:10px;">
+          <span class="ph-tag-blue">👥 Tổng tài khoản: <strong>${rows.length}</strong></span>
+          <span class="ph-tag-orange">👶 Tài khoản bạn bè mới: <strong>${customCount}</strong></span>
+        </div>
+        <div style="overflow-x:auto;">
+          <table style="width:100%; border-collapse:collapse; font-size:0.84rem; min-width:560px;">
+            <thead>
+              <tr style="background:#FFF7ED; color:#9A3412; text-align:left;">
+                <th style="padding:8px; border-bottom:2px solid #FED7AA;">Tài khoản</th>
+                <th style="padding:8px; border-bottom:2px solid #FED7AA;">Loại</th>
+                <th style="padding:8px; border-bottom:2px solid #FED7AA;">Tiến độ</th>
+                <th style="padding:8px; border-bottom:2px solid #FED7AA;">Thiết bị</th>
+                <th style="padding:8px; border-bottom:2px solid #FED7AA;">Đăng nhập gần nhất</th>
+              </tr>
+            </thead>
+            <tbody>
+              ${rows.map(r => `
+                <tr style="border-bottom:1px solid #F1F5F9;">
+                  <td style="padding:8px; display:flex; align-items:center; gap:8px;">
+                    <img src="${r.avatarImg || './images/avatars/dino-mint.png'}" alt="" style="width:28px; height:28px; border-radius:8px; object-fit:contain; background:#F8FAFC;" />
+                    <div>
+                      <div style="font-weight:900; color:#0F172A;">${r.displayName || r.username}</div>
+                      <div style="font-size:0.76rem; color:#64748B;">@${r.username} • ${r.loginCount || 1} lượt</div>
+                    </div>
+                  </td>
+                  <td style="padding:8px;">
+                    ${r.isCustom
+                      ? '<span style="background:#EFF6FF; color:#1D4ED8; padding:2px 8px; border-radius:999px; font-weight:800; font-size:0.75rem;">👶 Bé mới</span>'
+                      : '<span style="background:#FEF3C7; color:#B45309; padding:2px 8px; border-radius:999px; font-weight:800; font-size:0.75rem;">🏠 Gia đình</span>'}
+                  </td>
+                  <td style="padding:8px; font-weight:800;">⭐ ${r.totalStars || 0} • 🪙 ${r.coins || 0} • 🎁 ${r.unlockedStickersCount || 0}</td>
+                  <td style="padding:8px; color:#475569;">${r.device || '—'}</td>
+                  <td style="padding:8px; color:#0F766E; font-weight:800;">${fmtTime(r.lastLoginAt || r.lastSyncAt)}</td>
+                </tr>
+              `).join('')}
+            </tbody>
+          </table>
+        </div>
+      `;
+    };
+    const refreshBtn = container.querySelector('#btn-refresh-admin-list');
+    if (refreshBtn) refreshBtn.onclick = () => { sound.playClick(); loadAdminList(); };
+    loadAdminList();
+  }
 
   container.querySelectorAll('[data-switch-prof]').forEach(btn => {
     btn.onclick = () => {

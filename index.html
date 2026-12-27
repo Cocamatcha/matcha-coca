@@ -39,59 +39,6 @@
           <button class="mega-link mega-trigger" id="btn-mega-explore" aria-expanded="false">
             Khám phá <span class="mega-caret">▾</span>
           </button>
-          <div class="mega-panel hidden" id="mega-explore-panel">
-            <div class="mega-col">
-              <div class="mega-col-title">Độ tuổi học tập</div>
-              <button class="mega-item" data-mega-action="preschool">
-                <span class="clay-icon clay-xs clay-main clay-pos-0-0"></span>
-                <span><strong>Mầm non (3–5t)</strong><small>20 tập × 40 câu tư duy</small></span>
-              </button>
-              <button class="mega-item" data-mega-action="preprimary">
-                <span class="clay-icon clay-xs clay-main clay-pos-1-0"></span>
-                <span><strong>Tiền tiểu học (5–6t)</strong><small>Tập tô 29 chữ &amp; 240 câu</small></span>
-              </button>
-              <button class="mega-item" data-mega-action="primary">
-                <span class="clay-icon clay-xs clay-main clay-pos-2-0"></span>
-                <span><strong>Tiểu học (Lớp 1–5)</strong><small>760 câu chuẩn GDPT 2018</small></span>
-              </button>
-            </div>
-            <div class="mega-col">
-              <div class="mega-col-title">Phòng thi &amp; Ngoại ngữ</div>
-              <button class="mega-item" data-mega-action="hk1">
-                <span class="clay-icon clay-xs clay-extra clay-pos-1-1"></span>
-                <span><strong>Ôn thi HK1 Lớp 2</strong><small>Anh 28/12 • Toán &amp; TV 06/01</small></span>
-              </button>
-              <button class="mega-item" data-mega-action="arena">
-                <span class="clay-icon clay-xs clay-main clay-pos-1-1"></span>
-                <span><strong>Phòng Luyện Thi</strong><small>Violympic • Trạng Nguyên • IOE</small></span>
-              </button>
-              <button class="mega-item" data-mega-action="english">
-                <span class="clay-icon clay-xs clay-main clay-pos-0-1"></span>
-                <span><strong>Tiếng Anh liên cấp</strong><small>5 cấp độ + Alice Lớp 3</small></span>
-              </button>
-            </div>
-            <div class="mega-col mega-featured-col">
-              <div class="mega-col-title">Đổi nhanh hồ sơ bé</div>
-              <div class="mega-featured-card">
-                <div class="dual-profile-switcher" id="profile-switcher-bar" role="group" aria-label="Chọn nhanh Bé Coca hoặc Bé Matcha">
-                  <button class="prof-chip" data-prof-id="coca" title="Chuyển sang Bé Coca (4 tuổi)">
-                    <img src="./images/brawl-colt.png" alt="Coca" class="prof-chip-img" />
-                    <span>Coca (4t)</span>
-                  </button>
-                  <button class="prof-chip" data-prof-id="matcha" title="Chuyển sang Bé Matcha (7 tuổi)">
-                    <img src="./images/brawl-jessie.png" alt="Matcha" class="prof-chip-img" />
-                    <span>Matcha (7t)</span>
-                  </button>
-                </div>
-                <p style="font-size:0.8rem; color:#64748B; font-weight:700; margin-top:8px;">Mỗi bé có sao, sticker, thú cưng &amp; lịch sử riêng biệt.</p>
-                <div style="display:flex; gap:8px; margin-top:10px; flex-wrap:wrap;">
-                  <button class="btn-secondary" id="btn-mute" style="flex:1; padding:6px 10px; font-size:0.82rem;">🔊 Âm thanh</button>
-                  <button class="btn-secondary" id="btn-toggle-zoom" style="flex:1; padding:6px 10px; font-size:0.82rem;">🔒 Zoom: Cố định</button>
-                  <button class="btn-secondary" id="btn-logout" style="width:100%; padding:6px 10px; font-size:0.82rem;">🚪 Đăng xuất</button>
-                </div>
-              </div>
-            </div>
-          </div>
         </div>
         <button class="mega-link" id="nav-arena">Luyện thi</button>
         <button class="mega-link" id="nav-english">Tiếng Anh</button>
@@ -111,6 +58,70 @@
         </button>
       </div>
     </header>
+
+    <!-- Mega Panel đặt NGOÀI header để không bao giờ bị cắt bởi backdrop-filter hay overflow-x trên điện thoại/máy tính -->
+    <div id="mega-explore-backdrop" class="mega-backdrop hidden" aria-hidden="true"></div>
+    <div class="mega-panel hidden" id="mega-explore-panel" role="dialog" aria-label="Menu Khám phá">
+      <div class="mega-panel-mobile-head">
+        <strong>🧭 Khám phá nhanh</strong>
+        <button type="button" class="mega-close-btn" id="btn-close-mega" aria-label="Đóng menu">✕</button>
+      </div>
+      <div class="mega-col">
+        <div class="mega-col-title">Độ tuổi học tập</div>
+        <button class="mega-item" data-mega-action="preschool">
+          <span class="clay-icon clay-xs clay-main clay-pos-0-0"></span>
+          <span><strong>Mầm non (3–5t)</strong><small>20 tập × 40 câu tư duy</small></span>
+        </button>
+        <button class="mega-item" data-mega-action="preprimary">
+          <span class="clay-icon clay-xs clay-main clay-pos-1-0"></span>
+          <span><strong>Tiền tiểu học (5–6t)</strong><small>Tập tô 29 chữ &amp; 240 câu</small></span>
+        </button>
+        <button class="mega-item" data-mega-action="primary">
+          <span class="clay-icon clay-xs clay-main clay-pos-2-0"></span>
+          <span><strong>Tiểu học (Lớp 1–5)</strong><small>760 câu chuẩn GDPT 2018</small></span>
+        </button>
+      </div>
+      <div class="mega-col">
+        <div class="mega-col-title">Phòng thi &amp; Ngoại ngữ</div>
+        <button class="mega-item" data-mega-action="hk1">
+          <span class="clay-icon clay-xs clay-extra clay-pos-1-1"></span>
+          <span><strong>Ôn thi HK1 Lớp 2</strong><small>15 Đề Toán • 6 Đề TV • Đề cương Anh</small></span>
+        </button>
+        <button class="mega-item" data-mega-action="arena">
+          <span class="clay-icon clay-xs clay-main clay-pos-1-1"></span>
+          <span><strong>Phòng Luyện Thi</strong><small>Violympic • Trạng Nguyên • IOE</small></span>
+        </button>
+        <button class="mega-item" data-mega-action="english">
+          <span class="clay-icon clay-xs clay-main clay-pos-0-1"></span>
+          <span><strong>Tiếng Anh liên cấp</strong><small>5 cấp • Phonics • Mic • 60 câu Ba Mẹ</small></span>
+        </button>
+        <button class="mega-item" data-mega-action="arcade">
+          <span class="clay-icon clay-xs clay-tabs clay-pos-1-0"></span>
+          <span><strong>Khu Game Tự Học (5 Trò Chơi)</strong><small>Bóng bay • Chuột chũi • Cầu kho báu • Vòng quay</small></span>
+        </button>
+      </div>
+      <div class="mega-col mega-featured-col">
+        <div class="mega-col-title">Đổi nhanh hồ sơ bé</div>
+        <div class="mega-featured-card">
+          <div class="dual-profile-switcher" id="profile-switcher-bar" role="group" aria-label="Chọn nhanh hồ sơ bé">
+            <button class="prof-chip" data-prof-id="coca" title="Chuyển sang Bé Coca (4 tuổi)">
+              <img src="./images/brawl-colt.png" alt="Coca" class="prof-chip-img" />
+              <span>Coca (4t)</span>
+            </button>
+            <button class="prof-chip" data-prof-id="matcha" title="Chuyển sang Bé Matcha (7 tuổi)">
+              <img src="./images/brawl-jessie.png" alt="Matcha" class="prof-chip-img" />
+              <span>Matcha (7t)</span>
+            </button>
+          </div>
+          <p style="font-size:0.8rem; color:#64748B; font-weight:700; margin-top:8px;">Mỗi bé có sao, xu, sticker, thú cưng &amp; lịch sử riêng biệt.</p>
+          <div style="display:flex; gap:8px; margin-top:10px; flex-wrap:wrap;">
+            <button class="btn-secondary" id="btn-mute" style="flex:1; padding:6px 10px; font-size:0.82rem;">🔊 Âm thanh</button>
+            <button class="btn-secondary" id="btn-toggle-zoom" style="flex:1; padding:6px 10px; font-size:0.82rem;">🔒 Zoom: Cố định</button>
+            <button class="btn-secondary" id="btn-logout" style="width:100%; padding:6px 10px; font-size:0.82rem;">🚪 Đăng xuất</button>
+          </div>
+        </div>
+      </div>
+    </div>
 
     <main id="main-content" class="container"></main>
   </div>

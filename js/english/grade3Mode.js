@@ -1,7 +1,10 @@
 // Chế độ đầy đủ cho Lớp 3: Alice English · Grade 3 (alice3.progress.v1)
 // 11 bài (Starter + Unit 1–10), 12 game, 8 dạng luyện tập, kiểm tra 20 câu, 8 Story time, Shadowing
-import { renderMediaHtml, hydrateSprites, speakEnglish } from './mediaRenderer.js';
-import { loadTrackProgress, awardTrackStars } from './enStorage.js';
+import { renderMediaHtml, hydrateSprites, speakEnglish, speakEnglishSlow, stopSpeaking } from './mediaRenderer.js';
+import { loadTrackProgress, awardTrackStars, toggleFavoriteVocab, toggleMasteredVocab } from './enStorage.js';
+import { renderPhonicsTab } from './phonicsMode.js';
+import { renderMicStudio } from './micStudio.js';
+import { renderStudyPlan30Tab } from './studyPlan30.js';
 import { sound } from '../audio.js';
 import { renderClayVisual } from '../clayIcons.js';
 
@@ -58,18 +61,24 @@ export function renderGrade3Track(container, trackMeta, data, { onProgressUpdate
         } : null
       }));
 
-  let activeTab = 'units'; // units | practice | games | exam | stories | shadowing
+  const isPreschool = ['preschool', 'pre_primary'].includes(trackMeta.id);
+  let activeTab = 'units'; // units | phonics | practice | games | exam | stories | shadowing
   let activeUnitIdx = 0;
+  let vocabFilter = 'all'; // all | unmastered | favorite
 
   function renderShell() {
+    stopSpeaking();
     const prog = loadTrackProgress(trackMeta.storage_key, trackMeta.id);
+    const modeLabel = isPreschool
+      ? `👶 Chế độ Mầm non – Tiền tiểu học • Nghe • Nhìn • Phonics • Mic Studio`
+      : `🌟 Đầy đủ 7 chế độ • ${units.length} Bài • Phonics • 12 Game • Mic Studio`;
 
     container.innerHTML = `
       <div class="en-track-header g3-header">
         <div class="en-track-title-group">
-          <span class="en-full-badge">🌟 Đầy đủ 6 chế độ • ${units.length} Bài • 12 Game • 8 Luyện tập • ${stories.length} Story</span>
+          <span class="en-full-badge">${modeLabel}</span>
           <h2 class="en-track-h2">🌟 ${(data.meta && data.meta.app_name) || data.title_vi || trackMeta.level}</h2>
-          <p class="en-track-sub">${(data.meta && data.meta.curriculum) || trackMeta.title_vi || trackMeta.level} • Kho riêng: <strong>⭐ ${prog.stars}</strong> • Đã xong <strong>${prog.completedUnitCodes.length}/${units.length}</strong> bài ${prog.bestExamScore !== null ? `• Thi tốt nhất: <strong>${prog.bestExamScore}/20</strong>` : ''}</p>
+          <p class="en-track-sub">${(data.meta && data.meta.curriculum) || trackMeta.title_vi || trackMeta.level} • Kho riêng: <strong>⭐ ${prog.stars}</strong> • Đã thuộc <strong>${prog.masteredVocabIds.length}/${allVocab.length}</strong> từ • Đã xong <strong>${prog.completedUnitCodes.length}/${units.length}</strong> bài ${prog.bestExamScore !== null ? `• Thi tốt nhất: <strong>${prog.bestExamScore}/20</strong>` : ''}</p>
         </div>
       </div>
 
@@ -77,6 +86,10 @@ export function renderGrade3Track(container, trackMeta, data, { onProgressUpdate
         <button class="pastel-tile pt-mint ${activeTab === 'units' ? 'active' : ''}" data-tab="units">
           <span class="clay-icon clay-tabs clay-pos-0-0" aria-hidden="true"></span>
           <span>Học từ</span>
+        </button>
+        <button class="pastel-tile pt-sky ${activeTab === 'phonics' ? 'active' : ''}" data-tab="phonics">
+          <span class="clay-icon clay-tabs clay-pos-1-1" aria-hidden="true"></span>
+          <span>Phonics</span>
         </button>
         <button class="pastel-tile pt-yellow ${activeTab === 'games' ? 'active' : ''}" data-tab="games">
           <span class="clay-icon clay-tabs clay-pos-1-0" aria-hidden="true"></span>
@@ -96,7 +109,11 @@ export function renderGrade3Track(container, trackMeta, data, { onProgressUpdate
         </button>
         <button class="pastel-tile pt-peach ${activeTab === 'shadowing' ? 'active' : ''}" data-tab="shadowing">
           <span class="clay-icon clay-tabs clay-pos-2-1" aria-hidden="true"></span>
-          <span>Shadowing</span>
+          <span>Luyện nói</span>
+        </button>
+        <button class="pastel-tile pt-mint ${activeTab === 'plan30' ? 'active' : ''}" data-tab="plan30">
+          <span class="clay-icon clay-tabs clay-pos-0-0" aria-hidden="true"></span>
+          <span>30 ngày</span>
         </button>
       </div>
 
@@ -113,11 +130,23 @@ export function renderGrade3Track(container, trackMeta, data, { onProgressUpdate
 
     const stage = container.querySelector('#g3-stage');
     if (activeTab === 'units') renderUnitsTab(stage);
+    else if (activeTab === 'phonics') renderPhonicsTab(stage, trackMeta, { addStars });
     else if (activeTab === 'practice') renderPracticeTab(stage);
     else if (activeTab === 'games') renderGamesTab(stage);
     else if (activeTab === 'exam') renderExam20(stage);
     else if (activeTab === 'stories') renderStoriesTab(stage);
-    else if (activeTab === 'shadowing') renderShadowingTab(stage);
+    else if (activeTab === 'shadowing') renderMicStudio(stage, trackMeta, { allVocab, allSentences, addStars });
+    else if (activeTab === 'plan30') {
+      renderStudyPlan30Tab(stage, trackMeta, {
+        units,
+        addStars,
+        onJumpTab: (tabName, unitIdx) => {
+          if (typeof unitIdx === 'number' && units[unitIdx]) activeUnitIdx = unitIdx;
+          activeTab = tabName || 'units';
+          renderShell();
+        }
+      });
+    }
   }
 
   function addStars(n, meta = {}) {
@@ -125,10 +154,19 @@ export function renderGrade3Track(container, trackMeta, data, { onProgressUpdate
     if (onProgressUpdate) onProgressUpdate();
   }
 
-  // ===== TAB 1: 11 BÀI HỌC (Starter + Unit 1–10) =====
+  // ===== TAB 1: BÀI HỌC & TỪ VỰNG (Có lọc từ chưa thuộc, nghe chậm 0.75x & mẹo Ba Mẹ dạy con) =====
   function renderUnitsTab(stage) {
     const unit = units[activeUnitIdx] || units[0];
     const prog = loadTrackProgress(trackMeta.storage_key, trackMeta.id);
+    const rawVocab = unit.vocab || [];
+    const filteredVocab = rawVocab.filter(v => {
+      if (vocabFilter === 'unmastered') return !prog.masteredVocabIds.includes(v.id);
+      if (vocabFilter === 'favorite') return prog.favoriteVocabIds.includes(v.id);
+      return true;
+    });
+    const parentCoachTip = isPreschool
+      ? `Ba mẹ bấm 🐢 Nghe chậm 0.75x, chỉ tay vào hình rồi hỏi bé đọc theo. Sau đó sang mục "Phonics" hoặc "Trò chơi" để bé nhớ tự nhiên nhé!`
+      : `Ba mẹ cho bé nghe mẫu 2 lần, đánh dấu ❤️ các từ bé hay quên để ôn lại bằng bộ lọc "Chỉ từ chưa thuộc", rồi sang "Luyện nói" thu âm giọng bé!`;
 
     stage.innerHTML = `
       <div class="en-unit-pills">
@@ -148,18 +186,45 @@ export function renderGrade3Track(container, trackMeta, data, { onProgressUpdate
         <button class="btn-primary en-touch-btn" id="btn-mark-unit">✅ Hoàn thành ${unit.label} (+2 ⭐)</button>
       </div>
 
-      <div class="g3-vocab-grid">
-        ${(unit.vocab || []).map(v => `
-          <button class="g3-vocab-card" data-say="${v.en}">
-            ${renderMediaHtml(v.media, v.en, 'md')}
-            <div class="g3-v-en">${v.en}</div>
-            ${v.ipa ? `<div class="g3-v-ipa">${v.ipa}</div>` : ''}
-            ${v.read ? `<div class="g3-v-read">Đọc: ${v.read}</div>` : ''}
-            <div class="g3-v-vi">${v.vi}</div>
-            <span class="g3-v-spk">🔊 Nghe</span>
-          </button>
-        `).join('')}
+      <div class="ph-parent-tip" style="margin-bottom:12px;">
+        💡 <strong>Mẹo cho Ba Mẹ dạy con tại nhà:</strong> ${parentCoachTip}
       </div>
+
+      <div class="en-filter-bar">
+        <button class="en-filter-pill ${vocabFilter === 'all' ? 'active' : ''}" data-vf="all">📚 Tất cả (${rawVocab.length})</button>
+        <button class="en-filter-pill ${vocabFilter === 'unmastered' ? 'active' : ''}" data-vf="unmastered">🎯 Chưa thuộc (${rawVocab.filter(v => !prog.masteredVocabIds.includes(v.id)).length})</button>
+        <button class="en-filter-pill ${vocabFilter === 'favorite' ? 'active' : ''}" data-vf="favorite">❤️ Từ khó (${rawVocab.filter(v => prog.favoriteVocabIds.includes(v.id)).length})</button>
+      </div>
+
+      ${filteredVocab.length === 0 ? `
+        <div class="en-done-box" style="padding:20px;">
+          <p style="margin:0; font-weight:800; color:#0F766E;">🎉 Tuyệt vời! Không còn từ nào trong mục lọc này.</p>
+        </div>
+      ` : `
+        <div class="g3-vocab-grid">
+          ${filteredVocab.map(v => {
+            const isMastered = prog.masteredVocabIds.includes(v.id);
+            const isFav = prog.favoriteVocabIds.includes(v.id);
+            return `
+              <div class="g3-vocab-card ${isMastered ? 'mastered' : ''}" data-say="${v.en}">
+                <div class="v-card-tools">
+                  <button type="button" class="v-mini-btn ${isFav ? 'active-fav' : ''}" data-fav="${v.id}" title="Đánh dấu từ khó">${isFav ? '❤️' : '🤍'}</button>
+                  <button type="button" class="v-mini-btn ${isMastered ? 'active-ok' : ''}" data-master="${v.id}" title="Đánh dấu bé đã thuộc">${isMastered ? '✅' : '⭕'}</button>
+                </div>
+                ${renderMediaHtml(v.media, v.en, 'md')}
+                <div class="g3-v-en">${v.en}</div>
+                ${v.ipa ? `<div class="g3-v-ipa">${v.ipa}</div>` : ''}
+                ${v.read ? `<div class="g3-v-read">Đọc: ${v.read}</div>` : ''}
+                <div class="g3-v-vi">${v.vi}</div>
+                <div class="v-audio-row">
+                  <button type="button" class="v-spk-btn" data-say="${v.en}">🔊 Nghe</button>
+                  <button type="button" class="v-spk-btn slow" data-say-slow="${v.en}">🐢 0.75x</button>
+                </div>
+              </div>
+            `;
+          }).join('')}
+        </div>
+      `}
 
       <div class="en-sample-box">
         <div class="en-sample-title">💬 Mẫu câu trọng tâm (${unit.label}):</div>
@@ -180,8 +245,40 @@ export function renderGrade3Track(container, trackMeta, data, { onProgressUpdate
         renderUnitsTab(stage);
       };
     });
-    stage.querySelectorAll('.g3-vocab-card').forEach(btn => {
-      btn.onclick = () => speakEnglish(btn.dataset.say, 0.88);
+    stage.querySelectorAll('.en-filter-pill').forEach(btn => {
+      btn.onclick = () => {
+        sound.playClick();
+        vocabFilter = btn.dataset.vf;
+        renderUnitsTab(stage);
+      };
+    });
+    stage.querySelectorAll('.g3-vocab-card').forEach(card => {
+      card.onclick = e => {
+        if (e.target.closest('button')) return;
+        speakEnglish(card.dataset.say, 0.88);
+      };
+    });
+    stage.querySelectorAll('.v-spk-btn[data-say]').forEach(btn => {
+      btn.onclick = e => { e.stopPropagation(); speakEnglish(btn.dataset.say, 0.88); };
+    });
+    stage.querySelectorAll('.v-spk-btn[data-say-slow]').forEach(btn => {
+      btn.onclick = e => { e.stopPropagation(); speakEnglishSlow(btn.dataset.saySlow); };
+    });
+    stage.querySelectorAll('[data-fav]').forEach(btn => {
+      btn.onclick = e => {
+        e.stopPropagation();
+        sound.playClick();
+        toggleFavoriteVocab(trackMeta.storage_key, trackMeta.id, btn.dataset.fav);
+        renderUnitsTab(stage);
+      };
+    });
+    stage.querySelectorAll('[data-master]').forEach(btn => {
+      btn.onclick = e => {
+        e.stopPropagation();
+        sound.playCorrect();
+        toggleMasteredVocab(trackMeta.storage_key, trackMeta.id, btn.dataset.master);
+        renderUnitsTab(stage);
+      };
     });
     stage.querySelectorAll('.en-sentence-chip').forEach(btn => {
       btn.onclick = () => speakEnglish(btn.dataset.say, 0.86);
@@ -193,18 +290,31 @@ export function renderGrade3Track(container, trackMeta, data, { onProgressUpdate
     };
   }
 
-  // ===== TAB 2: 8 DẠNG LUYỆN TẬP =====
+  // ===== TAB 2: 8 DẠNG LUYỆN TẬP (Phân hóa thông minh Mầm non vs Tiểu học) =====
   function renderPracticeTab(stage) {
+    const advancedForKids = ['p5', 'p6', 'p7'];
+    const orderedModes = isPreschool
+      ? [...PRACTICE_MODES.filter(m => !advancedForKids.includes(m.id)), ...PRACTICE_MODES.filter(m => advancedForKids.includes(m.id))]
+      : PRACTICE_MODES;
+
     stage.innerHTML = `
-      <div class="en-fc-meta">Chọn 1 trong 8 dạng luyện tập Tiếng Anh (${trackMeta.level}):</div>
+      <div class="en-fc-meta">
+        ${isPreschool
+          ? `👶 Gợi ý cho ${trackMeta.level}: Ưu tiên 5 mục <strong>Nghe – Nhìn – Nói</strong> ở đầu (3 mục viết/chính tả dành cho bé muốn thử sức nâng cao):`
+          : `Chọn 1 trong 8 dạng luyện tập Tiếng Anh (${trackMeta.level}):`}
+      </div>
       <div class="g3-hub-grid">
-        ${PRACTICE_MODES.map(m => `
-          <button class="g3-hub-card" data-pid="${m.id}">
-            <span class="g3-hub-icon">${renderClayVisual(m.icon, 'sm')}</span>
-            <strong>${m.name}</strong>
-            <small>${m.desc}</small>
-          </button>
-        `).join('')}
+        ${orderedModes.map(m => {
+          const isAdv = isPreschool && advancedForKids.includes(m.id);
+          return `
+            <button class="g3-hub-card ${isAdv ? 'adv-soft' : ''}" data-pid="${m.id}">
+              <span class="g3-hub-icon">${renderClayVisual(m.icon, 'sm')}</span>
+              <strong>${m.name}</strong>
+              <small>${m.desc}</small>
+              ${isAdv ? `<span class="en-adv-tag">⭐ Nâng cao (Tiểu học)</span>` : ''}
+            </button>
+          `;
+        }).join('')}
       </div>
     `;
 
@@ -212,14 +322,14 @@ export function renderGrade3Track(container, trackMeta, data, { onProgressUpdate
       btn.onclick = () => {
         sound.playClick();
         const pid = btn.dataset.pid;
-        if (pid === 'p1') runFlashcardDeck(stage, allVocab.slice(0, 12), () => renderPracticeTab(stage));
+        if (pid === 'p1') runFlashcardDeck(stage, allVocab, () => renderPracticeTab(stage));
         else if (pid === 'p2') runQuizRound(stage, allVocab, 'listen', 'Nghe & Chọn tranh', () => renderPracticeTab(stage));
         else if (pid === 'p3') runQuizRound(stage, allVocab, 'pic2word', 'Nhìn tranh chọn từ', () => renderPracticeTab(stage));
         else if (pid === 'p4') runQuizRound(stage, allVocab, 'en2vi', 'Đọc từ chọn nghĩa Việt', () => renderPracticeTab(stage));
         else if (pid === 'p5') runMissingLetter(stage, allVocab, () => renderPracticeTab(stage));
         else if (pid === 'p6') runSentenceBuilder(stage, allSentences, () => renderPracticeTab(stage));
         else if (pid === 'p7') runDictation(stage, allVocab, () => renderPracticeTab(stage));
-        else if (pid === 'p8') renderShadowingTab(stage);
+        else if (pid === 'p8') renderMicStudio(stage, trackMeta, { allVocab, allSentences, addStars });
       };
     });
   }
@@ -556,15 +666,45 @@ export function renderGrade3Track(container, trackMeta, data, { onProgressUpdate
   }
 
   // ===== SHARED MINI-GAME RUNNERS FOR PRACTICE & 12 GAMES =====
-  function runFlashcardDeck(stage, deck, onBack) {
+  function runFlashcardDeck(stage, fullDeck, onBack) {
     let i = 0;
     let flip = false;
+    let onlyUnmastered = false;
+
     function draw() {
+      const prog = loadTrackProgress(trackMeta.storage_key, trackMeta.id);
+      const deck = onlyUnmastered
+        ? fullDeck.filter(w => !prog.masteredVocabIds.includes(w.id))
+        : fullDeck;
+
+      if (!deck.length) {
+        stage.innerHTML = `
+          <button class="btn-icon-back" id="sub-back">← Quay lại</button>
+          <div class="en-done-box" style="margin-top:14px;">
+            <div class="en-done-emoji">🏆✨</div>
+            <h3>Bé đã thuộc hết toàn bộ thẻ từ vựng rồi!</h3>
+            <button class="btn-primary en-touch-btn" id="fc-show-all">Xem lại tất cả thẻ</button>
+          </div>
+        `;
+        stage.querySelector('#sub-back').onclick = onBack;
+        stage.querySelector('#fc-show-all').onclick = () => { onlyUnmastered = false; i = 0; draw(); };
+        return;
+      }
+
+      if (i >= deck.length) i = 0;
       const w = deck[i];
+      const isMastered = prog.masteredVocabIds.includes(w.id);
+      const isFav = prog.favoriteVocabIds.includes(w.id);
+
       stage.innerHTML = `
-        <button class="btn-icon-back" id="sub-back">← Quay lại</button>
+        <div style="display:flex; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap;">
+          <button class="btn-icon-back" id="sub-back">← Quay lại</button>
+          <button class="en-filter-pill ${onlyUnmastered ? 'active' : ''}" id="fc-toggle-unmastered">
+            🎯 ${onlyUnmastered ? 'Đang lọc: Chỉ thẻ chưa thuộc' : 'Chỉ học thẻ chưa thuộc'}
+          </button>
+        </div>
         <div class="en-fc-wrap" style="margin-top:12px;">
-          <div class="en-fc-meta">Thẻ ${i + 1}/${deck.length}</div>
+          <div class="en-fc-meta">Thẻ ${i + 1}/${deck.length} ${isMastered ? '• ✅ Đã thuộc' : ''}</div>
           <button class="en-flashcard ${flip ? 'flipped' : ''}" id="sub-fc">
             ${renderMediaHtml(w.media, w.en, 'lg')}
             <div class="en-fc-word">${w.en}</div>
@@ -575,16 +715,25 @@ export function renderGrade3Track(container, trackMeta, data, { onProgressUpdate
           <div class="en-fc-controls">
             <button class="btn-secondary en-touch-btn" id="sub-prev">← Trước</button>
             <button class="btn-primary en-touch-btn" id="sub-spk">🔊 Nghe</button>
+            <button class="btn-secondary en-touch-btn" id="sub-slow">🐢 0.75x</button>
             <button class="btn-secondary en-touch-btn" id="sub-next">Tiếp →</button>
+          </div>
+          <div class="en-fc-controls" style="margin-top:10px;">
+            <button class="btn-secondary" id="fc-fav" style="padding:8px 14px; font-size:0.86rem;">${isFav ? '❤️ Đã lưu từ khó' : '🤍 Đánh dấu từ khó'}</button>
+            <button class="btn-secondary" id="fc-master" style="padding:8px 14px; font-size:0.86rem;">${isMastered ? '✅ Bé đã thuộc' : '⭕ Đánh dấu đã thuộc'}</button>
           </div>
         </div>
       `;
       hydrateSprites(stage);
       stage.querySelector('#sub-back').onclick = onBack;
+      stage.querySelector('#fc-toggle-unmastered').onclick = () => { sound.playClick(); onlyUnmastered = !onlyUnmastered; i = 0; flip = false; draw(); };
       stage.querySelector('#sub-fc').onclick = () => { flip = !flip; speakEnglish(w.en, 0.9); draw(); };
       stage.querySelector('#sub-spk').onclick = () => speakEnglish(w.en, 0.9);
+      stage.querySelector('#sub-slow').onclick = () => speakEnglishSlow(w.en);
       stage.querySelector('#sub-prev').onclick = () => { i = (i - 1 + deck.length) % deck.length; flip = false; draw(); };
       stage.querySelector('#sub-next').onclick = () => { i = (i + 1) % deck.length; flip = false; draw(); };
+      stage.querySelector('#fc-fav').onclick = () => { sound.playClick(); toggleFavoriteVocab(trackMeta.storage_key, trackMeta.id, w.id); draw(); };
+      stage.querySelector('#fc-master').onclick = () => { sound.playCorrect(); toggleMasteredVocab(trackMeta.storage_key, trackMeta.id, w.id); draw(); };
     }
     draw();
   }
@@ -829,7 +978,10 @@ export function renderGrade3Track(container, trackMeta, data, { onProgressUpdate
         <div class="en-fc-wrap">
           ${renderMediaHtml(w.media, w.en, 'md')}
           <div class="en-fc-vi" style="margin:8px 0;">${w.vi}</div>
-          <button class="btn-secondary en-touch-btn" id="dc-spk">🔊 Nghe từ</button>
+          <div style="display:flex; gap:8px; justify-content:center; flex-wrap:wrap;">
+            <button class="btn-secondary en-touch-btn" id="dc-spk">🔊 Nghe từ</button>
+            <button class="btn-secondary en-touch-btn" id="dc-slow">🐢 Nghe chậm 0.75x</button>
+          </div>
           <input type="text" id="dc-input" class="form-input" placeholder="Gõ từ tiếng Anh..." style="max-width:280px; text-align:center; margin:14px auto; font-size:1.15rem;" />
           <div id="dc-fb" style="min-height:24px; font-weight:800; margin-bottom:10px;"></div>
           <button class="btn-primary en-touch-btn" id="dc-check">Kiểm tra</button>
@@ -839,10 +991,13 @@ export function renderGrade3Track(container, trackMeta, data, { onProgressUpdate
       setTimeout(() => speakEnglish(w.en, 0.85), 160);
       stage.querySelector('#sub-back').onclick = onBack;
       stage.querySelector('#dc-spk').onclick = () => speakEnglish(w.en, 0.85);
-      stage.querySelector('#dc-check').onclick = () => {
-        const val = stage.querySelector('#dc-input').value.trim().toLowerCase();
+      stage.querySelector('#dc-slow').onclick = () => speakEnglishSlow(w.en);
+      const inputEl = stage.querySelector('#dc-input');
+      const doCheck = () => {
+        const clean = s => String(s || '').trim().toLowerCase().replace(/[.,!?;:]+$/g, '').replace(/\s+/g, ' ');
+        const val = clean(inputEl.value);
         const fb = stage.querySelector('#dc-fb');
-        if (val === w.en.toLowerCase()) {
+        if (val === clean(w.en)) {
           sound.playCorrect();
           fb.style.color = '#2E7D32';
           fb.textContent = '🎉 Đúng chính tả rồi!';
@@ -850,10 +1005,12 @@ export function renderGrade3Track(container, trackMeta, data, { onProgressUpdate
           setTimeout(draw, 500);
         } else {
           sound.playWrong();
-          fb.style.color = '#C62828';
-          fb.textContent = `💡 Gợi ý: bắt đầu bằng chữ "${w.en[0]}" (${w.en.length} chữ cái)`;
+          fb.style.color = '#B45309';
+          fb.textContent = `💛 Gần đúng rồi! Gợi ý: bắt đầu bằng chữ "${w.en[0]}" (${w.en.length} chữ cái)`;
         }
       };
+      stage.querySelector('#dc-check').onclick = doCheck;
+      inputEl.addEventListener('keydown', e => { if (e.key === 'Enter') doCheck(); });
     }
     draw();
   }

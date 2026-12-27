@@ -3,6 +3,7 @@
 import { loadTrackProgress } from './enStorage.js';
 import { renderStarterTrack } from './starterMode.js';
 import { renderGrade3Track } from './grade3Mode.js';
+import { renderParentHomeEnglish } from './parentHomeEnglish.js';
 import { sound } from '../audio.js';
 import { setScratchpadVisible } from '../scratchpad.js';
 
@@ -61,11 +62,14 @@ export async function renderEnglishHub(container, { onBack, initialTrackId = 'pr
           <span class="en-iso-pill" title="Mỗi cấp lưu vào storage_key riêng biệt">🔒 Tiến độ cô lập theo từng cấp</span>
         </div>
 
-        <section class="en-hub-banner">
+        <section class="en-hub-banner" style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px;">
           <div>
             <div class="en-hub-kicker">🇬🇧 ${config.hub_name} • Cô giáo: ${config.homeroom_teacher || 'Mẹ Nấm'}</div>
             <h1 class="en-hub-title">Chọn cấp độ Tiếng Anh của bé</h1>
           </div>
+          <button class="btn-primary en-touch-btn" id="btn-open-parent-home-en" style="background:linear-gradient(135deg,#F59E0B,#EA580C);">
+            🏡 60 câu Ba Mẹ nói cùng con
+          </button>
         </section>
 
         <nav class="en-track-nav" aria-label="Điều hướng 5 cấp Tiếng Anh">
@@ -88,7 +92,7 @@ export async function renderEnglishHub(container, { onBack, initialTrackId = 'pr
                 </div>
                 <strong class="en-tb-level">${t.level}</strong>
                 <span class="en-tb-age">${t.age_range}</span>
-                <span class="en-tb-tag">Full 6 chế độ</span>
+                <span class="en-tb-tag">Phonics • Mic • 30 ngày</span>
               </button>
             `;
           }).join('')}
@@ -104,6 +108,14 @@ export async function renderEnglishHub(container, { onBack, initialTrackId = 'pr
       sound.playClick();
       if (onBack) onBack();
     };
+
+    const parentHomeBtn = container.querySelector('#btn-open-parent-home-en');
+    if (parentHomeBtn) {
+      parentHomeBtn.onclick = () => {
+        sound.playClick();
+        renderParentHomeEnglish(container, { onBack: () => render() });
+      };
+    }
 
     container.querySelectorAll('.en-track-btn').forEach(btn => {
       btn.onclick = () => {

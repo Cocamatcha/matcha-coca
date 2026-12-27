@@ -487,5 +487,327 @@
         }
       ]
     }
+  ],
+  "stories": [
+    {
+      "id": "g2_story_1",
+      "unit": 1,
+      "title": "At my birthday party (Tiệc sinh nhật)",
+      "hint": "Ba mẹ đóng vai Matcha, bé đóng vai Coca đọc luân phiên từng câu nhé!",
+      "lines": [
+        {
+          "speaker": "Matcha",
+          "en": "Hi Coca! Look at the cake!",
+          "vi": "Chào Coca! Nhìn bánh kem kìa!"
+        },
+        {
+          "speaker": "Coca",
+          "en": "Wow! Happy birthday!",
+          "vi": "Oa! Thích quá! (Tiệc sinh nhật)"
+        },
+        {
+          "speaker": "Matcha",
+          "en": "Do you like gift?",
+          "vi": "Em có thích món quà không?"
+        },
+        {
+          "speaker": "Coca",
+          "en": "Yes! The cake is yummy! And pasta too!",
+          "vi": "Có ạ! Và cả mì ống nữa!"
+        }
+      ],
+      "quiz": [
+        {
+          "prompt": "Từ \"cake\" trong truyện nghĩa là gì?",
+          "answer": "bánh kem",
+          "distractor": "mì ống"
+        },
+        {
+          "prompt": "Coca thích thêm bạn/món nào nữa?",
+          "answer": "gift (món quà)",
+          "distractor": "robot (người máy)"
+        }
+      ]
+    },
+    {
+      "id": "g2_story_2",
+      "unit": 2,
+      "title": "In the backyard (Ở sân sau)",
+      "hint": "Ba mẹ đóng vai Matcha, bé đóng vai Coca đọc luân phiên từng câu nhé!",
+      "lines": [
+        {
+          "speaker": "Matcha",
+          "en": "Hi Coca! Look at the kite!",
+          "vi": "Chào Coca! Nhìn cánh diều kìa!"
+        },
+        {
+          "speaker": "Coca",
+          "en": "Wow! He is flying a kite.",
+          "vi": "Oa! Thích quá! (Ở sân sau)"
+        },
+        {
+          "speaker": "Matcha",
+          "en": "Do you like bike?",
+          "vi": "Em có thích xe đạp không?"
+        },
+        {
+          "speaker": "Coca",
+          "en": "Yes! She is riding a bike. And kitten too!",
+          "vi": "Có ạ! Và cả mèo con nữa!"
+        }
+      ],
+      "quiz": [
+        {
+          "prompt": "Từ \"kite\" trong truyện nghĩa là gì?",
+          "answer": "cánh diều",
+          "distractor": "mèo con"
+        },
+        {
+          "prompt": "Coca thích thêm bạn/món nào nữa?",
+          "answer": "bike (xe đạp)",
+          "distractor": "robot (người máy)"
+        }
+      ]
+    },
+    {
+      "id": "g2_story_3",
+      "unit": 3,
+      "title": "At the seaside (Ở bãi biển)",
+      "hint": "Ba mẹ đóng vai Matcha, bé đóng vai Coca đọc luân phiên từng câu nhé!",
+      "lines": [
+        {
+          "speaker": "Matcha",
+          "en": "Hi Coca! Look at the sea!",
+          "vi": "Chào Coca! Nhìn biển kìa!"
+        },
+        {
+          "speaker": "Coca",
+          "en": "Wow! Let's look at the sea!",
+          "vi": "Oa! Thích quá! (Ở bãi biển)"
+        },
+        {
+          "speaker": "Matcha",
+          "en": "Do you like sail?",
+          "vi": "Em có thích cánh buồm không?"
+        },
+        {
+          "speaker": "Coca",
+          "en": "Yes! The sun is bright. And sand too!",
+          "vi": "Có ạ! Và cả cát biển nữa!"
+        }
+      ],
+      "quiz": [
+        {
+          "prompt": "Từ \"sea\" trong truyện nghĩa là gì?",
+          "answer": "biển",
+          "distractor": "cát biển"
+        },
+        {
+          "prompt": "Coca thích thêm bạn/món nào nữa?",
+          "answer": "sail (cánh buồm)",
+          "distractor": "robot (người máy)"
+        }
+      ]
+    },
+    {
+      "id": "g2_story_4",
+      "unit": 4,
+      "title": "In the countryside (Ở vùng quê)",
+      "hint": "Ba mẹ đóng vai Matcha, bé đóng vai Coca đọc luân phiên từng câu nhé!",
+      "lines": [
+        {
+          "speaker": "Matcha",
+          "en": "Hi Coca! Look at the rainbow!",
+          "vi": "Chào Coca! Nhìn cầu vồng kìa!"
+        },
+        {
+          "speaker": "Coca",
+          "en": "Wow! There is a rainbow!",
+          "vi": "Oa! Thích quá! (Ở vùng quê)"
+        },
+        {
+          "speaker": "Matcha",
+          "en": "Do you like river?",
+          "vi": "Em có thích dòng sông không?"
+        },
+        {
+          "speaker": "Coca",
+          "en": "Yes! Look at the river. And road too!",
+          "vi": "Có ạ! Và cả con đường nữa!"
+        }
+      ],
+      "quiz": [
+        {
+          "prompt": "Từ \"rainbow\" trong truyện nghĩa là gì?",
+          "answer": "cầu vồng",
+          "distractor": "con đường"
+        },
+        {
+          "prompt": "Coca thích thêm bạn/món nào nữa?",
+          "answer": "river (dòng sông)",
+          "distractor": "robot (người máy)"
+        }
+      ]
+    },
+    {
+      "id": "g2_story_5",
+      "unit": 5,
+      "title": "In the classroom (Trong lớp học)",
+      "hint": "Ba mẹ đóng vai Matcha, bé đóng vai Coca đọc luân phiên từng câu nhé!",
+      "lines": [
+        {
+          "speaker": "Matcha",
+          "en": "Hi Coca! Look at the question!",
+          "vi": "Chào Coca! Nhìn câu hỏi kìa!"
+        },
+        {
+          "speaker": "Coca",
+          "en": "Wow! He is answering a question.",
+          "vi": "Oa! Thích quá! (Trong lớp học)"
+        },
+        {
+          "speaker": "Matcha",
+          "en": "Do you like square?",
+          "vi": "Em có thích hình vuông không?"
+        },
+        {
+          "speaker": "Coca",
+          "en": "Yes! She is colouring a square. And quiz too!",
+          "vi": "Có ạ! Và cả câu đố nữa!"
+        }
+      ],
+      "quiz": [
+        {
+          "prompt": "Từ \"question\" trong truyện nghĩa là gì?",
+          "answer": "câu hỏi",
+          "distractor": "câu đố"
+        },
+        {
+          "prompt": "Coca thích thêm bạn/món nào nữa?",
+          "answer": "square (hình vuông)",
+          "distractor": "robot (người máy)"
+        }
+      ]
+    },
+    {
+      "id": "g2_story_6",
+      "unit": 6,
+      "title": "On the farm (Ở nông trại)",
+      "hint": "Ba mẹ đóng vai Matcha, bé đóng vai Coca đọc luân phiên từng câu nhé!",
+      "lines": [
+        {
+          "speaker": "Matcha",
+          "en": "Hi Coca! Look at the box!",
+          "vi": "Chào Coca! Nhìn cái hộp kìa!"
+        },
+        {
+          "speaker": "Coca",
+          "en": "Wow! Is there a fox?",
+          "vi": "Oa! Thích quá! (Ở nông trại)"
+        },
+        {
+          "speaker": "Matcha",
+          "en": "Do you like fox?",
+          "vi": "Em có thích con cáo không?"
+        },
+        {
+          "speaker": "Coca",
+          "en": "Yes! There is a box on the farm. And ox too!",
+          "vi": "Có ạ! Và cả con bò đực nữa!"
+        }
+      ],
+      "quiz": [
+        {
+          "prompt": "Từ \"box\" trong truyện nghĩa là gì?",
+          "answer": "cái hộp",
+          "distractor": "con bò đực"
+        },
+        {
+          "prompt": "Coca thích thêm bạn/món nào nữa?",
+          "answer": "fox (con cáo)",
+          "distractor": "robot (người máy)"
+        }
+      ]
+    },
+    {
+      "id": "g2_story_7",
+      "unit": 7,
+      "title": "In the kitchen (Trong nhà bếp)",
+      "hint": "Ba mẹ đóng vai Matcha, bé đóng vai Coca đọc luân phiên từng câu nhé!",
+      "lines": [
+        {
+          "speaker": "Matcha",
+          "en": "Hi Coca! Look at the jam!",
+          "vi": "Chào Coca! Nhìn mứt trái cây kìa!"
+        },
+        {
+          "speaker": "Coca",
+          "en": "Wow! Pass me the jam, please.",
+          "vi": "Oa! Thích quá! (Trong nhà bếp)"
+        },
+        {
+          "speaker": "Matcha",
+          "en": "Do you like jelly?",
+          "vi": "Em có thích thạch rau câu không?"
+        },
+        {
+          "speaker": "Coca",
+          "en": "Yes! I like juice and jelly. And juice too!",
+          "vi": "Có ạ! Và cả nước ép nữa!"
+        }
+      ],
+      "quiz": [
+        {
+          "prompt": "Từ \"jam\" trong truyện nghĩa là gì?",
+          "answer": "mứt trái cây",
+          "distractor": "nước ép"
+        },
+        {
+          "prompt": "Coca thích thêm bạn/món nào nữa?",
+          "answer": "jelly (thạch rau câu)",
+          "distractor": "robot (người máy)"
+        }
+      ]
+    },
+    {
+      "id": "g2_story_8",
+      "unit": 8,
+      "title": "In the village (Ở ngôi làng)",
+      "hint": "Ba mẹ đóng vai Matcha, bé đóng vai Coca đọc luân phiên từng câu nhé!",
+      "lines": [
+        {
+          "speaker": "Matcha",
+          "en": "Hi Coca! Look at the van!",
+          "vi": "Chào Coca! Nhìn xe tải nhỏ kìa!"
+        },
+        {
+          "speaker": "Coca",
+          "en": "Wow! Can you draw a van?",
+          "vi": "Oa! Thích quá! (Ở ngôi làng)"
+        },
+        {
+          "speaker": "Matcha",
+          "en": "Do you like village?",
+          "vi": "Em có thích ngôi làng không?"
+        },
+        {
+          "speaker": "Coca",
+          "en": "Yes! Look at the village! And volleyball too!",
+          "vi": "Có ạ! Và cả bóng chuyền nữa!"
+        }
+      ],
+      "quiz": [
+        {
+          "prompt": "Từ \"van\" trong truyện nghĩa là gì?",
+          "answer": "xe tải nhỏ",
+          "distractor": "bóng chuyền"
+        },
+        {
+          "prompt": "Coca thích thêm bạn/món nào nữa?",
+          "answer": "village (ngôi làng)",
+          "distractor": "robot (người máy)"
+        }
+      ]
+    }
   ]
 }
