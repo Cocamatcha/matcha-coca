@@ -1,5 +1,7 @@
 // Kho kiến thức Tiểu học (6 - 11 tuổi | Lớp 1 -> Lớp 5)
 // Đã mở rộng 6–8 câu/bài bám sát Chương trình GDPT 2018 với lời giải chi tiết.
+import { grade2Hk2Lessons } from './grade2Hk2Lessons.js';
+import { grade1ExtraLessons, grade4ExtraLessons, grade5ExtraLessons } from './primaryExtraSubjects.js';
 
 export const primaryData = {
   id: 'primary',
@@ -65,7 +67,8 @@ export const primaryData = {
             { prompt: 'Số 10 trong tiếng Anh là:', speak: 'Ten', lang: 'en-US', options: ['Eight', 'Nine', 'Ten', 'Seven'], answerIndex: 2, explanation: 'Ten = 10.' },
             { prompt: 'Từ "Yellow" là màu nào?', speak: 'Yellow', lang: 'en-US', options: ['Màu vàng', 'Màu đen', 'Màu trắng', 'Màu cam'], answerIndex: 0, explanation: '"Yellow" là màu vàng.' }
           ]
-        }
+        },
+        ...grade1ExtraLessons
       ]
     },
     {
@@ -295,7 +298,8 @@ export const primaryData = {
             { prompt: 'Việc làm nào giúp bảo vệ môi trường xanh – sạch – đẹp?', options: ['Bỏ rác đúng nơi quy định và trồng cây xanh', 'Vứt vỏ bánh ra sân trường', 'Bẻ cành cây công viên', 'Xả rác xuống sông'], answerIndex: 0, explanation: 'Bỏ rác đúng chỗ và trồng cây giúp môi trường luôn sạch đẹp.' },
             { prompt: 'Khi ở nhà một mình, việc nào KHÔNG an toàn tuyệt đối không được làm?', options: ['Chơi nghịch ổ điện và bật bếp gas', 'Đọc sách trong phòng', 'Xếp gọn đồ chơi', 'Vẽ tranh trên bàn'], answerIndex: 0, explanation: 'Ổ điện và bếp gas rất nguy hiểm, trẻ nhỏ tuyệt đối không tự ý nghịch.' }
           ]
-        }
+        },
+        ...grade2Hk2Lessons
       ]
     },
     {
@@ -411,7 +415,8 @@ export const primaryData = {
             { prompt: 'Chiến thắng Bạch Đằng năm 938 gắn với tên tuổi vị anh hùng nào?', options: ['Ngô Quyền', 'Quang Trung', 'Hai Bà Trưng', 'Bà Triệu'], answerIndex: 0, explanation: 'Ngô Quyền lãnh đạo chiến thắng Bạch Đằng năm 938, chấm dứt hơn 1000 năm Bắc thuộc.' },
             { prompt: 'Vịnh Hạ Long nằm ở tỉnh nào?', options: ['Hải Phòng', 'Quảng Ninh', 'Khánh Hòa', 'Thanh Hóa'], answerIndex: 1, explanation: 'Vịnh Hạ Long (Di sản thiên nhiên thế giới) thuộc tỉnh Quảng Ninh.' }
           ]
-        }
+        },
+        ...grade4ExtraLessons
       ]
     },
     {
@@ -469,7 +474,8 @@ export const primaryData = {
             { prompt: '"What will the weather be like tomorrow?" — "It will be ___." (có nắng)', options: ['sunny', 'rainy', 'windy', 'cloudy'], answerIndex: 0, explanation: '"Sunny" = có nắng.' },
             { prompt: 'Từ nào chỉ mùa xuân?', options: ['Summer', 'Autumn', 'Winter', 'Spring'], answerIndex: 3, explanation: '"Spring" = mùa xuân.' }
           ]
-        }
+        },
+        ...grade5ExtraLessons
       ]
     }
   ]

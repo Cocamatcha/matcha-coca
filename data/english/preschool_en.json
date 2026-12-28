@@ -72,6 +72,39 @@
             "value": "#FB8C00"
           },
           "read": "o-rin-j"
+        },
+        {
+          "id": "pre_colors_x5",
+          "en": "pink",
+          "ipa": "/pɪŋk/",
+          "vi": "màu hồng",
+          "media": {
+            "type": "color",
+            "value": "#EC4899"
+          },
+          "read": "pingk"
+        },
+        {
+          "id": "pre_colors_x6",
+          "en": "purple",
+          "ipa": "/ˈpɜːpl/",
+          "vi": "màu tím",
+          "media": {
+            "type": "color",
+            "value": "#9333EA"
+          },
+          "read": "pơ-pồ"
+        },
+        {
+          "id": "pre_colors_x7",
+          "en": "black",
+          "ipa": "/blæk/",
+          "vi": "màu đen",
+          "media": {
+            "type": "color",
+            "value": "#111827"
+          },
+          "read": "bléc"
         }
       ]
     },
@@ -142,6 +175,39 @@
             "value": "🐦"
           },
           "read": "bớt"
+        },
+        {
+          "id": "pre_animals_x5",
+          "en": "rabbit",
+          "ipa": "/ˈræbɪt/",
+          "vi": "con thỏ",
+          "media": {
+            "type": "emoji_or_text",
+            "value": "🐰"
+          },
+          "read": "re-bít"
+        },
+        {
+          "id": "pre_animals_x6",
+          "en": "bear",
+          "ipa": "/beə/",
+          "vi": "con gấu",
+          "media": {
+            "type": "emoji_or_text",
+            "value": "🐻"
+          },
+          "read": "be-ơ"
+        },
+        {
+          "id": "pre_animals_x7",
+          "en": "frog",
+          "ipa": "/frɒɡ/",
+          "vi": "con ếch",
+          "media": {
+            "type": "emoji_or_text",
+            "value": "🐸"
+          },
+          "read": "phróg"
         }
       ]
     },
@@ -211,6 +277,39 @@
             "value": "🍉"
           },
           "read": "me-lần"
+        },
+        {
+          "id": "pre_fruits_x5",
+          "en": "orange fruit",
+          "ipa": "/ˈɒrɪndʒ/",
+          "vi": "quả cam",
+          "media": {
+            "type": "emoji_or_text",
+            "value": "🍊"
+          },
+          "read": "o-rin-j"
+        },
+        {
+          "id": "pre_fruits_x6",
+          "en": "peach",
+          "ipa": "/piːtʃ/",
+          "vi": "quả đào",
+          "media": {
+            "type": "emoji_or_text",
+            "value": "🍑"
+          },
+          "read": "pích"
+        },
+        {
+          "id": "pre_fruits_x7",
+          "en": "strawberry",
+          "ipa": "/ˈstrɔːbəri/",
+          "vi": "quả dâu",
+          "media": {
+            "type": "emoji_or_text",
+            "value": "🍓"
+          },
+          "read": "xtró-bơ-ri"
         }
       ]
     },
@@ -280,6 +379,39 @@
             "value": "👴"
           },
           "read": "gren-pa"
+        },
+        {
+          "id": "pre_family_x5",
+          "en": "aunt",
+          "ipa": "/ɑːnt/",
+          "vi": "cô / dì",
+          "media": {
+            "type": "emoji_or_text",
+            "value": "👩"
+          },
+          "read": "an-t"
+        },
+        {
+          "id": "pre_family_x6",
+          "en": "uncle",
+          "ipa": "/ˈʌŋkl/",
+          "vi": "chú / cậu",
+          "media": {
+            "type": "emoji_or_text",
+            "value": "👨"
+          },
+          "read": "ăng-cồ"
+        },
+        {
+          "id": "pre_family_x7",
+          "en": "cousin",
+          "ipa": "/ˈkʌzn/",
+          "vi": "anh em họ",
+          "media": {
+            "type": "emoji_or_text",
+            "value": "🧒"
+          },
+          "read": "cơ-zừn"
         }
       ]
     },
@@ -350,6 +482,39 @@
             "type": "emoji_or_text",
             "value": "👦"
           }
+        },
+        {
+          "id": "pre_family_u4_5",
+          "en": "aunt",
+          "ipa": "/ɑːnt/",
+          "vi": "cô / dì",
+          "media": {
+            "type": "emoji_or_text",
+            "value": "👩"
+          },
+          "read": "an-t"
+        },
+        {
+          "id": "pre_family_u4_6",
+          "en": "uncle",
+          "ipa": "/ˈʌŋkl/",
+          "vi": "chú / cậu",
+          "media": {
+            "type": "emoji_or_text",
+            "value": "👨"
+          },
+          "read": "ăng-cồ"
+        },
+        {
+          "id": "pre_family_u4_7",
+          "en": "cousin",
+          "ipa": "/ˈkʌzn/",
+          "vi": "anh em họ",
+          "media": {
+            "type": "emoji_or_text",
+            "value": "🧒"
+          },
+          "read": "cơ-zừn"
         }
       ]
     },
@@ -420,6 +585,39 @@
             "type": "emoji_or_text",
             "value": "✋"
           }
+        },
+        {
+          "id": "pre_body_x5",
+          "en": "head",
+          "ipa": "/hed/",
+          "vi": "cái đầu",
+          "media": {
+            "type": "emoji_or_text",
+            "value": "🙂"
+          },
+          "read": "hét"
+        },
+        {
+          "id": "pre_body_x6",
+          "en": "foot",
+          "ipa": "/fʊt/",
+          "vi": "bàn chân",
+          "media": {
+            "type": "emoji_or_text",
+            "value": "🦶"
+          },
+          "read": "phút"
+        },
+        {
+          "id": "pre_body_x7",
+          "en": "hair",
+          "ipa": "/heə/",
+          "vi": "mái tóc",
+          "media": {
+            "type": "emoji_or_text",
+            "value": "💇"
+          },
+          "read": "he-ơ"
         }
       ]
     },
@@ -490,6 +688,39 @@
             "type": "emoji_or_text",
             "value": "🪁"
           }
+        },
+        {
+          "id": "pre_toys_x5",
+          "en": "robot",
+          "ipa": "/ˈrəʊbɒt/",
+          "vi": "rô-bốt",
+          "media": {
+            "type": "emoji_or_text",
+            "value": "🤖"
+          },
+          "read": "râu-bót"
+        },
+        {
+          "id": "pre_toys_x6",
+          "en": "train",
+          "ipa": "/treɪn/",
+          "vi": "tàu hỏa",
+          "media": {
+            "type": "emoji_or_text",
+            "value": "🚂"
+          },
+          "read": "trên"
+        },
+        {
+          "id": "pre_toys_x7",
+          "en": "drum",
+          "ipa": "/drʌm/",
+          "vi": "cái trống",
+          "media": {
+            "type": "emoji_or_text",
+            "value": "🥁"
+          },
+          "read": "đrăm"
         }
       ]
     },
@@ -560,6 +791,39 @@
             "type": "emoji_or_text",
             "value": "🌳"
           }
+        },
+        {
+          "id": "pre_nature_x5",
+          "en": "cloud",
+          "ipa": "/klaʊd/",
+          "vi": "đám mây",
+          "media": {
+            "type": "emoji_or_text",
+            "value": "☁️"
+          },
+          "read": "clao-đ"
+        },
+        {
+          "id": "pre_nature_x6",
+          "en": "leaf",
+          "ipa": "/liːf/",
+          "vi": "chiếc lá",
+          "media": {
+            "type": "emoji_or_text",
+            "value": "🍃"
+          },
+          "read": "líp"
+        },
+        {
+          "id": "pre_nature_x7",
+          "en": "rain",
+          "ipa": "/reɪn/",
+          "vi": "cơn mưa",
+          "media": {
+            "type": "emoji_or_text",
+            "value": "🌧️"
+          },
+          "read": "rên"
         }
       ]
     }

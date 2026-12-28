@@ -60,6 +60,50 @@
             "value": "🙇"
           },
           "read": "xo-ri"
+        },
+        {
+          "id": "prep_greet_x4",
+          "en": "thank you",
+          "ipa": "/ˈθæŋk juː/",
+          "vi": "cảm ơn",
+          "media": {
+            "type": "emoji_or_text",
+            "value": "🙏"
+          },
+          "read": "thenh-kiu"
+        },
+        {
+          "id": "prep_greet_x5",
+          "en": "welcome",
+          "ipa": "/ˈwelkəm/",
+          "vi": "chào mừng",
+          "media": {
+            "type": "emoji_or_text",
+            "value": "🤗"
+          },
+          "read": "oeo-căm"
+        },
+        {
+          "id": "prep_greet_x6",
+          "en": "good morning",
+          "ipa": "/ɡʊd ˈmɔːnɪŋ/",
+          "vi": "chào buổi sáng",
+          "media": {
+            "type": "emoji_or_text",
+            "value": "🌅"
+          },
+          "read": "gút mo-ning"
+        },
+        {
+          "id": "prep_greet_x7",
+          "en": "good night",
+          "ipa": "/ɡʊd naɪt/",
+          "vi": "chúc ngủ ngon",
+          "media": {
+            "type": "emoji_or_text",
+            "value": "🌙"
+          },
+          "read": "gút nai"
         }
       ]
     },
@@ -130,6 +174,39 @@
             "value": "5️⃣"
           },
           "read": "phai-v"
+        },
+        {
+          "id": "prep_numbers_x5",
+          "en": "six",
+          "ipa": "/sɪks/",
+          "vi": "số sáu",
+          "media": {
+            "type": "emoji_or_text",
+            "value": "6️⃣"
+          },
+          "read": "xích-x"
+        },
+        {
+          "id": "prep_numbers_x6",
+          "en": "seven",
+          "ipa": "/ˈsevn/",
+          "vi": "số bảy",
+          "media": {
+            "type": "emoji_or_text",
+            "value": "7️⃣"
+          },
+          "read": "xe-vừn"
+        },
+        {
+          "id": "prep_numbers_x7",
+          "en": "eight",
+          "ipa": "/eɪt/",
+          "vi": "số tám",
+          "media": {
+            "type": "emoji_or_text",
+            "value": "8️⃣"
+          },
+          "read": "ết"
         }
       ]
     },
@@ -188,6 +265,50 @@
             "value": "🖍️"
           },
           "read": "crây-ơn"
+        },
+        {
+          "id": "prep_school_x4",
+          "en": "ruler",
+          "ipa": "/ˈruːlə/",
+          "vi": "thước kẻ",
+          "media": {
+            "type": "emoji_or_text",
+            "value": "📏"
+          },
+          "read": "ru-lơ"
+        },
+        {
+          "id": "prep_school_x5",
+          "en": "eraser",
+          "ipa": "/ɪˈreɪzə/",
+          "vi": "cục tẩy",
+          "media": {
+            "type": "emoji_or_text",
+            "value": "🧽"
+          },
+          "read": "i-rê-zơ"
+        },
+        {
+          "id": "prep_school_x6",
+          "en": "pen",
+          "ipa": "/pen/",
+          "vi": "bút mực",
+          "media": {
+            "type": "emoji_or_text",
+            "value": "🖊️"
+          },
+          "read": "pen"
+        },
+        {
+          "id": "prep_school_x7",
+          "en": "notebook",
+          "ipa": "/ˈnəʊtbʊk/",
+          "vi": "quyển vở",
+          "media": {
+            "type": "emoji_or_text",
+            "value": "📓"
+          },
+          "read": "nốt-búc"
         }
       ]
     },
@@ -246,6 +367,50 @@
             "value": "⭐"
           },
           "read": "x-ta"
+        },
+        {
+          "id": "prep_shapes_x4",
+          "en": "rectangle",
+          "ipa": "/ˈrektæŋɡl/",
+          "vi": "hình chữ nhật",
+          "media": {
+            "type": "emoji_or_text",
+            "value": "▬"
+          },
+          "read": "réc-tang-gồ"
+        },
+        {
+          "id": "prep_shapes_x5",
+          "en": "oval",
+          "ipa": "/ˈəʊvl/",
+          "vi": "hình bầu dục",
+          "media": {
+            "type": "emoji_or_text",
+            "value": "🥚"
+          },
+          "read": "âu-vồ"
+        },
+        {
+          "id": "prep_shapes_x6",
+          "en": "diamond",
+          "ipa": "/ˈdaɪəmənd/",
+          "vi": "hình thoi",
+          "media": {
+            "type": "emoji_or_text",
+            "value": "💎"
+          },
+          "read": "đai-ơ-mần-đ"
+        },
+        {
+          "id": "prep_shapes_x7",
+          "en": "cube",
+          "ipa": "/kjuːb/",
+          "vi": "hình lập phương",
+          "media": {
+            "type": "emoji_or_text",
+            "value": "🧊"
+          },
+          "read": "kiu-b"
         }
       ]
     },
@@ -316,6 +481,39 @@
             "type": "emoji_or_text",
             "value": "⭐"
           }
+        },
+        {
+          "id": "pp_shapes_x5",
+          "en": "ring",
+          "ipa": "/rɪŋ/",
+          "vi": "vòng tròn",
+          "media": {
+            "type": "emoji_or_text",
+            "value": "⭕"
+          },
+          "read": "ring"
+        },
+        {
+          "id": "pp_shapes_x6",
+          "en": "moon shape",
+          "ipa": "/muːn/",
+          "vi": "hình trăng khuyết",
+          "media": {
+            "type": "emoji_or_text",
+            "value": "🌙"
+          },
+          "read": "mun"
+        },
+        {
+          "id": "pp_shapes_x7",
+          "en": "cross",
+          "ipa": "/krɒs/",
+          "vi": "hình dấu cộng",
+          "media": {
+            "type": "emoji_or_text",
+            "value": "➕"
+          },
+          "read": "crós"
         }
       ]
     },
@@ -386,6 +584,39 @@
             "type": "emoji_or_text",
             "value": "🌈"
           }
+        },
+        {
+          "id": "pp_weather_x5",
+          "en": "snowy",
+          "ipa": "/ˈsnəʊi/",
+          "vi": "có tuyết rơi",
+          "media": {
+            "type": "emoji_or_text",
+            "value": "❄️"
+          },
+          "read": "xnâu-i"
+        },
+        {
+          "id": "pp_weather_x6",
+          "en": "hot",
+          "ipa": "/hɒt/",
+          "vi": "nóng bức",
+          "media": {
+            "type": "emoji_or_text",
+            "value": "🥵"
+          },
+          "read": "hót"
+        },
+        {
+          "id": "pp_weather_x7",
+          "en": "cold",
+          "ipa": "/kəʊld/",
+          "vi": "lạnh giá",
+          "media": {
+            "type": "emoji_or_text",
+            "value": "🥶"
+          },
+          "read": "câu-đ"
         }
       ]
     },
@@ -456,6 +687,39 @@
             "type": "emoji_or_text",
             "value": "🧃"
           }
+        },
+        {
+          "id": "pp_food_x5",
+          "en": "rice",
+          "ipa": "/raɪs/",
+          "vi": "cơm",
+          "media": {
+            "type": "emoji_or_text",
+            "value": "🍚"
+          },
+          "read": "rai-x"
+        },
+        {
+          "id": "pp_food_x6",
+          "en": "soup",
+          "ipa": "/suːp/",
+          "vi": "súp / canh",
+          "media": {
+            "type": "emoji_or_text",
+            "value": "🍲"
+          },
+          "read": "xúp"
+        },
+        {
+          "id": "pp_food_x7",
+          "en": "water",
+          "ipa": "/ˈwɔːtə/",
+          "vi": "nước lọc",
+          "media": {
+            "type": "emoji_or_text",
+            "value": "💧"
+          },
+          "read": "oó-tơ"
         }
       ]
     },
@@ -526,6 +790,39 @@
             "type": "emoji_or_text",
             "value": "😴"
           }
+        },
+        {
+          "id": "pp_actions_x5",
+          "en": "clap",
+          "ipa": "/klæp/",
+          "vi": "vỗ tay",
+          "media": {
+            "type": "emoji_or_text",
+            "value": "👏"
+          },
+          "read": "clép"
+        },
+        {
+          "id": "pp_actions_x6",
+          "en": "read",
+          "ipa": "/riːd/",
+          "vi": "đọc sách",
+          "media": {
+            "type": "emoji_or_text",
+            "value": "📖"
+          },
+          "read": "rít"
+        },
+        {
+          "id": "pp_actions_x7",
+          "en": "swim",
+          "ipa": "/swɪm/",
+          "vi": "bơi lội",
+          "media": {
+            "type": "emoji_or_text",
+            "value": "🏊"
+          },
+          "read": "xuim"
         }
       ]
     }

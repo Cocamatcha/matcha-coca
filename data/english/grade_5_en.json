@@ -1,0 +1,824 @@
+{
+  "track_id": "grade_5",
+  "schema_version": "1.0.0",
+  "title_vi": "Tiếng Anh Lớp 5 · Global Success",
+  "isolated_from_legacy_profiles": true,
+  "units": [
+    {
+      "unit": 1,
+      "code": "g5_u1",
+      "label": "Unit 1",
+      "title_en": "All About Me",
+      "title_vi": "Giới thiệu bản thân",
+      "icon": "🙋",
+      "sample_sentences": [
+        "I live in Ha Noi.",
+        "My hobby is reading."
+      ],
+      "vocab": [
+        {
+          "id": "g5_u1_0",
+          "en": "city",
+          "ipa": "/ˈsɪti/",
+          "vi": "thành phố",
+          "media": {
+            "type": "emoji_or_text",
+            "value": "🌆"
+          },
+          "read": "xi-ti"
+        },
+        {
+          "id": "g5_u1_1",
+          "en": "village",
+          "ipa": "/ˈvɪlɪdʒ/",
+          "vi": "làng quê",
+          "media": {
+            "type": "emoji_or_text",
+            "value": "🏡"
+          },
+          "read": "vi-lít-j"
+        },
+        {
+          "id": "g5_u1_2",
+          "en": "dolphin",
+          "ipa": "/ˈdɒlfɪn/",
+          "vi": "cá heo",
+          "media": {
+            "type": "emoji_or_text",
+            "value": "🐬"
+          },
+          "read": "đo-phin"
+        },
+        {
+          "id": "g5_u1_3",
+          "en": "sandwich",
+          "ipa": "/ˈsænwɪtʃ/",
+          "vi": "bánh mì kẹp",
+          "media": {
+            "type": "emoji_or_text",
+            "value": "🥪"
+          },
+          "read": "xen-uít-ch"
+        },
+        {
+          "id": "g5_u1_4",
+          "en": "table tennis",
+          "ipa": "/ˈteɪbl ˈtenɪs/",
+          "vi": "bóng bàn",
+          "media": {
+            "type": "emoji_or_text",
+            "value": "🏓"
+          },
+          "read": "tây-bồ te-nít"
+        },
+        {
+          "id": "g5_u1_5",
+          "en": "hobby",
+          "ipa": "/ˈhɒbi/",
+          "vi": "sở thích",
+          "media": {
+            "type": "emoji_or_text",
+            "value": "🎯"
+          },
+          "read": "hó-bi"
+        },
+        {
+          "id": "g5_u1_6",
+          "en": "friendly",
+          "ipa": "/ˈfrendli/",
+          "vi": "thân thiện",
+          "media": {
+            "type": "emoji_or_text",
+            "value": "😊"
+          },
+          "read": "phren-li"
+        },
+        {
+          "id": "g5_u1_7",
+          "en": "clever",
+          "ipa": "/ˈklevə/",
+          "vi": "thông minh",
+          "media": {
+            "type": "emoji_or_text",
+            "value": "🧠"
+          },
+          "read": "cle-vơ"
+        }
+      ]
+    },
+    {
+      "unit": 2,
+      "code": "g5_u2",
+      "label": "Unit 2",
+      "title_en": "Our Homes & Rooms",
+      "title_vi": "Ngôi nhà & Đồ đạc",
+      "icon": "🏠",
+      "sample_sentences": [
+        "Where do you live?",
+        "I live in a flat."
+      ],
+      "vocab": [
+        {
+          "id": "g5_u2_0",
+          "en": "flat",
+          "ipa": "/flæt/",
+          "vi": "căn hộ",
+          "media": {
+            "type": "emoji_or_text",
+            "value": "🏢"
+          },
+          "read": "phlét"
+        },
+        {
+          "id": "g5_u2_1",
+          "en": "tower",
+          "ipa": "/ˈtaʊə/",
+          "vi": "tòa tháp",
+          "media": {
+            "type": "emoji_or_text",
+            "value": "🗼"
+          },
+          "read": "tao-ơ"
+        },
+        {
+          "id": "g5_u2_2",
+          "en": "street",
+          "ipa": "/striːt/",
+          "vi": "đường phố",
+          "media": {
+            "type": "emoji_or_text",
+            "value": "🛣️"
+          },
+          "read": "xtrít"
+        },
+        {
+          "id": "g5_u2_3",
+          "en": "avenue",
+          "ipa": "/ˈævənjuː/",
+          "vi": "đại lộ",
+          "media": {
+            "type": "emoji_or_text",
+            "value": "🚦"
+          },
+          "read": "e-vơ-niu"
+        },
+        {
+          "id": "g5_u2_4",
+          "en": "address",
+          "ipa": "/əˈdres/",
+          "vi": "địa chỉ",
+          "media": {
+            "type": "emoji_or_text",
+            "value": "📍"
+          },
+          "read": "ơ-đrét"
+        },
+        {
+          "id": "g5_u2_5",
+          "en": "living room",
+          "ipa": "/ˈlɪvɪŋ ruːm/",
+          "vi": "phòng khách",
+          "media": {
+            "type": "emoji_or_text",
+            "value": "🛋️"
+          },
+          "read": "li-ving rum"
+        },
+        {
+          "id": "g5_u2_6",
+          "en": "bedroom",
+          "ipa": "/ˈbedruːm/",
+          "vi": "phòng ngủ",
+          "media": {
+            "type": "emoji_or_text",
+            "value": "🛏️"
+          },
+          "read": "bét-rum"
+        },
+        {
+          "id": "g5_u2_7",
+          "en": "kitchen",
+          "ipa": "/ˈkɪtʃɪn/",
+          "vi": "nhà bếp",
+          "media": {
+            "type": "emoji_or_text",
+            "value": "🍳"
+          },
+          "read": "kít-chừn"
+        }
+      ]
+    },
+    {
+      "unit": 3,
+      "code": "g5_u3",
+      "label": "Unit 3",
+      "title_en": "Holidays & Trips",
+      "title_vi": "Kỳ nghỉ & Du lịch",
+      "icon": "✈️",
+      "sample_sentences": [
+        "Where did you go?",
+        "I went to Ha Long Bay."
+      ],
+      "vocab": [
+        {
+          "id": "g5_u3_0",
+          "en": "mountain",
+          "ipa": "/ˈmaʊntɪn/",
+          "vi": "ngọn núi",
+          "media": {
+            "type": "emoji_or_text",
+            "value": "⛰️"
+          },
+          "read": "mao-từn"
+        },
+        {
+          "id": "g5_u3_1",
+          "en": "island",
+          "ipa": "/ˈaɪlənd/",
+          "vi": "hòn đảo",
+          "media": {
+            "type": "emoji_or_text",
+            "value": "🏝️"
+          },
+          "read": "ai-lần"
+        },
+        {
+          "id": "g5_u3_2",
+          "en": "bay",
+          "ipa": "/beɪ/",
+          "vi": "vịnh biển",
+          "media": {
+            "type": "emoji_or_text",
+            "value": "🌊"
+          },
+          "read": "bây"
+        },
+        {
+          "id": "g5_u3_3",
+          "en": "airport",
+          "ipa": "/ˈeəpɔːt/",
+          "vi": "sân bay",
+          "media": {
+            "type": "emoji_or_text",
+            "value": "✈️"
+          },
+          "read": "e-pót"
+        },
+        {
+          "id": "g5_u3_4",
+          "en": "train",
+          "ipa": "/treɪn/",
+          "vi": "tàu hỏa",
+          "media": {
+            "type": "emoji_or_text",
+            "value": "🚆"
+          },
+          "read": "trên"
+        },
+        {
+          "id": "g5_u3_5",
+          "en": "coach",
+          "ipa": "/kəʊtʃ/",
+          "vi": "xe khách",
+          "media": {
+            "type": "emoji_or_text",
+            "value": "🚌"
+          },
+          "read": "câu-ch"
+        },
+        {
+          "id": "g5_u3_6",
+          "en": "ticket",
+          "ipa": "/ˈtɪkɪt/",
+          "vi": "vé đi",
+          "media": {
+            "type": "emoji_or_text",
+            "value": "🎫"
+          },
+          "read": "tí-kít"
+        },
+        {
+          "id": "g5_u3_7",
+          "en": "souvenir",
+          "ipa": "/ˌsuːvəˈnɪə/",
+          "vi": "quà lưu niệm",
+          "media": {
+            "type": "emoji_or_text",
+            "value": "🎁"
+          },
+          "read": "xu-vơ-nia"
+        }
+      ]
+    },
+    {
+      "unit": 4,
+      "code": "g5_u4",
+      "label": "Unit 4",
+      "title_en": "Future Jobs",
+      "title_vi": "Ước mơ nghề nghiệp",
+      "icon": "🚀",
+      "sample_sentences": [
+        "What would you like to be?",
+        "I would like to be a pilot."
+      ],
+      "vocab": [
+        {
+          "id": "g5_u4_0",
+          "en": "architect",
+          "ipa": "/ˈɑːkɪtekt/",
+          "vi": "kiến trúc sư",
+          "media": {
+            "type": "emoji_or_text",
+            "value": "📐"
+          },
+          "read": "a-ki-téc"
+        },
+        {
+          "id": "g5_u4_1",
+          "en": "engineer",
+          "ipa": "/ˌendʒɪˈnɪə/",
+          "vi": "kỹ sư",
+          "media": {
+            "type": "emoji_or_text",
+            "value": "⚙️"
+          },
+          "read": "en-gi-nia"
+        },
+        {
+          "id": "g5_u4_2",
+          "en": "astronaut",
+          "ipa": "/ˈæstrənɔːt/",
+          "vi": "phi hành gia",
+          "media": {
+            "type": "emoji_or_text",
+            "value": "👩‍🚀"
+          },
+          "read": "át-xtrơ-nót"
+        },
+        {
+          "id": "g5_u4_3",
+          "en": "writer",
+          "ipa": "/ˈraɪtə/",
+          "vi": "nhà văn",
+          "media": {
+            "type": "emoji_or_text",
+            "value": "✍️"
+          },
+          "read": "rai-tơ"
+        },
+        {
+          "id": "g5_u4_4",
+          "en": "dentist",
+          "ipa": "/ˈdentɪst/",
+          "vi": "nha sĩ",
+          "media": {
+            "type": "emoji_or_text",
+            "value": "🦷"
+          },
+          "read": "đen-tít"
+        },
+        {
+          "id": "g5_u4_5",
+          "en": "designer",
+          "ipa": "/dɪˈzaɪnə/",
+          "vi": "nhà thiết kế",
+          "media": {
+            "type": "emoji_or_text",
+            "value": "🎨"
+          },
+          "read": "đi-zai-nơ"
+        },
+        {
+          "id": "g5_u4_6",
+          "en": "scientist",
+          "ipa": "/ˈsaɪəntɪst/",
+          "vi": "nhà khoa học",
+          "media": {
+            "type": "emoji_or_text",
+            "value": "🧪"
+          },
+          "read": "xai-ờn-tít"
+        },
+        {
+          "id": "g5_u4_7",
+          "en": "firefighter",
+          "ipa": "/ˈfaɪəfaɪtə/",
+          "vi": "lính cứu hỏa",
+          "media": {
+            "type": "emoji_or_text",
+            "value": "🧑‍🚒"
+          },
+          "read": "phai-ơ-phai-tơ"
+        }
+      ]
+    },
+    {
+      "unit": 5,
+      "code": "g5_u5",
+      "label": "Unit 5",
+      "title_en": "Health & Safety",
+      "title_vi": "Sức khỏe & An toàn",
+      "icon": "🩺",
+      "sample_sentences": [
+        "What is the matter with you?",
+        "You should see a doctor."
+      ],
+      "vocab": [
+        {
+          "id": "g5_u5_0",
+          "en": "toothache",
+          "ipa": "/ˈtuːθeɪk/",
+          "vi": "đau răng",
+          "media": {
+            "type": "emoji_or_text",
+            "value": "🦷"
+          },
+          "read": "tút-ếch"
+        },
+        {
+          "id": "g5_u5_1",
+          "en": "headache",
+          "ipa": "/ˈhedeɪk/",
+          "vi": "đau đầu",
+          "media": {
+            "type": "emoji_or_text",
+            "value": "🤕"
+          },
+          "read": "hét-ếch"
+        },
+        {
+          "id": "g5_u5_2",
+          "en": "fever",
+          "ipa": "/ˈfiːvə/",
+          "vi": "bị sốt",
+          "media": {
+            "type": "emoji_or_text",
+            "value": "🤒"
+          },
+          "read": "phi-vơ"
+        },
+        {
+          "id": "g5_u5_3",
+          "en": "cough",
+          "ipa": "/kɒf/",
+          "vi": "ho",
+          "media": {
+            "type": "emoji_or_text",
+            "value": "😷"
+          },
+          "read": "cóp"
+        },
+        {
+          "id": "g5_u5_4",
+          "en": "stomach ache",
+          "ipa": "/ˈstʌmək eɪk/",
+          "vi": "đau bụng",
+          "media": {
+            "type": "emoji_or_text",
+            "value": "🤢"
+          },
+          "read": "xtăm-mấc ếch"
+        },
+        {
+          "id": "g5_u5_5",
+          "en": "medicine",
+          "ipa": "/ˈmedsn/",
+          "vi": "thuốc uống",
+          "media": {
+            "type": "emoji_or_text",
+            "value": "💊"
+          },
+          "read": "me-đi-xừn"
+        },
+        {
+          "id": "g5_u5_6",
+          "en": "rest",
+          "ipa": "/rest/",
+          "vi": "nghỉ ngơi",
+          "media": {
+            "type": "emoji_or_text",
+            "value": "🛌"
+          },
+          "read": "rét-xt"
+        },
+        {
+          "id": "g5_u5_7",
+          "en": "healthy",
+          "ipa": "/ˈhelθi/",
+          "vi": "khỏe mạnh",
+          "media": {
+            "type": "emoji_or_text",
+            "value": "💪"
+          },
+          "read": "heo-thi"
+        }
+      ]
+    },
+    {
+      "unit": 6,
+      "code": "g5_u6",
+      "label": "Unit 6",
+      "title_en": "Directions & Places",
+      "title_vi": "Hỏi đường & Địa điểm",
+      "icon": "🗺️",
+      "sample_sentences": [
+        "Go straight ahead.",
+        "Turn left at the corner."
+      ],
+      "vocab": [
+        {
+          "id": "g5_u6_0",
+          "en": "turn left",
+          "ipa": "/tɜːn left/",
+          "vi": "rẽ trái",
+          "media": {
+            "type": "emoji_or_text",
+            "value": "⬅️"
+          },
+          "read": "tơn lép-t"
+        },
+        {
+          "id": "g5_u6_1",
+          "en": "turn right",
+          "ipa": "/tɜːn raɪt/",
+          "vi": "rẽ phải",
+          "media": {
+            "type": "emoji_or_text",
+            "value": "➡️"
+          },
+          "read": "tơn rai-t"
+        },
+        {
+          "id": "g5_u6_2",
+          "en": "go straight",
+          "ipa": "/ɡəʊ streɪt/",
+          "vi": "đi thẳng",
+          "media": {
+            "type": "emoji_or_text",
+            "value": "⬆️"
+          },
+          "read": "gâu xtrết"
+        },
+        {
+          "id": "g5_u6_3",
+          "en": "traffic light",
+          "ipa": "/ˈtræfɪk laɪt/",
+          "vi": "đèn giao thông",
+          "media": {
+            "type": "emoji_or_text",
+            "value": "🚦"
+          },
+          "read": "tre-phíc lai"
+        },
+        {
+          "id": "g5_u6_4",
+          "en": "corner",
+          "ipa": "/ˈkɔːnə/",
+          "vi": "góc phố",
+          "media": {
+            "type": "emoji_or_text",
+            "value": "↪️"
+          },
+          "read": "co-nơ"
+        },
+        {
+          "id": "g5_u6_5",
+          "en": "museum",
+          "ipa": "/mjuːˈziːəm/",
+          "vi": "bảo tàng",
+          "media": {
+            "type": "emoji_or_text",
+            "value": "🏛️"
+          },
+          "read": "miu-zi-ầm"
+        },
+        {
+          "id": "g5_u6_6",
+          "en": "stadium",
+          "ipa": "/ˈsteɪdiəm/",
+          "vi": "sân vận động",
+          "media": {
+            "type": "emoji_or_text",
+            "value": "🏟️"
+          },
+          "read": "xtây-đi-ầm"
+        },
+        {
+          "id": "g5_u6_7",
+          "en": "pagoda",
+          "ipa": "/pəˈɡəʊdə/",
+          "vi": "ngôi chùa",
+          "media": {
+            "type": "emoji_or_text",
+            "value": "🛕"
+          },
+          "read": "pơ-gâu-đơ"
+        }
+      ]
+    },
+    {
+      "unit": 7,
+      "code": "g5_u7",
+      "label": "Unit 7",
+      "title_en": "Reading & Stories",
+      "title_vi": "Truyện đọc & Nhân vật",
+      "icon": "📖",
+      "sample_sentences": [
+        "What story are you reading?",
+        "An Tiem is hard-working."
+      ],
+      "vocab": [
+        {
+          "id": "g5_u7_0",
+          "en": "fairy tale",
+          "ipa": "/ˈfeəri teɪl/",
+          "vi": "truyện cổ tích",
+          "media": {
+            "type": "emoji_or_text",
+            "value": "🧚"
+          },
+          "read": "phe-ri tây-l"
+        },
+        {
+          "id": "g5_u7_1",
+          "en": "character",
+          "ipa": "/ˈkærəktə/",
+          "vi": "nhân vật",
+          "media": {
+            "type": "emoji_or_text",
+            "value": "🎭"
+          },
+          "read": "ke-réc-tơ"
+        },
+        {
+          "id": "g5_u7_2",
+          "en": "kind",
+          "ipa": "/kaɪnd/",
+          "vi": "tốt bụng",
+          "media": {
+            "type": "emoji_or_text",
+            "value": "❤️"
+          },
+          "read": "cai-đ"
+        },
+        {
+          "id": "g5_u7_3",
+          "en": "hard-working",
+          "ipa": "/ˌhɑːdˈwɜːkɪŋ/",
+          "vi": "chăm chỉ",
+          "media": {
+            "type": "emoji_or_text",
+            "value": "💪"
+          },
+          "read": "hát-uớ-king"
+        },
+        {
+          "id": "g5_u7_4",
+          "en": "gentle",
+          "ipa": "/ˈdʒentl/",
+          "vi": "dịu dàng",
+          "media": {
+            "type": "emoji_or_text",
+            "value": "🕊️"
+          },
+          "read": "dgen-tồ"
+        },
+        {
+          "id": "g5_u7_5",
+          "en": "wise",
+          "ipa": "/waɪz/",
+          "vi": "thông thái",
+          "media": {
+            "type": "emoji_or_text",
+            "value": "🦉"
+          },
+          "read": "oai-z"
+        },
+        {
+          "id": "g5_u7_6",
+          "en": "brave",
+          "ipa": "/breɪv/",
+          "vi": "dũng cảm",
+          "media": {
+            "type": "emoji_or_text",
+            "value": "🛡️"
+          },
+          "read": "brê-v"
+        },
+        {
+          "id": "g5_u7_7",
+          "en": "magic",
+          "ipa": "/ˈmædʒɪk/",
+          "vi": "phép màu",
+          "media": {
+            "type": "emoji_or_text",
+            "value": "✨"
+          },
+          "read": "me-djíc"
+        }
+      ]
+    },
+    {
+      "unit": 8,
+      "code": "g5_u8",
+      "label": "Unit 8",
+      "title_en": "Protect the Earth",
+      "title_vi": "Bảo vệ Trái Đất",
+      "icon": "🌱",
+      "sample_sentences": [
+        "Let us recycle plastic.",
+        "Save water every day."
+      ],
+      "vocab": [
+        {
+          "id": "g5_u8_0",
+          "en": "recycle",
+          "ipa": "/ˌriːˈsaɪkl/",
+          "vi": "tái chế",
+          "media": {
+            "type": "emoji_or_text",
+            "value": "♻️"
+          },
+          "read": "ri-xai-cồ"
+        },
+        {
+          "id": "g5_u8_1",
+          "en": "plastic",
+          "ipa": "/ˈplæstɪk/",
+          "vi": "nhựa",
+          "media": {
+            "type": "emoji_or_text",
+            "value": "🧴"
+          },
+          "read": "plát-xtíc"
+        },
+        {
+          "id": "g5_u8_2",
+          "en": "energy",
+          "ipa": "/ˈenədʒi/",
+          "vi": "năng lượng",
+          "media": {
+            "type": "emoji_or_text",
+            "value": "⚡"
+          },
+          "read": "e-nơ-dji"
+        },
+        {
+          "id": "g5_u8_3",
+          "en": "forest",
+          "ipa": "/ˈfɒrɪst/",
+          "vi": "rừng xanh",
+          "media": {
+            "type": "emoji_or_text",
+            "value": "🌲"
+          },
+          "read": "pho-rít-xt"
+        },
+        {
+          "id": "g5_u8_4",
+          "en": "ocean",
+          "ipa": "/ˈəʊʃn/",
+          "vi": "đại dương",
+          "media": {
+            "type": "emoji_or_text",
+            "value": "🌊"
+          },
+          "read": "âu-shần"
+        },
+        {
+          "id": "g5_u8_5",
+          "en": "clean",
+          "ipa": "/kliːn/",
+          "vi": "sạch sẽ",
+          "media": {
+            "type": "emoji_or_text",
+            "value": "✨"
+          },
+          "read": "clin"
+        },
+        {
+          "id": "g5_u8_6",
+          "en": "plant trees",
+          "ipa": "/plɑːnt triːz/",
+          "vi": "trồng cây",
+          "media": {
+            "type": "emoji_or_text",
+            "value": "🌳"
+          },
+          "read": "plan tríz"
+        },
+        {
+          "id": "g5_u8_7",
+          "en": "earth",
+          "ipa": "/ɜːθ/",
+          "vi": "Trái Đất",
+          "media": {
+            "type": "emoji_or_text",
+            "value": "🌍"
+          },
+          "read": "ơ-th"
+        }
+      ]
+    }
+  ]
+}

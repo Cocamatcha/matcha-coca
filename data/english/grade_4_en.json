@@ -1,0 +1,824 @@
+{
+  "track_id": "grade_4",
+  "schema_version": "1.0.0",
+  "title_vi": "Tiếng Anh Lớp 4 · Global Success",
+  "isolated_from_legacy_profiles": true,
+  "units": [
+    {
+      "unit": 1,
+      "code": "g4_u1",
+      "label": "Unit 1",
+      "title_en": "My Friends",
+      "title_vi": "Bạn bè quốc tế",
+      "icon": "🌍",
+      "sample_sentences": [
+        "Where are you from?",
+        "I am from Viet Nam."
+      ],
+      "vocab": [
+        {
+          "id": "g4_u1_0",
+          "en": "Viet Nam",
+          "ipa": "/ˌvjetˈnæm/",
+          "vi": "Việt Nam",
+          "media": {
+            "type": "emoji_or_text",
+            "value": "🇻🇳"
+          },
+          "read": "việt-nam"
+        },
+        {
+          "id": "g4_u1_1",
+          "en": "Japan",
+          "ipa": "/dʒəˈpæn/",
+          "vi": "Nhật Bản",
+          "media": {
+            "type": "emoji_or_text",
+            "value": "🇯🇵"
+          },
+          "read": "dơ-pen"
+        },
+        {
+          "id": "g4_u1_2",
+          "en": "America",
+          "ipa": "/əˈmerɪkə/",
+          "vi": "Nước Mỹ",
+          "media": {
+            "type": "emoji_or_text",
+            "value": "🇺🇸"
+          },
+          "read": "ơ-me-ri-cơ"
+        },
+        {
+          "id": "g4_u1_3",
+          "en": "Britain",
+          "ipa": "/ˈbrɪtn/",
+          "vi": "Nước Anh",
+          "media": {
+            "type": "emoji_or_text",
+            "value": "🇬🇧"
+          },
+          "read": "bri-từn"
+        },
+        {
+          "id": "g4_u1_4",
+          "en": "Australia",
+          "ipa": "/ɒˈstreɪliə/",
+          "vi": "Nước Úc",
+          "media": {
+            "type": "emoji_or_text",
+            "value": "🇦🇺"
+          },
+          "read": "ó-xtrây-li-ơ"
+        },
+        {
+          "id": "g4_u1_5",
+          "en": "Thailand",
+          "ipa": "/ˈtaɪlænd/",
+          "vi": "Thái Lan",
+          "media": {
+            "type": "emoji_or_text",
+            "value": "🇹🇭"
+          },
+          "read": "thai-len"
+        },
+        {
+          "id": "g4_u1_6",
+          "en": "Malaysia",
+          "ipa": "/məˈleɪʒə/",
+          "vi": "Ma-lai-xi-a",
+          "media": {
+            "type": "emoji_or_text",
+            "value": "🇲🇾"
+          },
+          "read": "mơ-lây-dơ"
+        },
+        {
+          "id": "g4_u1_7",
+          "en": "Singapore",
+          "ipa": "/ˌsɪŋəˈpɔː/",
+          "vi": "Xinh-ga-po",
+          "media": {
+            "type": "emoji_or_text",
+            "value": "🇸🇬"
+          },
+          "read": "xing-gơ-po"
+        }
+      ]
+    },
+    {
+      "unit": 2,
+      "code": "g4_u2",
+      "label": "Unit 2",
+      "title_en": "Time & Daily Routines",
+      "title_vi": "Thời gian & Sinh hoạt",
+      "icon": "⏰",
+      "sample_sentences": [
+        "What time is it?",
+        "I get up at six o’clock."
+      ],
+      "vocab": [
+        {
+          "id": "g4_u2_0",
+          "en": "get up",
+          "ipa": "/ɡet ʌp/",
+          "vi": "thức dậy",
+          "media": {
+            "type": "emoji_or_text",
+            "value": "⏰"
+          },
+          "read": "gét ắp"
+        },
+        {
+          "id": "g4_u2_1",
+          "en": "have breakfast",
+          "ipa": "/hæv ˈbrekfəst/",
+          "vi": "ăn sáng",
+          "media": {
+            "type": "emoji_or_text",
+            "value": "🍳"
+          },
+          "read": "hép bréc-phơxt"
+        },
+        {
+          "id": "g4_u2_2",
+          "en": "go to school",
+          "ipa": "/ɡəʊ tə skuːl/",
+          "vi": "đi học",
+          "media": {
+            "type": "emoji_or_text",
+            "value": "🎒"
+          },
+          "read": "gâu tu xkun"
+        },
+        {
+          "id": "g4_u2_3",
+          "en": "have lunch",
+          "ipa": "/hæv lʌntʃ/",
+          "vi": "ăn trưa",
+          "media": {
+            "type": "emoji_or_text",
+            "value": "🍱"
+          },
+          "read": "hép lăn-ch"
+        },
+        {
+          "id": "g4_u2_4",
+          "en": "do homework",
+          "ipa": "/duː ˈhəʊmwɜːk/",
+          "vi": "làm bài tập",
+          "media": {
+            "type": "emoji_or_text",
+            "value": "📝"
+          },
+          "read": "đu hôm-uớc"
+        },
+        {
+          "id": "g4_u2_5",
+          "en": "watch TV",
+          "ipa": "/wɒtʃ ˌtiːˈviː/",
+          "vi": "xem ti vi",
+          "media": {
+            "type": "emoji_or_text",
+            "value": "📺"
+          },
+          "read": "oót ti-vi"
+        },
+        {
+          "id": "g4_u2_6",
+          "en": "have dinner",
+          "ipa": "/hæv ˈdɪnə/",
+          "vi": "ăn tối",
+          "media": {
+            "type": "emoji_or_text",
+            "value": "🍲"
+          },
+          "read": "hép đi-nơ"
+        },
+        {
+          "id": "g4_u2_7",
+          "en": "go to bed",
+          "ipa": "/ɡəʊ tə bed/",
+          "vi": "đi ngủ",
+          "media": {
+            "type": "emoji_or_text",
+            "value": "🛏️"
+          },
+          "read": "gâu tu bét"
+        }
+      ]
+    },
+    {
+      "unit": 3,
+      "code": "g4_u3",
+      "label": "Unit 3",
+      "title_en": "School Subjects",
+      "title_vi": "Môn học yêu thích",
+      "icon": "📚",
+      "sample_sentences": [
+        "What subjects do you have?",
+        "I like English and Maths."
+      ],
+      "vocab": [
+        {
+          "id": "g4_u3_0",
+          "en": "Maths",
+          "ipa": "/mæθs/",
+          "vi": "môn Toán",
+          "media": {
+            "type": "emoji_or_text",
+            "value": "➗"
+          },
+          "read": "mát-x"
+        },
+        {
+          "id": "g4_u3_1",
+          "en": "English",
+          "ipa": "/ˈɪŋɡlɪʃ/",
+          "vi": "Tiếng Anh",
+          "media": {
+            "type": "emoji_or_text",
+            "value": "🇬🇧"
+          },
+          "read": "ing-lít-sh"
+        },
+        {
+          "id": "g4_u3_2",
+          "en": "Vietnamese",
+          "ipa": "/ˌvjetnəˈmiːz/",
+          "vi": "Tiếng Việt",
+          "media": {
+            "type": "emoji_or_text",
+            "value": "📖"
+          },
+          "read": "việt-nơ-míz"
+        },
+        {
+          "id": "g4_u3_3",
+          "en": "Science",
+          "ipa": "/ˈsaɪəns/",
+          "vi": "Khoa học",
+          "media": {
+            "type": "emoji_or_text",
+            "value": "🔬"
+          },
+          "read": "xai-ờn-x"
+        },
+        {
+          "id": "g4_u3_4",
+          "en": "Music",
+          "ipa": "/ˈmjuːzɪk/",
+          "vi": "Âm nhạc",
+          "media": {
+            "type": "emoji_or_text",
+            "value": "🎵"
+          },
+          "read": "miu-zíc"
+        },
+        {
+          "id": "g4_u3_5",
+          "en": "Art",
+          "ipa": "/ɑːt/",
+          "vi": "Mỹ thuật",
+          "media": {
+            "type": "emoji_or_text",
+            "value": "🎨"
+          },
+          "read": "át"
+        },
+        {
+          "id": "g4_u3_6",
+          "en": "PE",
+          "ipa": "/ˌpiːˈiː/",
+          "vi": "Thể dục",
+          "media": {
+            "type": "emoji_or_text",
+            "value": "🏃"
+          },
+          "read": "pi-i"
+        },
+        {
+          "id": "g4_u3_7",
+          "en": "IT",
+          "ipa": "/ˌaɪˈtiː/",
+          "vi": "Tin học",
+          "media": {
+            "type": "emoji_or_text",
+            "value": "💻"
+          },
+          "read": "ai-ti"
+        }
+      ]
+    },
+    {
+      "unit": 4,
+      "code": "g4_u4",
+      "label": "Unit 4",
+      "title_en": "Jobs",
+      "title_vi": "Nghề nghiệp",
+      "icon": "👩‍⚕️",
+      "sample_sentences": [
+        "What does your father do?",
+        "He is a doctor."
+      ],
+      "vocab": [
+        {
+          "id": "g4_u4_0",
+          "en": "doctor",
+          "ipa": "/ˈdɒktə/",
+          "vi": "bác sĩ",
+          "media": {
+            "type": "emoji_or_text",
+            "value": "👨‍⚕️"
+          },
+          "read": "đóc-tơ"
+        },
+        {
+          "id": "g4_u4_1",
+          "en": "nurse",
+          "ipa": "/nɜːs/",
+          "vi": "y tá",
+          "media": {
+            "type": "emoji_or_text",
+            "value": "👩‍⚕️"
+          },
+          "read": "nơ-x"
+        },
+        {
+          "id": "g4_u4_2",
+          "en": "teacher",
+          "ipa": "/ˈtiːtʃə/",
+          "vi": "giáo viên",
+          "media": {
+            "type": "emoji_or_text",
+            "value": "👩‍🏫"
+          },
+          "read": "tí-chơ"
+        },
+        {
+          "id": "g4_u4_3",
+          "en": "farmer",
+          "ipa": "/ˈfɑːmə/",
+          "vi": "nông dân",
+          "media": {
+            "type": "emoji_or_text",
+            "value": "👨‍🌾"
+          },
+          "read": "pha-mơ"
+        },
+        {
+          "id": "g4_u4_4",
+          "en": "driver",
+          "ipa": "/ˈdraɪvə/",
+          "vi": "tài xế",
+          "media": {
+            "type": "emoji_or_text",
+            "value": "🚗"
+          },
+          "read": "đrai-vơ"
+        },
+        {
+          "id": "g4_u4_5",
+          "en": "worker",
+          "ipa": "/ˈwɜːkə/",
+          "vi": "công nhân",
+          "media": {
+            "type": "emoji_or_text",
+            "value": "👷"
+          },
+          "read": "uớ-cơ"
+        },
+        {
+          "id": "g4_u4_6",
+          "en": "cook",
+          "ipa": "/kʊk/",
+          "vi": "đầu bếp",
+          "media": {
+            "type": "emoji_or_text",
+            "value": "👨‍🍳"
+          },
+          "read": "cúc"
+        },
+        {
+          "id": "g4_u4_7",
+          "en": "pilot",
+          "ipa": "/ˈpaɪlət/",
+          "vi": "phi công",
+          "media": {
+            "type": "emoji_or_text",
+            "value": "🧑‍✈️"
+          },
+          "read": "pai-lợt"
+        }
+      ]
+    },
+    {
+      "unit": 5,
+      "code": "g4_u5",
+      "label": "Unit 5",
+      "title_en": "Places in Town",
+      "title_vi": "Địa điểm quanh em",
+      "icon": "🏙️",
+      "sample_sentences": [
+        "Where do you want to go?",
+        "Let’s go to the zoo."
+      ],
+      "vocab": [
+        {
+          "id": "g4_u5_0",
+          "en": "zoo",
+          "ipa": "/zuː/",
+          "vi": "sở thú",
+          "media": {
+            "type": "emoji_or_text",
+            "value": "🦁"
+          },
+          "read": "zu"
+        },
+        {
+          "id": "g4_u5_1",
+          "en": "park",
+          "ipa": "/pɑːk/",
+          "vi": "công viên",
+          "media": {
+            "type": "emoji_or_text",
+            "value": "🏞️"
+          },
+          "read": "pác"
+        },
+        {
+          "id": "g4_u5_2",
+          "en": "cinema",
+          "ipa": "/ˈsɪnəmə/",
+          "vi": "rạp chiếu phim",
+          "media": {
+            "type": "emoji_or_text",
+            "value": "🎬"
+          },
+          "read": "xi-nơ-mơ"
+        },
+        {
+          "id": "g4_u5_3",
+          "en": "bakery",
+          "ipa": "/ˈbeɪkəri/",
+          "vi": "tiệm bánh",
+          "media": {
+            "type": "emoji_or_text",
+            "value": "🥐"
+          },
+          "read": "bây-cơ-ri"
+        },
+        {
+          "id": "g4_u5_4",
+          "en": "bookshop",
+          "ipa": "/ˈbʊkʃɒp/",
+          "vi": "hiệu sách",
+          "media": {
+            "type": "emoji_or_text",
+            "value": "📚"
+          },
+          "read": "búc-xóp"
+        },
+        {
+          "id": "g4_u5_5",
+          "en": "pharmacy",
+          "ipa": "/ˈfɑːməsi/",
+          "vi": "hiệu thuốc",
+          "media": {
+            "type": "emoji_or_text",
+            "value": "💊"
+          },
+          "read": "pha-mơ-xi"
+        },
+        {
+          "id": "g4_u5_6",
+          "en": "supermarket",
+          "ipa": "/ˈsuːpəmɑːkɪt/",
+          "vi": "siêu thị",
+          "media": {
+            "type": "emoji_or_text",
+            "value": "🛒"
+          },
+          "read": "xu-pơ-ma-kít"
+        },
+        {
+          "id": "g4_u5_7",
+          "en": "library",
+          "ipa": "/ˈlaɪbrəri/",
+          "vi": "thư viện",
+          "media": {
+            "type": "emoji_or_text",
+            "value": "🏛️"
+          },
+          "read": "lai-brơ-ri"
+        }
+      ]
+    },
+    {
+      "unit": 6,
+      "code": "g4_u6",
+      "label": "Unit 6",
+      "title_en": "Weather & Seasons",
+      "title_vi": "Thời tiết & Bốn mùa",
+      "icon": "🌤️",
+      "sample_sentences": [
+        "What is the weather like?",
+        "It is sunny and warm."
+      ],
+      "vocab": [
+        {
+          "id": "g4_u6_0",
+          "en": "sunny",
+          "ipa": "/ˈsʌni/",
+          "vi": "có nắng",
+          "media": {
+            "type": "emoji_or_text",
+            "value": "☀️"
+          },
+          "read": "xăn-ni"
+        },
+        {
+          "id": "g4_u6_1",
+          "en": "rainy",
+          "ipa": "/ˈreɪni/",
+          "vi": "có mưa",
+          "media": {
+            "type": "emoji_or_text",
+            "value": "🌧️"
+          },
+          "read": "rên-ni"
+        },
+        {
+          "id": "g4_u6_2",
+          "en": "windy",
+          "ipa": "/ˈwɪndi/",
+          "vi": "có gió",
+          "media": {
+            "type": "emoji_or_text",
+            "value": "💨"
+          },
+          "read": "uin-đi"
+        },
+        {
+          "id": "g4_u6_3",
+          "en": "cloudy",
+          "ipa": "/ˈklaʊdi/",
+          "vi": "nhiều mây",
+          "media": {
+            "type": "emoji_or_text",
+            "value": "☁️"
+          },
+          "read": "clao-đi"
+        },
+        {
+          "id": "g4_u6_4",
+          "en": "spring",
+          "ipa": "/sprɪŋ/",
+          "vi": "mùa xuân",
+          "media": {
+            "type": "emoji_or_text",
+            "value": "🌸"
+          },
+          "read": "xpring"
+        },
+        {
+          "id": "g4_u6_5",
+          "en": "summer",
+          "ipa": "/ˈsʌmə/",
+          "vi": "mùa hè",
+          "media": {
+            "type": "emoji_or_text",
+            "value": "🌻"
+          },
+          "read": "xăm-mơ"
+        },
+        {
+          "id": "g4_u6_6",
+          "en": "autumn",
+          "ipa": "/ˈɔːtəm/",
+          "vi": "mùa thu",
+          "media": {
+            "type": "emoji_or_text",
+            "value": "🍂"
+          },
+          "read": "ó-tầm"
+        },
+        {
+          "id": "g4_u6_7",
+          "en": "winter",
+          "ipa": "/ˈwɪntə/",
+          "vi": "mùa đông",
+          "media": {
+            "type": "emoji_or_text",
+            "value": "❄️"
+          },
+          "read": "uin-tơ"
+        }
+      ]
+    },
+    {
+      "unit": 7,
+      "code": "g4_u7",
+      "label": "Unit 7",
+      "title_en": "Food & Drinks",
+      "title_vi": "Đồ ăn & Thức uống",
+      "icon": "🍜",
+      "sample_sentences": [
+        "What is your favourite food?",
+        "I like noodles and juice."
+      ],
+      "vocab": [
+        {
+          "id": "g4_u7_0",
+          "en": "noodles",
+          "ipa": "/ˈnuːdlz/",
+          "vi": "mì / phở",
+          "media": {
+            "type": "emoji_or_text",
+            "value": "🍜"
+          },
+          "read": "nu-đồz"
+        },
+        {
+          "id": "g4_u7_1",
+          "en": "rice",
+          "ipa": "/raɪs/",
+          "vi": "cơm",
+          "media": {
+            "type": "emoji_or_text",
+            "value": "🍚"
+          },
+          "read": "rai-x"
+        },
+        {
+          "id": "g4_u7_2",
+          "en": "chicken",
+          "ipa": "/ˈtʃɪkɪn/",
+          "vi": "thịt gà",
+          "media": {
+            "type": "emoji_or_text",
+            "value": "🍗"
+          },
+          "read": "chích-cừn"
+        },
+        {
+          "id": "g4_u7_3",
+          "en": "fish",
+          "ipa": "/fɪʃ/",
+          "vi": "cá",
+          "media": {
+            "type": "emoji_or_text",
+            "value": "🐟"
+          },
+          "read": "phít-sh"
+        },
+        {
+          "id": "g4_u7_4",
+          "en": "beef",
+          "ipa": "/biːf/",
+          "vi": "thịt bò",
+          "media": {
+            "type": "emoji_or_text",
+            "value": "🥩"
+          },
+          "read": "bíp"
+        },
+        {
+          "id": "g4_u7_5",
+          "en": "orange juice",
+          "ipa": "/ˈɒrɪndʒ dʒuːs/",
+          "vi": "nước cam",
+          "media": {
+            "type": "emoji_or_text",
+            "value": "🧃"
+          },
+          "read": "o-rin-j dút-x"
+        },
+        {
+          "id": "g4_u7_6",
+          "en": "milk",
+          "ipa": "/mɪlk/",
+          "vi": "sữa",
+          "media": {
+            "type": "emoji_or_text",
+            "value": "🥛"
+          },
+          "read": "miu-c"
+        },
+        {
+          "id": "g4_u7_7",
+          "en": "lemonade",
+          "ipa": "/ˌleməˈneɪd/",
+          "vi": "nước chanh",
+          "media": {
+            "type": "emoji_or_text",
+            "value": "🍋"
+          },
+          "read": "le-mơ-nết"
+        }
+      ]
+    },
+    {
+      "unit": 8,
+      "code": "g4_u8",
+      "label": "Unit 8",
+      "title_en": "Animals at the Zoo",
+      "title_vi": "Động vật ở sở thú",
+      "icon": "🐘",
+      "sample_sentences": [
+        "I can see an elephant.",
+        "Peacocks dance beautifully."
+      ],
+      "vocab": [
+        {
+          "id": "g4_u8_0",
+          "en": "elephant",
+          "ipa": "/ˈelɪfənt/",
+          "vi": "con voi",
+          "media": {
+            "type": "emoji_or_text",
+            "value": "🐘"
+          },
+          "read": "e-li-phần"
+        },
+        {
+          "id": "g4_u8_1",
+          "en": "tiger",
+          "ipa": "/ˈtaɪɡə/",
+          "vi": "con hổ",
+          "media": {
+            "type": "emoji_or_text",
+            "value": "🐯"
+          },
+          "read": "tai-gơ"
+        },
+        {
+          "id": "g4_u8_2",
+          "en": "monkey",
+          "ipa": "/ˈmʌŋki/",
+          "vi": "con khỉ",
+          "media": {
+            "type": "emoji_or_text",
+            "value": "🐒"
+          },
+          "read": "măng-ki"
+        },
+        {
+          "id": "g4_u8_3",
+          "en": "giraffe",
+          "ipa": "/dʒəˈrɑːf/",
+          "vi": "hươu cao cổ",
+          "media": {
+            "type": "emoji_or_text",
+            "value": "🦒"
+          },
+          "read": "dơ-ráp"
+        },
+        {
+          "id": "g4_u8_4",
+          "en": "peacock",
+          "ipa": "/ˈpiːkɒk/",
+          "vi": "con công",
+          "media": {
+            "type": "emoji_or_text",
+            "value": "🦚"
+          },
+          "read": "pi-cóc"
+        },
+        {
+          "id": "g4_u8_5",
+          "en": "crocodile",
+          "ipa": "/ˈkrɒkədaɪl/",
+          "vi": "cá sấu",
+          "media": {
+            "type": "emoji_or_text",
+            "value": "🐊"
+          },
+          "read": "cró-cơ-đai"
+        },
+        {
+          "id": "g4_u8_6",
+          "en": "zebra",
+          "ipa": "/ˈziːbrə/",
+          "vi": "ngựa vằn",
+          "media": {
+            "type": "emoji_or_text",
+            "value": "🦓"
+          },
+          "read": "zi-brơ"
+        },
+        {
+          "id": "g4_u8_7",
+          "en": "penguin",
+          "ipa": "/ˈpeŋɡwɪn/",
+          "vi": "chim cánh cụt",
+          "media": {
+            "type": "emoji_or_text",
+            "value": "🐧"
+          },
+          "read": "pen-guin"
+        }
+      ]
+    }
+  ]
+}

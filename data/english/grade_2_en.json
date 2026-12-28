@@ -71,6 +71,39 @@
             "value": "🍿"
           },
           "read": "póp-con"
+        },
+        {
+          "id": "g2_u1_x5",
+          "en": "balloon",
+          "ipa": "/bəˈluːn/",
+          "vi": "bóng bay",
+          "media": {
+            "type": "emoji_or_text",
+            "value": "🎈"
+          },
+          "read": "bơ-lun"
+        },
+        {
+          "id": "g2_u1_x6",
+          "en": "candle",
+          "ipa": "/ˈkændl/",
+          "vi": "cây nến",
+          "media": {
+            "type": "emoji_or_text",
+            "value": "🕯️"
+          },
+          "read": "ken-đồ"
+        },
+        {
+          "id": "g2_u1_x7",
+          "en": "party",
+          "ipa": "/ˈpɑːti/",
+          "vi": "bữa tiệc",
+          "media": {
+            "type": "emoji_or_text",
+            "value": "🎉"
+          },
+          "read": "pa-ti"
         }
       ]
     },
@@ -130,6 +163,50 @@
             "value": "🌳"
           },
           "read": "tri"
+        },
+        {
+          "id": "g2_u2_x4",
+          "en": "bike riding",
+          "ipa": "/baɪk ˈraɪdɪŋ/",
+          "vi": "đi xe đạp",
+          "media": {
+            "type": "emoji_or_text",
+            "value": "🚴"
+          },
+          "read": "bai rai-đing"
+        },
+        {
+          "id": "g2_u2_x5",
+          "en": "swing",
+          "ipa": "/swɪŋ/",
+          "vi": "xích đu",
+          "media": {
+            "type": "emoji_or_text",
+            "value": "🛝"
+          },
+          "read": "xuing"
+        },
+        {
+          "id": "g2_u2_x6",
+          "en": "slide",
+          "ipa": "/slaɪd/",
+          "vi": "cầu trượt",
+          "media": {
+            "type": "emoji_or_text",
+            "value": "🛝"
+          },
+          "read": "xlai-đ"
+        },
+        {
+          "id": "g2_u2_x7",
+          "en": "grass",
+          "ipa": "/ɡrɑːs/",
+          "vi": "bãi cỏ",
+          "media": {
+            "type": "emoji_or_text",
+            "value": "🌿"
+          },
+          "read": "grát-x"
         }
       ]
     },
@@ -189,6 +266,50 @@
             "value": "☀️"
           },
           "read": "xăn"
+        },
+        {
+          "id": "g2_u3_x4",
+          "en": "shell",
+          "ipa": "/ʃel/",
+          "vi": "vỏ sò",
+          "media": {
+            "type": "emoji_or_text",
+            "value": "🐚"
+          },
+          "read": "xeo"
+        },
+        {
+          "id": "g2_u3_x5",
+          "en": "crab",
+          "ipa": "/kræb/",
+          "vi": "con cua",
+          "media": {
+            "type": "emoji_or_text",
+            "value": "🦀"
+          },
+          "read": "crép"
+        },
+        {
+          "id": "g2_u3_x6",
+          "en": "boat",
+          "ipa": "/bəʊt/",
+          "vi": "chiếc thuyền",
+          "media": {
+            "type": "emoji_or_text",
+            "value": "⛵"
+          },
+          "read": "bâu-t"
+        },
+        {
+          "id": "g2_u3_x7",
+          "en": "beach",
+          "ipa": "/biːtʃ/",
+          "vi": "bãi biển",
+          "media": {
+            "type": "emoji_or_text",
+            "value": "🏖️"
+          },
+          "read": "bích"
         }
       ]
     },
@@ -248,6 +369,50 @@
             "value": "🚜"
           },
           "read": "pham"
+        },
+        {
+          "id": "g2_u4_x4",
+          "en": "hill",
+          "ipa": "/hɪl/",
+          "vi": "ngọn đồi",
+          "media": {
+            "type": "emoji_or_text",
+            "value": "⛰️"
+          },
+          "read": "hiu"
+        },
+        {
+          "id": "g2_u4_x5",
+          "en": "field",
+          "ipa": "/fiːld/",
+          "vi": "cánh đồng",
+          "media": {
+            "type": "emoji_or_text",
+            "value": "🌾"
+          },
+          "read": "phiu-đ"
+        },
+        {
+          "id": "g2_u4_x6",
+          "en": "pond",
+          "ipa": "/pɒnd/",
+          "vi": "cái ao",
+          "media": {
+            "type": "emoji_or_text",
+            "value": "🪷"
+          },
+          "read": "pon-đ"
+        },
+        {
+          "id": "g2_u4_x7",
+          "en": "bridge",
+          "ipa": "/brɪdʒ/",
+          "vi": "cây cầu",
+          "media": {
+            "type": "emoji_or_text",
+            "value": "🌉"
+          },
+          "read": "brít-j"
         }
       ]
     },
@@ -307,6 +472,50 @@
             "value": "📖"
           },
           "read": "búc"
+        },
+        {
+          "id": "g2_u5_x4",
+          "en": "board",
+          "ipa": "/bɔːd/",
+          "vi": "tấm bảng",
+          "media": {
+            "type": "emoji_or_text",
+            "value": "📋"
+          },
+          "read": "bo-đ"
+        },
+        {
+          "id": "g2_u5_x5",
+          "en": "desk",
+          "ipa": "/desk/",
+          "vi": "bàn học",
+          "media": {
+            "type": "emoji_or_text",
+            "value": "🪑"
+          },
+          "read": "đét-x"
+        },
+        {
+          "id": "g2_u5_x6",
+          "en": "chalk",
+          "ipa": "/tʃɔːk/",
+          "vi": "viên phấn",
+          "media": {
+            "type": "emoji_or_text",
+            "value": "🖍️"
+          },
+          "read": "chóc"
+        },
+        {
+          "id": "g2_u5_x7",
+          "en": "pencil case",
+          "ipa": "/ˈpensl keɪs/",
+          "vi": "hộp bút",
+          "media": {
+            "type": "emoji_or_text",
+            "value": "🧰"
+          },
+          "read": "pen-xồ cê-x"
         }
       ]
     },
@@ -366,6 +575,50 @@
             "value": "🐮"
           },
           "read": "cao"
+        },
+        {
+          "id": "g2_u6_x4",
+          "en": "chicken",
+          "ipa": "/ˈtʃɪkɪn/",
+          "vi": "con gà",
+          "media": {
+            "type": "emoji_or_text",
+            "value": "🐔"
+          },
+          "read": "chích-cừn"
+        },
+        {
+          "id": "g2_u6_x5",
+          "en": "pig",
+          "ipa": "/pɪɡ/",
+          "vi": "con heo",
+          "media": {
+            "type": "emoji_or_text",
+            "value": "🐷"
+          },
+          "read": "píc"
+        },
+        {
+          "id": "g2_u6_x6",
+          "en": "goat",
+          "ipa": "/ɡəʊt/",
+          "vi": "con dê",
+          "media": {
+            "type": "emoji_or_text",
+            "value": "🐐"
+          },
+          "read": "gâu-t"
+        },
+        {
+          "id": "g2_u6_x7",
+          "en": "sheep",
+          "ipa": "/ʃiːp/",
+          "vi": "con cừu",
+          "media": {
+            "type": "emoji_or_text",
+            "value": "🐑"
+          },
+          "read": "xíp"
         }
       ]
     },
@@ -425,6 +678,50 @@
             "value": "🍎"
           },
           "read": "ép-pồ"
+        },
+        {
+          "id": "g2_u7_x4",
+          "en": "bowl",
+          "ipa": "/bəʊl/",
+          "vi": "cái bát",
+          "media": {
+            "type": "emoji_or_text",
+            "value": "🥣"
+          },
+          "read": "bâu-l"
+        },
+        {
+          "id": "g2_u7_x5",
+          "en": "spoon",
+          "ipa": "/spuːn/",
+          "vi": "cái thìa",
+          "media": {
+            "type": "emoji_or_text",
+            "value": "🥄"
+          },
+          "read": "xpun"
+        },
+        {
+          "id": "g2_u7_x6",
+          "en": "cup",
+          "ipa": "/kʌp/",
+          "vi": "cái cốc",
+          "media": {
+            "type": "emoji_or_text",
+            "value": "🥤"
+          },
+          "read": "cắp"
+        },
+        {
+          "id": "g2_u7_x7",
+          "en": "plate",
+          "ipa": "/pleɪt/",
+          "vi": "cái đĩa",
+          "media": {
+            "type": "emoji_or_text",
+            "value": "🍽️"
+          },
+          "read": "plết"
         }
       ]
     },
@@ -484,6 +781,50 @@
             "value": "🎻"
           },
           "read": "vai-ơ-lin"
+        },
+        {
+          "id": "g2_u8_x4",
+          "en": "house",
+          "ipa": "/haʊs/",
+          "vi": "ngôi nhà",
+          "media": {
+            "type": "emoji_or_text",
+            "value": "🏡"
+          },
+          "read": "hao-x"
+        },
+        {
+          "id": "g2_u8_x5",
+          "en": "market",
+          "ipa": "/ˈmɑːkɪt/",
+          "vi": "khu chợ",
+          "media": {
+            "type": "emoji_or_text",
+            "value": "🏪"
+          },
+          "read": "ma-kít"
+        },
+        {
+          "id": "g2_u8_x6",
+          "en": "garden",
+          "ipa": "/ˈɡɑːdn/",
+          "vi": "khu vườn",
+          "media": {
+            "type": "emoji_or_text",
+            "value": "🌻"
+          },
+          "read": "ga-đừn"
+        },
+        {
+          "id": "g2_u8_x7",
+          "en": "well",
+          "ipa": "/wel/",
+          "vi": "giếng nước",
+          "media": {
+            "type": "emoji_or_text",
+            "value": "🪣"
+          },
+          "read": "oeo"
         }
       ]
     }

@@ -83,6 +83,38 @@
         "12 game & 8 dạng luyện tập",
         "Kiểm tra 20 câu & 8 Story time"
       ]
+    },
+    {
+      "id": "grade_4",
+      "level": "Lớp 4",
+      "age_range": "9–10 tuổi",
+      "status": "starter_ready",
+      "storage_key": "be_hoc_vui_en_tracks.grade_4.v1",
+      "data_file": "./data/english/grade_4_en.json",
+      "title_en": "Global Success Grade 4",
+      "title_vi": "Tiếng Anh 4 · Khung mở rộng",
+      "icon": "🚀",
+      "focus": [
+        "Chủ đề nghề nghiệp & du lịch",
+        "Mẫu câu giao tiếp Lớp 4",
+        "Phonics • Mic • 30 ngày"
+      ]
+    },
+    {
+      "id": "grade_5",
+      "level": "Lớp 5",
+      "age_range": "10–11 tuổi",
+      "status": "starter_ready",
+      "storage_key": "be_hoc_vui_en_tracks.grade_5.v1",
+      "data_file": "./data/english/grade_5_en.json",
+      "title_en": "Global Success Grade 5",
+      "title_vi": "Tiếng Anh 5 · Chuẩn bị chuyển cấp",
+      "icon": "🏆",
+      "focus": [
+        "Quá khứ & ước mơ tương lai",
+        "Đọc hiểu truyện & môi trường",
+        "Phonics • Mic • 30 ngày"
+      ]
     }
   ]
 }

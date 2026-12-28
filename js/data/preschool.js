@@ -1,4 +1,5 @@
 // Kho kiến thức Mầm non (3 - 5 tuổi) — Đã mở rộng 8-10 câu/bài để bé luyện tập sâu
+import { preschoolStorySafetyCategory } from './preschoolStoriesSafety.js';
 export const preschoolData = {
   id: 'preschool',
   title: 'Mầm non',
@@ -879,6 +880,7 @@ export const preschoolData = {
           ]
         }
       ]
-    }
+    },
+    preschoolStorySafetyCategory
   ]
 };

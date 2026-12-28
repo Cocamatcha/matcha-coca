@@ -72,7 +72,7 @@ export async function renderEnglishHub(container, { onBack, initialTrackId = 'pr
           </button>
         </section>
 
-        <nav class="en-track-nav" aria-label="Điều hướng 5 cấp Tiếng Anh">
+        <nav class="en-track-nav" aria-label="Điều hướng 7 cấp Tiếng Anh">
           ${tracks.map(t => {
             const prog = loadTrackProgress(t.storage_key, t.id);
             const isFull = t.status === 'full_dataset_ready';
@@ -81,7 +81,9 @@ export async function renderEnglishHub(container, { onBack, initialTrackId = 'pr
               pre_primary: 'clay-main clay-pos-1-0',
               grade_1: 'clay-extra clay-pos-2-1',
               grade_2: 'clay-tabs clay-pos-2-0',
-              grade_3: 'clay-main clay-pos-2-0'
+              grade_3: 'clay-main clay-pos-2-0',
+              grade_4: 'clay-extra clay-pos-1-1',
+              grade_5: 'clay-tabs clay-pos-1-0'
             };
             const clayCls = clayMap[t.id] || 'clay-main clay-pos-0-1';
             return `

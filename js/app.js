@@ -341,8 +341,8 @@ function renderHome() {
         <div class="spot-head-row">
           <span class="clay-icon clay-main clay-pos-0-1" aria-hidden="true"></span>
           <div>
-            <span class="spot-pill">🇬🇧 MODULE ĐỘC LẬP • 5 CẤP ĐỘ</span>
-            <h3 style="margin-top:6px;">Lộ trình Tiếng Anh liên cấp (Mầm non → Lớp 3)</h3>
+            <span class="spot-pill">🇬🇧 MODULE ĐỘC LẬP • 7 CẤP ĐỘ</span>
+            <h3 style="margin-top:6px;">Lộ trình Tiếng Anh liên cấp (Mầm non → Lớp 5)</h3>
           </div>
         </div>
         <p>4 cấp khung mở rộng &amp; <strong>Alice English Lớp 3</strong> (11 bài, 12 game, 8 luyện tập, kiểm tra 20 câu, 8 Story time &amp; Shadowing).</p>
