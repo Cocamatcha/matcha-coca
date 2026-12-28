@@ -4,7 +4,7 @@
 // Nhóm 3: Tư duy & Đọc hiểu (Khủng Long Tập Đọc, Rubik 3D, Cân Thăng Bằng 3D, Sắp Xếp Thứ Tự Logic)
 
 import { sound } from './audio.js';
-import { awardBonusRewards, loadState } from './storage.js';
+import { awardBonusRewards, loadState, recordLessonCompletion, saveExamSubmission } from './storage.js';
 import { getArcadeQuestions } from './arcadeQuestionBank.js';
 import { runZombieDefenseGame, runMinesweeperQuizGame, runClawMachineGame } from './arcadeCanvas1.js';
 import { runDuckRaceGame, runSackRaceGame, runTreasureHuntRpgGame } from './arcadeCanvas2.js';
@@ -175,25 +175,56 @@ export function renderArcadeHub(container, { onBack, onReward, initialGameId = n
   let subject = 'all';
   let groupFilter = 'all';
 
-  function grantReward(coins, energy, stars = 1) {
-    awardBonusRewards({ coins, energy, stars });
+  let activeGameId = null;
+
+  function markGamePlayed(gid, title) {
+    const id = `arcade_${gid}`;
+    saveExamSubmission(id, {
+      subject: 'arcade',
+      title: title || gid,
+      score10: 10,
+      got: 1,
+      total: 1,
+      stars: 3
+    });
+    recordLessonCompletion(id, 3, tier);
+  }
+
+  function grantReward(coins, energy = 0, stars = 1) {
+    if (coins && typeof coins === 'object') {
+      awardBonusRewards(coins);
+    } else {
+      awardBonusRewards({ coins, energy, stars });
+    }
+    if (activeGameId) {
+      const gMeta = GAMES_CATALOG.find(x => x.id === activeGameId);
+      markGamePlayed(activeGameId, gMeta ? gMeta.title : activeGameId);
+    }
     if (onReward) onReward();
   }
 
   async function launchGame(gameId) {
+    activeGameId = gameId;
+    const gMeta = GAMES_CATALOG.find(x => x.id === gameId);
     if (gameId === 'balance') {
-      renderBalanceThinkingGame(container, {
-        levelId: (tier === 'preschool' || tier === 'preprimary') ? 'preschool' : 'primary',
+      const lvl = (tier === 'preschool' || tier === 'preprimary') ? 'preschool' : 'primary';
+      renderBalanceThinkingGame(container, lvl, {
         onBack: drawHub,
-        onComplete: () => { if (onReward) onReward(); }
+        onReward: () => {
+          markGamePlayed('balance', gMeta ? gMeta.title : 'Cân Thăng Bằng 3D');
+          if (onReward) onReward();
+        }
       });
       return;
     }
     if (gameId === 'sequence') {
-      renderSequenceThinkingGame(container, {
-        levelId: (tier === 'preschool' || tier === 'preprimary') ? 'preschool' : 'primary',
+      const lvl = (tier === 'preschool' || tier === 'preprimary') ? 'preschool' : 'primary';
+      renderSequenceThinkingGame(container, lvl, {
         onBack: drawHub,
-        onComplete: () => { if (onReward) onReward(); }
+        onReward: () => {
+          markGamePlayed('sequence', gMeta ? gMeta.title : 'Sắp Xếp Thứ Tự Logic');
+          if (onReward) onReward();
+        }
       });
       return;
     }
@@ -217,6 +248,13 @@ export function renderArcadeHub(container, { onBack, onReward, initialGameId = n
   }
 
   function drawHub() {
+    activeGameId = null;
+    const st = loadState();
+    const hist = st.examHistory || {};
+    const comp = st.completedLessons || {};
+    const isGameDone = gid => Boolean(hist[`arcade_${gid}`] || comp[`arcade_${gid}`]);
+    const doneGamesCount = GAMES_CATALOG.filter(g => isGameDone(g.id)).length;
+    const doneGamesPct = Math.round((doneGamesCount / GAMES_CATALOG.length) * 100);
     const visibleGames = GAMES_CATALOG.filter(g => groupFilter === 'all' || g.group === groupFilter);
     const mapMode = isMapMode();
     const nAction = GAMES_CATALOG.filter(g => g.group === 'action').length;
@@ -271,15 +309,25 @@ export function renderArcadeHub(container, { onBack, onReward, initialGameId = n
         </div>
       </section>
 
+      <div class="hk1-progress-card" style="margin-bottom:14px;">
+        <div class="hk1-progress-top">
+          <div class="hk1-progress-title">🏆 Tiến độ chinh phục Trò chơi: <strong>${doneGamesCount}/${GAMES_CATALOG.length} game</strong> (${doneGamesPct}%)</div>
+          <span class="hk1-done-badge">${doneGamesCount > 0 ? `✅ Đã chơi ${doneGamesCount} game` : '🎮 Bấm chọn 1 game để bắt đầu!'}</span>
+        </div>
+        <div class="hk1-progress-bar-track"><div class="hk1-progress-bar-fill" style="width:${doneGamesPct}%"></div></div>
+      </div>
+
       ${mapMode ? `
         <div class="adventure-map arcade-adv-map">
           ${visibleGames.map((g, idx) => {
+            const done = isGameDone(g.id);
+            const rec = hist[`arcade_${g.id}`];
             const posPattern = ['pos-left', 'pos-center', 'pos-right', 'pos-center'];
             const posCls = posPattern[idx % posPattern.length];
             return `
               <div class="adv-row ${posCls}">
-                <button type="button" class="adv-node lesson-card gd-map-node" data-gid="${g.id}">
-                  <span class="adv-step-num">Chặng ${idx + 1} • ${g.tag}</span>
+                <button type="button" class="adv-node lesson-card gd-map-node ${done ? 'hk1-exam-done' : ''}" data-gid="${g.id}">
+                  <span class="adv-step-num ${done ? 'hk1-done-badge' : ''}">${done ? `✅ Đã chinh phục${rec && rec.attempts ? ` (${rec.attempts} lần)` : ''}` : `Chặng ${idx + 1} • ${g.tag}`}</span>
                   <img src="${g.cover}" alt="${g.title}" class="gd-map-thumb" />
                   <div class="adv-node-info">
                     <div class="adv-node-title">${g.title}</div>
@@ -292,11 +340,14 @@ export function renderArcadeHub(container, { onBack, onReward, initialGameId = n
         </div>
       ` : `
         <div class="gd-card-grid">
-          ${visibleGames.map(g => `
-            <article class="gd-game-card" data-gid="${g.id}">
+          ${visibleGames.map(g => {
+            const done = isGameDone(g.id);
+            const rec = hist[`arcade_${g.id}`];
+            return `
+            <article class="gd-game-card ${done ? 'hk1-exam-done' : ''}" data-gid="${g.id}">
               <div class="gd-cover-wrap">
                 <img src="${g.cover}" alt="${g.title}" class="gd-cover-img" loading="lazy" />
-                <span class="gd-cover-tag">${g.tag}</span>
+                <span class="gd-cover-tag">${done ? `✅ Đã chơi${rec && rec.attempts ? ` (${rec.attempts} lần)` : ''}` : g.tag}</span>
                 ${g.customBadge ? `<span class="gd-cover-center-badge">${g.customBadge}</span>` : ''}
                 <span class="gd-cover-time">⏱️ ${g.time}</span>
               </div>
@@ -304,10 +355,11 @@ export function renderArcadeHub(container, { onBack, onReward, initialGameId = n
                 <div class="gd-card-cat">${g.category}</div>
                 <h3>${g.title}</h3>
                 <p>${g.desc}</p>
-                <button type="button" class="btn-primary gd-play-btn" data-gid="${g.id}">🎮 Chơi ngay!</button>
+                <button type="button" class="btn-primary gd-play-btn" data-gid="${g.id}">${done ? '🔄 Chơi lại ngay!' : '🎮 Chơi ngay!'}</button>
               </div>
             </article>
-          `).join('')}
+          `;
+          }).join('')}
         </div>
       `}
     `;

@@ -659,6 +659,7 @@ export const PREPRIMARY_ROADMAP_21 = [
 
 export function mountPreprimaryRoadmap21(hostEl, { onOpenLesson }) {
   let activeWeek = 0; // 0 = all, 1/2/3 = week
+  let statusFilter = 'all'; // 'all' | 'todo' | 'done'
   let childName = getSavedChildName();
 
   function draw() {
@@ -666,7 +667,13 @@ export function mountPreprimaryRoadmap21(hostEl, { onOpenLesson }) {
     const completed = state.completedLessons || {};
     const doneCount = PREPRIMARY_ROADMAP_21.filter(d => Boolean(completed[`pp21-day-${String(d.day).padStart(2, '0')}`])).length;
     const pct = Math.round((doneCount / PREPRIMARY_ROADMAP_21.length) * 100);
-    const items = activeWeek === 0 ? PREPRIMARY_ROADMAP_21 : PREPRIMARY_ROADMAP_21.filter(d => d.week === activeWeek);
+    const weekItems = activeWeek === 0 ? PREPRIMARY_ROADMAP_21 : PREPRIMARY_ROADMAP_21.filter(d => d.week === activeWeek);
+    const items = weekItems.filter(d => {
+      const isDone = Boolean(completed[`pp21-day-${String(d.day).padStart(2, '0')}`]);
+      if (statusFilter === 'done') return isDone;
+      if (statusFilter === 'todo') return !isDone;
+      return true;
+    });
 
     hostEl.innerHTML = `
       <section class="category-block pp21-hub">
@@ -693,7 +700,15 @@ export function mountPreprimaryRoadmap21(hostEl, { onOpenLesson }) {
           ${renderViewModeToggleBtn('btn-pp21-view-mode')}
         </div>
 
-        ${isMapMode() ? `
+        <div class="hk1-filter-pills" style="margin:8px 0 12px;">
+          <button type="button" class="hk1-filter-pill ${statusFilter === 'all' ? 'active' : ''}" data-pp21-f="all">Tất cả (${PREPRIMARY_ROADMAP_21.length})</button>
+          <button type="button" class="hk1-filter-pill ${statusFilter === 'todo' ? 'active' : ''}" data-pp21-f="todo">⏳ Chưa làm (${PREPRIMARY_ROADMAP_21.length - doneCount})</button>
+          <button type="button" class="hk1-filter-pill ${statusFilter === 'done' ? 'active' : ''}" data-pp21-f="done">✅ Đã làm (${doneCount})</button>
+        </div>
+
+        ${items.length === 0 ? `
+          <div class="hk1-empty-filter">${statusFilter === 'done' ? '📝 Bé chưa hoàn thành ngày nào trong mục đang lọc.' : '🏆 Tuyệt vời! Bé đã hoàn thành hết các ngày trong mục này!'}</div>
+        ` : isMapMode() ? `
           <div class="adventure-map pp21-adv-map">
             ${items.map((d, idx) => {
               const lid = `pp21-day-${String(d.day).padStart(2, '0')}`;
@@ -759,6 +774,14 @@ export function mountPreprimaryRoadmap21(hostEl, { onOpenLesson }) {
       btn.onclick = () => {
         sound.playClick();
         activeWeek = Number(btn.dataset.week);
+        draw();
+      };
+    });
+
+    hostEl.querySelectorAll('[data-pp21-f]').forEach(btn => {
+      btn.onclick = () => {
+        sound.playClick();
+        statusFilter = btn.dataset.pp21F;
         draw();
       };
     });

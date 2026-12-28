@@ -520,6 +520,21 @@ function renderCategoryLevel(levelData) {
     ? cocaWorkbooks
     : cocaWorkbooks.filter(w => w.character === selectedWorkbookChar);
 
+  const wbStatusFilter = window.__mcWbFilter || 'all';
+  const totalWbCount = cocaWorkbooks.length;
+  const doneWbCount = cocaWorkbooks.filter(w => {
+    const tq = w.totalItems || 40;
+    return Boolean(state.completedLessons[w.id]) || getMasteredIds(w.id).size >= tq;
+  }).length;
+  const wbPct = totalWbCount ? Math.round((doneWbCount / totalWbCount) * 100) : 0;
+  const visibleWorkbooks = filteredWorkbooks.filter(w => {
+    const tq = w.totalItems || 40;
+    const done = Boolean(state.completedLessons[w.id]) || getMasteredIds(w.id).size >= tq;
+    if (wbStatusFilter === 'done') return done;
+    if (wbStatusFilter === 'todo') return !done;
+    return true;
+  });
+
   const workbookSectionHtml = levelData.id === 'preschool' ? `
     <section class="category-block workbook-hub">
       <div class="category-head">
@@ -530,7 +545,19 @@ function renderCategoryLevel(levelData) {
             <p class="category-desc">Trọn bộ 20 tập × 40 câu không lặp (800 thử thách) • Tự động lưu lịch sử & học tiếp từ câu chưa thuộc</p>
           </div>
         </div>
-        <span class="custom-badge">🌟 800 câu • Lưu tiến độ tự động</span>
+        <span class="custom-badge">🌟 ${doneWbCount}/${totalWbCount} tập đã xong</span>
+      </div>
+
+      <div class="hk1-progress-card" style="margin-bottom:12px;">
+        <div class="hk1-progress-top">
+          <div class="hk1-progress-title">📊 Tiến độ Bộ 20 Tập Tư Duy: <strong>${doneWbCount}/${totalWbCount} tập</strong> (${wbPct}%)</div>
+          <div class="hk1-filter-pills">
+            <button type="button" class="hk1-filter-pill ${wbStatusFilter === 'all' ? 'active' : ''}" data-wbf="all">Tất cả (${totalWbCount})</button>
+            <button type="button" class="hk1-filter-pill ${wbStatusFilter === 'todo' ? 'active' : ''}" data-wbf="todo">⏳ Chưa xong (${totalWbCount - doneWbCount})</button>
+            <button type="button" class="hk1-filter-pill ${wbStatusFilter === 'done' ? 'active' : ''}" data-wbf="done">✅ Đã xong (${doneWbCount})</button>
+          </div>
+        </div>
+        <div class="hk1-progress-bar-track"><div class="hk1-progress-bar-fill" style="width:${wbPct}%"></div></div>
       </div>
 
       <div class="char-filter-bar" style="justify-content:space-between; align-items:center;">
@@ -547,13 +574,15 @@ function renderCategoryLevel(levelData) {
         </button>
       </div>
 
-      ${useAdventureMap ? `
+      ${visibleWorkbooks.length === 0 ? `
+        <div class="hk1-empty-filter">${wbStatusFilter === 'done' ? '📝 Bé chưa hoàn thành tập nào trong nhóm này.' : '🏆 Tuyệt vời! Bé đã chinh phục hết các tập trong nhóm này!'}</div>
+      ` : useAdventureMap ? `
         <div class="adventure-map">
-          ${filteredWorkbooks.map((wb, idx) => {
+          ${visibleWorkbooks.map((wb, idx) => {
             const totalQ = wb.totalItems || 40;
             const masteredQ = getMasteredIds(wb.id).size;
             const isDone = Boolean(state.completedLessons[wb.id]) || masteredQ >= totalQ;
-            const firstUndoneIdx = filteredWorkbooks.findIndex(w => {
+            const firstUndoneIdx = visibleWorkbooks.findIndex(w => {
               const tq = w.totalItems || 40;
               return !state.completedLessons[w.id] && getMasteredIds(w.id).size < tq;
             });
@@ -563,8 +592,8 @@ function renderCategoryLevel(levelData) {
             const pct = Math.min(100, Math.round((masteredQ / totalQ) * 100));
             return `
               <div class="adv-row ${posCls}">
-                <button class="adv-node workbook-card ${isDone ? 'done' : ''} ${isNext ? 'next-up' : ''}" data-wb="${wb.id}">
-                  <span class="adv-step-num">${isDone ? '✓ Đã chinh phục' : masteredQ > 0 ? `▶ Học tiếp (${masteredQ}/${totalQ})` : isNext ? '👉 Chặng tiếp theo' : `Chặng ${wb.workbookNumber}`}</span>
+                <button class="adv-node workbook-card ${isDone ? 'done hk1-exam-done' : ''} ${isNext ? 'next-up' : ''}" data-wb="${wb.id}">
+                  <span class="adv-step-num ${isDone ? 'hk1-done-badge' : ''}">${isDone ? '✅ Đã chinh phục' : masteredQ > 0 ? `▶ Học tiếp (${masteredQ}/${totalQ})` : isNext ? '👉 Chặng tiếp theo' : `Chặng ${wb.workbookNumber}`}</span>
                   ${getClayIconForIndex(wb.workbookNumber - 1)}
                   <div class="adv-node-info">
                     <div class="adv-node-title">${wb.title}</div>
@@ -584,15 +613,15 @@ function renderCategoryLevel(levelData) {
         </div>
       ` : `
         <div class="lesson-list workbook-grid">
-          ${filteredWorkbooks.map(wb => {
+          ${visibleWorkbooks.map(wb => {
             const totalQ = wb.totalItems || 40;
             const masteredQ = getMasteredIds(wb.id).size;
             const isDone = Boolean(state.completedLessons[wb.id]) || masteredQ >= totalQ;
             return `
-              <button class="lesson-card workbook-card ${isDone ? 'done' : ''}" data-wb="${wb.id}">
+              <button class="lesson-card workbook-card ${isDone ? 'done hk1-exam-done' : ''}" data-wb="${wb.id}">
                 <div class="lesson-card-head">
                   ${getClayIconForIndex(wb.workbookNumber - 1)}
-                  <span class="lesson-stars">${renderStarsBadge(wb.id, state.completedLessons)}</span>
+                  ${isDone ? `<span class="hk1-done-badge">✅ Đã xong</span>` : `<span class="lesson-stars">${renderStarsBadge(wb.id, state.completedLessons)}</span>`}
                 </div>
                 <div class="wb-char-row">
                   <span class="wb-char-pill">${wb.character}</span>
@@ -641,7 +670,14 @@ function renderCategoryLevel(levelData) {
     ${workbookSectionHtml}
     ${levelData.id === 'preprimary' ? '<div id="preprimary-books-host"></div><div id="preprimary-roadmap-host"></div>' : ''}
 
-    ${categories.map(cat => `
+    ${categories.map(cat => {
+      const catTotal = cat.lessons.length;
+      const catDone = cat.lessons.filter(l => {
+        const tq = l.totalItems || (l.questions || l.items || l.pairs || []).length;
+        return Boolean(state.completedLessons[l.id]) || (tq > 0 && getMasteredIds(l.id).size >= tq);
+      }).length;
+      const catPct = catTotal ? Math.round((catDone / catTotal) * 100) : 0;
+      return `
     <section class="category-block">
         <div class="category-head">
           <div class="category-title-wrap">
@@ -651,8 +687,9 @@ function renderCategoryLevel(levelData) {
               <p class="category-desc">${cat.description}</p>
             </div>
           </div>
-          ${cat.badge ? `<span class="custom-badge">✨ ${cat.badge}</span>` : ''}
+          <span class="custom-badge">${cat.badge ? `✨ ${cat.badge} • ` : ''}📊 ${catDone}/${catTotal} bài (${catPct}%)</span>
         </div>
+        <div class="hk1-progress-bar-track" style="margin:0 0 14px;"><div class="hk1-progress-bar-fill" style="width:${catPct}%"></div></div>
 
         ${useAdventureMap ? `
           <div class="adventure-map">
@@ -664,8 +701,8 @@ function renderCategoryLevel(levelData) {
               const posCls = posPattern[idx % posPattern.length];
               return `
                 <div class="adv-row ${posCls}">
-                  <button class="adv-node lesson-card ${isDone ? 'done' : ''}" data-cat="${cat.id}" data-lesson="${lesson.id}">
-                    <span class="adv-step-num">${isDone ? '✓ Đã chinh phục' : `Bài ${idx + 1}`}</span>
+                  <button class="adv-node lesson-card ${isDone ? 'done hk1-exam-done' : ''}" data-cat="${cat.id}" data-lesson="${lesson.id}">
+                    <span class="adv-step-num ${isDone ? 'hk1-done-badge' : ''}">${isDone ? '✅ Đã chinh phục' : `Bài ${idx + 1}`}</span>
                     <span class="lesson-icon">${renderClayVisual(lesson.icon, 'sm')}</span>
                     <div class="adv-node-info">
                       <div class="adv-node-title">${lesson.title}</div>
@@ -683,10 +720,10 @@ function renderCategoryLevel(levelData) {
               const masteredQ = totalQ > 0 ? getMasteredIds(lesson.id).size : 0;
               const isDone = Boolean(state.completedLessons[lesson.id]) || (totalQ > 0 && masteredQ >= totalQ);
               return `
-                <button class="lesson-card ${isDone ? 'done' : ''}" data-cat="${cat.id}" data-lesson="${lesson.id}">
+                <button class="lesson-card ${isDone ? 'done hk1-exam-done' : ''}" data-cat="${cat.id}" data-lesson="${lesson.id}">
                   <div class="lesson-card-head">
                     <span class="lesson-icon">${renderClayVisual(lesson.icon, 'sm')}</span>
-                    <span class="lesson-stars">${renderStarsBadge(lesson.id, state.completedLessons)}</span>
+                    ${isDone ? `<span class="hk1-done-badge">✅ Đã xong</span>` : `<span class="lesson-stars">${renderStarsBadge(lesson.id, state.completedLessons)}</span>`}
                   </div>
                   <div class="lesson-name">${lesson.title}</div>
                   <div class="lesson-type-tag">${getLessonTypeLabel(lesson.type)}${totalQ > 0 ? ` • Đã thuộc ${masteredQ}/${totalQ}` : ''}</div>
@@ -696,10 +733,18 @@ function renderCategoryLevel(levelData) {
           </div>
         `}
       </section>
-    `).join('')}
+    `;
+    }).join('')}
   `;
 
   mainEl.querySelector('#btn-home').onclick = () => { sound.playClick(); renderHome(); };
+  mainEl.querySelectorAll('[data-wbf]').forEach(btn => {
+    btn.onclick = () => {
+      sound.playClick();
+      window.__mcWbFilter = btn.dataset.wbf;
+      renderCategoryLevel(levelData);
+    };
+  });
   const levelViewBtn = mainEl.querySelector('#btn-level-view-mode');
   if (levelViewBtn) {
     levelViewBtn.onclick = () => {
@@ -845,51 +890,89 @@ function renderPrimaryLevel() {
         <button class="btn-primary en-touch-btn" id="btn-gen-primary-math">⚡ Luyện Toán ${gradeObj.title} vô hạn (10 câu)</button>
       </div>
 
-      ${useAdventureMap ? `
-        <div class="adventure-map">
-          ${gradeObj.lessons.map((lesson, idx) => {
-            const totalQ = (lesson.questions || []).length;
-            const masteredQ = getMasteredIds(lesson.id).size;
-            const isDone = Boolean(state.completedLessons[lesson.id]) || (totalQ > 0 && masteredQ >= totalQ);
-            const posPattern = ['pos-left', 'pos-center', 'pos-right', 'pos-center'];
-            const posCls = posPattern[idx % posPattern.length];
-            return `
-              <div class="adv-row ${posCls}">
-                <button class="adv-node lesson-card ${isDone ? 'done' : ''}" data-lesson="${lesson.id}">
-                  <span class="adv-step-num">${isDone ? '✓ Đã xong' : `Chặng ${idx + 1}`}</span>
-                  <span class="lesson-icon">${renderClayVisual(lesson.icon, 'sm')}</span>
-                  <div class="adv-node-info">
-                    <div class="adv-node-title">${lesson.title}</div>
-                    <div class="adv-node-sub">${lesson.subject} • Đã thuộc ${masteredQ}/${totalQ} câu</div>
-                  </div>
-                </button>
+      ${(() => {
+        const priFilter = window.__mcPriFilter || 'all';
+        const totalG = gradeObj.lessons.length;
+        const doneG = gradeObj.lessons.filter(l => {
+          const tq = (l.questions || []).length;
+          return Boolean(state.completedLessons[l.id]) || (tq > 0 && getMasteredIds(l.id).size >= tq);
+        }).length;
+        const pctG = totalG ? Math.round((doneG / totalG) * 100) : 0;
+        const visG = gradeObj.lessons.filter(l => {
+          const tq = (l.questions || []).length;
+          const d = Boolean(state.completedLessons[l.id]) || (tq > 0 && getMasteredIds(l.id).size >= tq);
+          if (priFilter === 'done') return d;
+          if (priFilter === 'todo') return !d;
+          return true;
+        });
+        return `
+          <div class="hk1-progress-card" style="margin-bottom:14px;">
+            <div class="hk1-progress-top">
+              <div class="hk1-progress-title">📊 Tiến độ ${gradeObj.title}: <strong>${doneG}/${totalG} bài học</strong> (${pctG}%)</div>
+              <div class="hk1-filter-pills">
+                <button type="button" class="hk1-filter-pill ${priFilter === 'all' ? 'active' : ''}" data-prif="all">Tất cả (${totalG})</button>
+                <button type="button" class="hk1-filter-pill ${priFilter === 'todo' ? 'active' : ''}" data-prif="todo">⏳ Chưa xong (${totalG - doneG})</button>
+                <button type="button" class="hk1-filter-pill ${priFilter === 'done' ? 'active' : ''}" data-prif="done">✅ Đã xong (${doneG})</button>
               </div>
-            `;
-          }).join('')}
-        </div>
-      ` : `
-        <div class="lesson-list">
-          ${gradeObj.lessons.map(lesson => {
-            const totalQ = (lesson.questions || []).length;
-            const masteredQ = getMasteredIds(lesson.id).size;
-            const isDone = Boolean(state.completedLessons[lesson.id]) || (totalQ > 0 && masteredQ >= totalQ);
-            return `
-              <button class="lesson-card ${isDone ? 'done' : ''}" data-lesson="${lesson.id}">
-                <div class="lesson-card-head">
-                  <span class="lesson-icon">${renderClayVisual(lesson.icon, 'sm')}</span>
-                  <span class="lesson-stars">${renderStarsBadge(lesson.id, state.completedLessons)}</span>
-                </div>
-                <div class="lesson-name">${lesson.title}</div>
-                <div class="lesson-type-tag">${lesson.subject} • Đã thuộc ${masteredQ}/${totalQ} câu</div>
-              </button>
-            `;
-          }).join('')}
-        </div>
-      `}
+            </div>
+            <div class="hk1-progress-bar-track"><div class="hk1-progress-bar-fill" style="width:${pctG}%"></div></div>
+          </div>
+          ${visG.length === 0 ? `
+            <div class="hk1-empty-filter">${priFilter === 'done' ? '📝 Bé chưa hoàn thành bài nào ở lớp này.' : '🏆 Xuất sắc! Bé đã hoàn thành toàn bộ bài học lớp này!'}</div>
+          ` : useAdventureMap ? `
+            <div class="adventure-map">
+              ${visG.map((lesson, idx) => {
+                const totalQ = (lesson.questions || []).length;
+                const masteredQ = getMasteredIds(lesson.id).size;
+                const isDone = Boolean(state.completedLessons[lesson.id]) || (totalQ > 0 && masteredQ >= totalQ);
+                const posPattern = ['pos-left', 'pos-center', 'pos-right', 'pos-center'];
+                const posCls = posPattern[idx % posPattern.length];
+                return `
+                  <div class="adv-row ${posCls}">
+                    <button class="adv-node lesson-card ${isDone ? 'done hk1-exam-done' : ''}" data-lesson="${lesson.id}">
+                      <span class="adv-step-num ${isDone ? 'hk1-done-badge' : ''}">${isDone ? '✅ Đã xong' : `Chặng ${idx + 1}`}</span>
+                      <span class="lesson-icon">${renderClayVisual(lesson.icon, 'sm')}</span>
+                      <div class="adv-node-info">
+                        <div class="adv-node-title">${lesson.title}</div>
+                        <div class="adv-node-sub">${lesson.subject} • Đã thuộc ${masteredQ}/${totalQ} câu</div>
+                      </div>
+                    </button>
+                  </div>
+                `;
+              }).join('')}
+            </div>
+          ` : `
+            <div class="lesson-list">
+              ${visG.map(lesson => {
+                const totalQ = (lesson.questions || []).length;
+                const masteredQ = getMasteredIds(lesson.id).size;
+                const isDone = Boolean(state.completedLessons[lesson.id]) || (totalQ > 0 && masteredQ >= totalQ);
+                return `
+                  <button class="lesson-card ${isDone ? 'done hk1-exam-done' : ''}" data-lesson="${lesson.id}">
+                    <div class="lesson-card-head">
+                      <span class="lesson-icon">${renderClayVisual(lesson.icon, 'sm')}</span>
+                      ${isDone ? `<span class="hk1-done-badge">✅ Đã xong</span>` : `<span class="lesson-stars">${renderStarsBadge(lesson.id, state.completedLessons)}</span>`}
+                    </div>
+                    <div class="lesson-name">${lesson.title}</div>
+                    <div class="lesson-type-tag">${lesson.subject} • Đã thuộc ${masteredQ}/${totalQ} câu</div>
+                  </button>
+                `;
+              }).join('')}
+            </div>
+          `}
+        `;
+      })()}
     </section>
   `;
 
   mainEl.querySelector('#btn-home').onclick = () => { sound.playClick(); renderHome(); };
+  mainEl.querySelectorAll('[data-prif]').forEach(btn => {
+    btn.onclick = () => {
+      sound.playClick();
+      window.__mcPriFilter = btn.dataset.prif;
+      renderPrimaryLevel();
+    };
+  });
   const priViewBtn = mainEl.querySelector('#btn-primary-view-mode');
   if (priViewBtn) priViewBtn.onclick = () => { sound.playClick(); toggleViewMode(); renderPrimaryLevel(); };
   const priBalBtn = mainEl.querySelector('#btn-pri-balance');

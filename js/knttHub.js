@@ -181,6 +181,7 @@ async function loadKnttData() {
 
 export function mountKnttSection(hostEl, { grade = 1, onOpenEnglishHub, onStarsChange, onPlayLesson }) {
   let activeSubject = 'all';
+  let statusFilter = 'all'; // 'all' | 'todo' | 'done'
 
   async function renderList() {
     hostEl.innerHTML = `<div class="category-block"><p style="font-weight:700; color:#64748B;">⏳ Đang tải chương trình Kết nối tri thức Lớp ${grade}...</p></div>`;
@@ -194,9 +195,23 @@ export function mountKnttSection(hostEl, { grade = 1, onOpenEnglishHub, onStarsC
 
     const state = loadState();
     const gradeLessons = (data.lessons || []).filter(l => l.grade === grade);
-    const filtered = activeSubject === 'all'
+    const isLessonDone = l => {
+      const totalQ = (l.questions || []).length;
+      return Boolean(state.completedLessons[l.id]) || (totalQ > 0 && getMasteredIds(l.id).size >= totalQ);
+    };
+    const totalGradeCount = gradeLessons.length;
+    const doneGradeCount = gradeLessons.filter(isLessonDone).length;
+    const donePct = totalGradeCount ? Math.round((doneGradeCount / totalGradeCount) * 100) : 0;
+
+    const bySubject = activeSubject === 'all'
       ? gradeLessons
       : gradeLessons.filter(l => l.subject === activeSubject);
+    const filtered = bySubject.filter(l => {
+      const done = isLessonDone(l);
+      if (statusFilter === 'done') return done;
+      if (statusFilter === 'todo') return !done;
+      return true;
+    });
 
     hostEl.innerHTML = `
       <section class="category-block kntt-hub-block">
@@ -209,6 +224,18 @@ export function mountKnttSection(hostEl, { grade = 1, onOpenEnglishHub, onStarsC
             </div>
           </div>
           <span class="custom-badge">📘 KNTT v${data.meta?.version || '2026.12'}</span>
+        </div>
+
+        <div class="hk1-progress-card" style="margin-bottom:12px;">
+          <div class="hk1-progress-top">
+            <div class="hk1-progress-title">📊 Tiến độ SGK Kết Nối Tri Thức Lớp ${grade}: <strong>${doneGradeCount}/${totalGradeCount} bài</strong> (${donePct}%)</div>
+            <div class="hk1-filter-pills">
+              <button type="button" class="hk1-filter-pill ${statusFilter === 'all' ? 'active' : ''}" data-kntt-f="all">Tất cả (${totalGradeCount})</button>
+              <button type="button" class="hk1-filter-pill ${statusFilter === 'todo' ? 'active' : ''}" data-kntt-f="todo">⏳ Chưa làm (${totalGradeCount - doneGradeCount})</button>
+              <button type="button" class="hk1-filter-pill ${statusFilter === 'done' ? 'active' : ''}" data-kntt-f="done">✅ Đã làm (${doneGradeCount})</button>
+            </div>
+          </div>
+          <div class="hk1-progress-bar-track"><div class="hk1-progress-bar-fill" style="width:${donePct}%"></div></div>
         </div>
 
         <div class="char-filter-bar" style="margin-bottom:14px;">
@@ -237,10 +264,10 @@ export function mountKnttSection(hostEl, { grade = 1, onOpenEnglishHub, onStarsC
             const starsHtml = rec ? '⭐'.repeat(rec.stars) + '☆'.repeat(3 - rec.stars) : '<span style="color:#D1D5DB;">☆☆☆</span>';
 
             return `
-              <button class="lesson-card kntt-lesson-card ${isDone ? 'done' : ''}" data-kntt-id="${lesson.id}">
+              <button class="lesson-card kntt-lesson-card ${isDone ? 'done hk1-exam-done' : ''}" data-kntt-id="${lesson.id}">
                 <div class="lesson-card-head">
                   <span class="lesson-icon">${renderClayVisual(subInfo.icon, 'sm')}</span>
-                  <span class="lesson-stars">${starsHtml}</span>
+                  ${isDone ? `<span class="hk1-done-badge">✅ Đã xong • ${starsHtml}</span>` : `<span class="hk1-todo-badge">⏳ Chưa xong</span>`}
                 </div>
                 <div class="wb-char-row">
                   <span class="wb-char-pill" style="background:${subInfo.color}18; color:${subInfo.color};">${subInfo.label}</span>
@@ -260,6 +287,14 @@ export function mountKnttSection(hostEl, { grade = 1, onOpenEnglishHub, onStarsC
       btn.onclick = () => {
         sound.playClick();
         activeSubject = btn.dataset.knttSub;
+        renderList();
+      };
+    });
+
+    hostEl.querySelectorAll('[data-kntt-f]').forEach(btn => {
+      btn.onclick = () => {
+        sound.playClick();
+        statusFilter = btn.dataset.knttF;
         renderList();
       };
     });

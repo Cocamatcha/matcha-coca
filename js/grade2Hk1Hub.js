@@ -816,24 +816,42 @@ export function renderGrade2Hk1Hub(container, { onBack, onStarsChange }) {
   }
 
   // ===================== 3. MÔN TIẾNG ANH (ĐỀ CƯƠNG UNIT 1–8) =====================
+  const EN_OUTLINE_PARTS = [
+    { key: 'listening', id: 'en2-hk1-listen', label: '🎧 Part A: Listening (8 câu)' },
+    { key: 'odd', id: 'en2-hk1-odd', label: '🔍 B1: Odd One Out (10 câu)' },
+    { key: 'look', id: 'en2-hk1-look', label: '👀 B2: Look & Choose (5 câu)' },
+    { key: 'match', id: 'en2-hk1-match', label: '🔗 B3–5: Read & Match (13 câu)' },
+    { key: 'best', id: 'en2-hk1-best', label: '✅ B6: Trắc nghiệm (7 câu)' },
+    { key: 'write', id: 'en2-hk1-write', label: '✍️ C1: Look & Write (8 câu)' },
+    { key: 'missing', id: 'en2-hk1-missing', label: '🔤 C2: Điền chữ cái (10 từ)' },
+    { key: 'reorder', id: 'en2-hk1-reorder', label: '📝 C3: Xếp câu (8 câu)' }
+  ];
+
   function renderEnglishOutline(body) {
     const en = grade2Hk1Data.englishOutline;
-    let subMode = 'vocab'; // vocab | odd | best | missing | reorder
+    let subMode = 'vocab'; // vocab | listening | odd | look | match | best | write | missing | reorder
 
     function draw() {
+      const comp = loadState().completedLessons || {};
+      const enDone = EN_OUTLINE_PARTS.filter(p => Boolean(comp[p.id])).length;
+      const enPct = Math.round((enDone / EN_OUTLINE_PARTS.length) * 100);
+
       body.innerHTML = `
         <div class="hk1-paper">
           <h2 class="hk1-paper-title">🇬🇧 ${en.title}</h2>
+          <div class="hk1-progress-card" style="margin-bottom:14px;">
+            <div class="hk1-progress-top">
+              <div class="hk1-progress-title">📊 Tiến độ Đề cương Tiếng Anh Lớp 2: <strong>${enDone}/${EN_OUTLINE_PARTS.length} phần bài tập</strong> (${enPct}%)</div>
+              <span class="hk1-done-badge">${enDone === EN_OUTLINE_PARTS.length ? '🏆 Hoàn thành 100%' : `Còn ${EN_OUTLINE_PARTS.length - enDone} phần chưa làm`}</span>
+            </div>
+            <div class="hk1-progress-bar-track"><div class="hk1-progress-bar-fill" style="width:${enPct}%"></div></div>
+          </div>
           <div class="en-mode-tabs" style="margin-bottom:16px;">
             <button class="en-mode-tab ${subMode === 'vocab' ? 'active' : ''}" data-m="vocab">📚 Từ vựng &amp; Mẫu câu (U1–8)</button>
-            <button class="en-mode-tab ${subMode === 'listening' ? 'active' : ''}" data-m="listening">🎧 Part A: Listening (8 câu)</button>
-            <button class="en-mode-tab ${subMode === 'odd' ? 'active' : ''}" data-m="odd">🔍 B1: Odd One Out (10 câu)</button>
-            <button class="en-mode-tab ${subMode === 'look' ? 'active' : ''}" data-m="look">👀 B2: Look &amp; Choose (5 câu)</button>
-            <button class="en-mode-tab ${subMode === 'match' ? 'active' : ''}" data-m="match">🔗 B3–5: Read &amp; Match (13 câu)</button>
-            <button class="en-mode-tab ${subMode === 'best' ? 'active' : ''}" data-m="best">✅ B6: Trắc nghiệm (7 câu)</button>
-            <button class="en-mode-tab ${subMode === 'write' ? 'active' : ''}" data-m="write">✍️ C1: Look &amp; Write (8 câu)</button>
-            <button class="en-mode-tab ${subMode === 'missing' ? 'active' : ''}" data-m="missing">🔤 C2: Điền chữ cái (10 từ)</button>
-            <button class="en-mode-tab ${subMode === 'reorder' ? 'active' : ''}" data-m="reorder">📝 C3: Xếp câu (8 câu)</button>
+            ${EN_OUTLINE_PARTS.map(p => {
+              const done = Boolean(comp[p.id]);
+              return `<button class="en-mode-tab ${subMode === p.key ? 'active' : ''} ${done ? 'hk1-exam-done' : ''}" data-m="${p.key}">${done ? '✅ ' : ''}${p.label}</button>`;
+            }).join('')}
           </div>
           <div id="en2-hk1-stage"></div>
         </div>
