@@ -15,13 +15,15 @@ import { renderEnglishHub } from './english/englishHub.js';
 import { renderExamArena } from './examArena/arenaHub.js';
 import { renderGrade2Hk1Hub } from './grade2Hk1Hub.js';
 import { setScratchpadVisible } from './scratchpad.js';
-import { initChristmasTheme, renderXmasHomeStripHtml, bindXmasHomeStrip } from './christmasTheme.js';
+import { initChristmasTheme, renderXmasHomeStripHtml, bindXmasHomeStrip, onFestiveModeChange } from './christmasTheme.js';
+import { isMapMode, toggleViewMode } from './viewMode.js';
 import { initCloudSync, pullFromCloud, pushToCloudNow, switchExtrasNamespace } from './cloudSync.js';
 import { initZoomControl } from './zoomControl.js';
 import { initSecurityGuard } from './securityGuard.js';
 import { renderBalanceThinkingGame, renderSequenceThinkingGame } from './thinkingGames.js';
 import { renderArcadeHub } from './arcadeGames.js';
 import { mountPreprimaryBookHub } from './preprimaryBooks.js';
+import { mountPreprimaryRoadmap21 } from './preprimaryRoadmap21.js';
 import { mountKnttSection, renderKnttLessonPlayer } from './knttHub.js';
 import {
   generatePreschoolPractice,
@@ -60,8 +62,96 @@ const timeLimitModal = document.getElementById('time-limit-modal');
 let currentView = { name: 'home' };
 let selectedPrimaryGrade = 1;
 let selectedWorkbookChar = 'all';
-let useAdventureMap = true;
 let limitNotified = false;
+let activeLessonBack = null;
+const navStack = [];
+let isPoppingHistory = false;
+
+const globalBackBtn = document.getElementById('btn-global-back');
+function updateGlobalBackBtn(viewId) {
+  if (!globalBackBtn) return;
+  globalBackBtn.classList.toggle('hidden', !viewId || viewId === 'home');
+}
+
+function trackView(viewId) {
+  updateGlobalBackBtn(viewId);
+  if (isPoppingHistory) return;
+  if (viewId === 'home') {
+    navStack.length = 0;
+    try { window.history.replaceState({ viewId: 'home' }, '', window.location.pathname); } catch (e) {}
+    return;
+  }
+  const top = navStack[navStack.length - 1];
+  if (top !== viewId) {
+    navStack.push(viewId);
+    try { window.history.pushState({ viewId }, '', `#${viewId}`); } catch (e) {}
+  }
+}
+
+function openTrackedView(viewId) {
+  if (viewId === 'preschool') renderCategoryLevel(preschoolData);
+  else if (viewId === 'preprimary') renderCategoryLevel(preprimaryData);
+  else if (viewId === 'primary') renderPrimaryLevel();
+  else if (viewId === 'hk1') {
+    selectedPrimaryGrade = 2;
+    trackView('hk1');
+    renderGrade2Hk1Hub(mainEl, { onBack: goBackView, onStarsChange: refreshHeader });
+  } else if (viewId === 'arena') {
+    currentView = { name: 'arena' };
+    trackView('arena');
+    renderExamArena(mainEl, { onBack: goBackView });
+  } else if (viewId === 'english') {
+    currentView = { name: 'english' };
+    trackView('english');
+    renderEnglishHub(mainEl, { onBack: goBackView });
+  } else if (viewId === 'arcade') {
+    currentView = { name: 'arcade' };
+    trackView('arcade');
+    renderArcadeHub(mainEl, { onBack: goBackView, onReward: refreshHeader });
+  } else if (viewId === 'stickers') {
+    renderStickers();
+  } else if (viewId === 'parent') {
+    currentView = { name: 'parent' };
+    trackView('parent');
+    renderParentView(mainEl, { onBack: goBackView, onStateChange: refreshHeader });
+  } else {
+    renderHome();
+  }
+}
+
+function goBackView() {
+  const top = navStack[navStack.length - 1];
+  if (top === 'lesson' && typeof activeLessonBack === 'function') {
+    navStack.pop();
+    const fn = activeLessonBack;
+    activeLessonBack = null;
+    isPoppingHistory = true;
+    fn();
+    isPoppingHistory = false;
+    window.scrollTo({ top: 0, behavior: 'instant' });
+    return;
+  }
+  activeLessonBack = null;
+  if (navStack.length > 0) navStack.pop();
+  const prev = navStack[navStack.length - 1];
+  isPoppingHistory = true;
+  if (!prev || prev === 'home') renderHome();
+  else openTrackedView(prev);
+  isPoppingHistory = false;
+  window.scrollTo({ top: 0, behavior: 'instant' });
+}
+
+if (globalBackBtn) {
+  globalBackBtn.onclick = () => {
+    sound.playClick();
+    goBackView();
+  };
+}
+window.addEventListener('popstate', () => {
+  if (currentView && currentView.name !== 'home') {
+    goBackView();
+  }
+});
 
 const WB_CLAY_SLOTS = [
   'wb-pos-0-0', 'wb-pos-1-0', 'wb-pos-2-0', 'wb-pos-3-0',
@@ -152,6 +242,7 @@ function renderStarsBadge(lessonId, completedLessons) {
 function renderHome() {
   setScratchpadVisible(false);
   currentView = { name: 'home' };
+  trackView('home');
   const state = loadState();
   const completedCount = Object.keys(state.completedLessons).length;
   const unlockedStickers = getUnlockedStickers(state).length;
@@ -275,12 +366,12 @@ function renderHome() {
       <div class="spot-head-row">
         <span class="clay-icon clay-tabs clay-pos-1-0" style="width:62px; height:62px;" aria-hidden="true"></span>
         <div>
-          <span class="spot-pill" style="background:#EA580C; color:#FFFFFF;">🎮 MỚI • 5 GAME TỰ HỌC TƯƠNG TÁC</span>
-          <h3 style="margin-top:6px;">Khu Vui Chơi Học Tập: Bắn Bóng Bay • Đập Chuột Chũi • Hứng Quả • Cầu Kho Báu • Vòng Quay</h3>
+          <span class="spot-pill" style="background:#EA580C; color:#FFFFFF;">🎮 KHU TRÒ CHƠI HỢP NHẤT • 14 GAME ĐỒ HỌA 2D/3D</span>
+          <h3 style="margin-top:6px;">Zombie • Dò Mìn • Gắp Quà • Đua Vịt • Vòng Quay • Bắn Bóng • Đập Chuột • Kho Báu • Rubik 3D</h3>
         </div>
       </div>
-      <p>Thiết kế riêng cho <strong>bé tự học ở nhà</strong> (tự động chia cấp Mầm non 3–5t &amp; Tiểu học 6–10t) — vừa chơi vừa tích <strong>🪙 Xu đổi Sticker &amp; ⚡ Nuôi thú cưng</strong>!</p>
-      <button class="spot-cta" id="btn-open-arcade">Chơi ngay 5 Game Tự Học →</button>
+      <p>Gom trọn <strong>14 trò chơi đồ họa &amp; tư duy</strong> vào 1 mục duy nhất (có câu hỏi tự động theo từng cấp <strong>Mầm non → Lớp 5</strong>) — tích <strong>🪙 Xu đổi Sticker &amp; ⚡ Nuôi thú</strong>!</p>
+      <button class="spot-cta" id="btn-open-arcade">Mở Khu 14 Trò Chơi →</button>
     </section>
 
     <h2 class="section-heading">🎯 Chọn độ tuổi của bé</h2>
@@ -386,9 +477,9 @@ function renderHome() {
       renderStickers();
     };
   }
-  const openEn = () => { sound.playClick(); renderEnglishHub(mainEl, { onBack: renderHome }); };
-  const openArena = () => { sound.playClick(); renderExamArena(mainEl, { onBack: renderHome }); };
-  const openArcade = () => { sound.playClick(); renderArcadeHub(mainEl, { onBack: renderHome, onReward: refreshHeader }); };
+  const openEn = () => { sound.playClick(); openTrackedView('english'); };
+  const openArena = () => { sound.playClick(); openTrackedView('arena'); };
+  const openArcade = () => { sound.playClick(); openTrackedView('arcade'); };
   const enCard = mainEl.querySelector('#card-open-en-hub');
   if (enCard) enCard.onclick = openEn;
   const arenaCard = mainEl.querySelector('#card-open-arena');
@@ -410,6 +501,8 @@ function renderHome() {
 // Bản đồ bài học Mầm non & Tiền tiểu học
 function renderCategoryLevel(levelData) {
   currentView = { name: 'level', levelData };
+  trackView(levelData.id);
+  const useAdventureMap = isMapMode();
   const state = loadState();
 
   // Trộn thêm bài học tư duy mầm non do người dùng tự thêm vào nhóm "Phát triển tư duy"
@@ -546,7 +639,7 @@ function renderCategoryLevel(levelData) {
     </div>
 
     ${workbookSectionHtml}
-    ${levelData.id === 'preprimary' ? '<div id="preprimary-books-host"></div>' : ''}
+    ${levelData.id === 'preprimary' ? '<div id="preprimary-books-host"></div><div id="preprimary-roadmap-host"></div>' : ''}
 
     ${categories.map(cat => `
     <section class="category-block">
@@ -611,7 +704,7 @@ function renderCategoryLevel(levelData) {
   if (levelViewBtn) {
     levelViewBtn.onclick = () => {
       sound.playClick();
-      useAdventureMap = !useAdventureMap;
+      toggleViewMode();
       renderCategoryLevel(levelData);
     };
   }
@@ -628,6 +721,12 @@ function renderCategoryLevel(levelData) {
   const ppBookHost = mainEl.querySelector('#preprimary-books-host');
   if (ppBookHost) {
     mountPreprimaryBookHub(ppBookHost, {
+      onOpenLesson: lesson => openLesson(lesson, 'preprimary', () => renderCategoryLevel(levelData))
+    });
+  }
+  const ppRoadmapHost = mainEl.querySelector('#preprimary-roadmap-host');
+  if (ppRoadmapHost) {
+    mountPreprimaryRoadmap21(ppRoadmapHost, {
       onOpenLesson: lesson => openLesson(lesson, 'preprimary', () => renderCategoryLevel(levelData))
     });
   }
@@ -652,7 +751,7 @@ function renderCategoryLevel(levelData) {
   if (toggleMapBtn) {
     toggleMapBtn.onclick = () => {
       sound.playClick();
-      useAdventureMap = !useAdventureMap;
+      toggleViewMode();
       renderCategoryLevel(levelData);
     };
   }
@@ -663,11 +762,12 @@ function renderCategoryLevel(levelData) {
       if (wb) openLesson(wb, 'preschool', () => renderCategoryLevel(levelData));
     };
   });
-  mainEl.querySelectorAll('.lesson-card:not(.workbook-card)').forEach(btn => {
+  mainEl.querySelectorAll('.lesson-card:not(.workbook-card):not(.pp21-card-trigger)').forEach(btn => {
     btn.onclick = () => {
-      sound.playClick();
       const cat = categories.find(c => c.id === btn.dataset.cat);
-      const lesson = cat.lessons.find(l => l.id === btn.dataset.lesson);
+      const lesson = cat && cat.lessons.find(l => l.id === btn.dataset.lesson);
+      if (!lesson) return;
+      sound.playClick();
       openLesson(lesson, levelData.id, () => renderCategoryLevel(levelData));
     };
   });
@@ -676,6 +776,8 @@ function renderCategoryLevel(levelData) {
 // Bản đồ bài học Tiểu học (Lớp 1 - Lớp 5)
 function renderPrimaryLevel() {
   currentView = { name: 'primary' };
+  trackView('primary');
+  const useAdventureMap = isMapMode();
   const state = loadState();
   const gradeObj = primaryData.grades.find(g => g.grade === selectedPrimaryGrade) || primaryData.grades[0];
 
@@ -789,7 +891,7 @@ function renderPrimaryLevel() {
 
   mainEl.querySelector('#btn-home').onclick = () => { sound.playClick(); renderHome(); };
   const priViewBtn = mainEl.querySelector('#btn-primary-view-mode');
-  if (priViewBtn) priViewBtn.onclick = () => { sound.playClick(); useAdventureMap = !useAdventureMap; renderPrimaryLevel(); };
+  if (priViewBtn) priViewBtn.onclick = () => { sound.playClick(); toggleViewMode(); renderPrimaryLevel(); };
   const priBalBtn = mainEl.querySelector('#btn-pri-balance');
   if (priBalBtn) priBalBtn.onclick = () => {
     sound.playClick();
@@ -803,6 +905,12 @@ function renderPrimaryLevel() {
   const ppBookHost = mainEl.querySelector('#preprimary-books-host');
   if (ppBookHost) {
     mountPreprimaryBookHub(ppBookHost, {
+      onOpenLesson: lesson => openLesson(lesson, 'preprimary', () => renderCategoryLevel(levelData))
+    });
+  }
+  const ppRoadmapHost = mainEl.querySelector('#preprimary-roadmap-host');
+  if (ppRoadmapHost) {
+    mountPreprimaryRoadmap21(ppRoadmapHost, {
       onOpenLesson: lesson => openLesson(lesson, 'preprimary', () => renderCategoryLevel(levelData))
     });
   }
@@ -879,9 +987,17 @@ function speakCelebration(profileName, starsEarned) {
 // Mở phòng học tương tác
 function openLesson(lesson, levelId, onExit) {
   const state = loadState();
+  const safeExit = () => {
+    activeLessonBack = null;
+    if (navStack[navStack.length - 1] === 'lesson') navStack.pop();
+    if (onExit) onExit();
+  };
+  activeLessonBack = onExit;
+  currentView = { name: 'lesson', lessonId: lesson.id };
+  trackView('lesson');
   renderLessonEngine(mainEl, lesson, {
     autoRead: state.settings.autoRead,
-    onBack: onExit,
+    onBack: safeExit,
     onComplete: stars => {
       sound.playVictory();
       const { state: updated, newlyEarnedStars } = recordLessonCompletion(lesson.id, stars, levelId);
@@ -905,7 +1021,7 @@ function openLesson(lesson, levelId, onExit) {
       document.getElementById('btn-celebrate-continue').onclick = () => {
         sound.playClick();
         celebrationModal.classList.add('hidden');
-        onExit();
+        safeExit();
       };
     }
   });
@@ -1210,15 +1326,13 @@ document.querySelectorAll('[data-mega-action]').forEach(btn => {
     sound.playClick();
     closeMegaMenu();
     const act = btn.dataset.megaAction;
-    if (act === 'preschool') renderCategoryLevel(preschoolData);
-    else if (act === 'preprimary') renderCategoryLevel(preprimaryData);
-    else if (act === 'primary') renderPrimaryLevel();
-    else if (act === 'hk1') {
-      selectedPrimaryGrade = 2;
-      renderGrade2Hk1Hub(mainEl, { onBack: renderPrimaryLevel, onStarsChange: refreshHeader });
-    } else if (act === 'arena') renderExamArena(mainEl, { onBack: renderHome });
-    else if (act === 'english') renderEnglishHub(mainEl, { onBack: renderHome });
-    else if (act === 'arcade') renderArcadeHub(mainEl, { onBack: renderHome, onReward: refreshHeader });
+    if (act === 'preschool') openTrackedView('preschool');
+    else if (act === 'preprimary') openTrackedView('preprimary');
+    else if (act === 'primary') openTrackedView('primary');
+    else if (act === 'hk1') openTrackedView('hk1');
+    else if (act === 'arena') openTrackedView('arena');
+    else if (act === 'english') openTrackedView('english');
+    else if (act === 'arcade') openTrackedView('arcade');
   };
 });
 
@@ -1254,21 +1368,18 @@ document.querySelectorAll('.prof-chip').forEach(btn => {
 document.getElementById('nav-arena').onclick = () => {
   sound.playClick();
   closeMegaMenu();
-  renderExamArena(mainEl, { onBack: renderHome });
+  openTrackedView('arena');
 };
 document.getElementById('nav-english').onclick = () => {
   sound.playClick();
   closeMegaMenu();
-  renderEnglishHub(mainEl, { onBack: renderHome });
+  openTrackedView('english');
 };
-document.getElementById('nav-stickers').onclick = () => { sound.playClick(); closeMegaMenu(); renderStickers(); };
+document.getElementById('nav-stickers').onclick = () => { sound.playClick(); closeMegaMenu(); openTrackedView('stickers'); };
 document.getElementById('nav-parent').onclick = () => {
   sound.playClick();
   closeMegaMenu();
-  renderParentView(mainEl, {
-    onBack: renderHome,
-    onStateChange: refreshHeader
-  });
+  openTrackedView('parent');
 };
 
 const muteBtn = document.getElementById('btn-mute');
@@ -1365,6 +1476,9 @@ function startAppWithAuth() {
 initSecurityGuard();
 initZoomControl();
 initChristmasTheme();
+onFestiveModeChange(() => {
+  if (currentView && currentView.name === 'home') renderHome();
+});
 startAppWithAuth();
 initCloudSync({
   onCloudApplied: () => {

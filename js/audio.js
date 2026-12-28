@@ -33,6 +33,7 @@ class SoundManager {
   }
 
   stopSpeech() {
+    this._seqId = (this._seqId || 0) + 1;
     if (this.currentAudio) {
       try {
         this.currentAudio.pause();
@@ -42,6 +43,87 @@ class SoundManager {
     }
     if ('speechSynthesis' in window) {
       try { window.speechSynthesis.cancel(); } catch (e) {}
+    }
+  }
+
+  // Phát tuần tự nhiều đoạn song ngữ Việt–Anh (tự tách giọng en / vi chuẩn xác, hủy ngay khi bé bấm nút mới)
+  speakSequence(segments = [], opts = {}) {
+    if (this.muted || !Array.isArray(segments) || !segments.length) return;
+    this.stopSpeech();
+    const mySeq = this._seqId;
+    const queue = segments
+      .map(seg => {
+        const shortLang = String(seg.lang || 'vi').toLowerCase().startsWith('en') ? 'en' : 'vi';
+        const clean = this.cleanText(seg.text, shortLang === 'vi', Boolean(opts.keepOriginalBe || seg.keepOriginalBe));
+        const rate = seg.rate !== undefined ? seg.rate : (shortLang === 'vi' ? 0.98 : 0.88);
+        return clean ? { shortLang, fullLang: shortLang === 'en' ? 'en-US' : 'vi-VN', clean, rate } : null;
+      })
+      .filter(Boolean);
+
+    if (!queue.length) return;
+
+    const playNext = idx => {
+      if (this.muted || mySeq !== this._seqId || idx >= queue.length) return;
+      const item = queue[idx];
+      const next = () => {
+        if (this.muted || mySeq !== this._seqId) return;
+        setTimeout(() => playNext(idx + 1), 110);
+      };
+
+      try {
+        const url = `./api/tts?lang=${item.shortLang}&text=${encodeURIComponent(item.clean)}`;
+        const audio = new Audio(url);
+        audio.playbackRate = Math.max(0.65, Math.min(1.25, item.rate));
+        this.currentAudio = audio;
+        let advanced = false;
+        const doneOnce = () => {
+          if (advanced) return;
+          advanced = true;
+          next();
+        };
+
+        audio.onended = doneOnce;
+        audio.onerror = () => {
+          if (mySeq !== this._seqId || advanced) return;
+          this._speakSeqFallback(item, doneOnce, mySeq);
+        };
+        const p = audio.play();
+        if (p && typeof p.catch === 'function') {
+          p.catch(() => {
+            if (mySeq !== this._seqId || advanced) return;
+            this._speakSeqFallback(item, doneOnce, mySeq);
+          });
+        }
+      } catch (e) {
+        this._speakSeqFallback(item, next, mySeq);
+      }
+    };
+
+    playNext(0);
+  }
+
+  _speakSeqFallback(item, onDone, mySeq) {
+    if (this.muted || mySeq !== this._seqId || !('speechSynthesis' in window)) {
+      if (onDone) onDone();
+      return;
+    }
+    try {
+      window.speechSynthesis.cancel();
+      const utter = new SpeechSynthesisUtterance(item.clean);
+      const best = this.pickBestVoice(item.fullLang);
+      if (best) {
+        utter.voice = best;
+        utter.lang = best.lang;
+      } else {
+        utter.lang = item.fullLang;
+      }
+      utter.pitch = 1.0;
+      utter.rate = item.rate;
+      utter.onend = () => { if (onDone) onDone(); };
+      utter.onerror = () => { if (onDone) onDone(); };
+      window.speechSynthesis.speak(utter);
+    } catch (e) {
+      if (onDone) onDone();
     }
   }
 

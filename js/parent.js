@@ -19,7 +19,8 @@ import { cocaWorkbooks } from './data/cocaWorkbooks.js';
 import { sound } from './audio.js';
 import { isZoomAllowed, setZoomAllowed } from './zoomControl.js';
 import { pullFromCloud, pushToCloudNow } from './cloudSync.js';
-import { getAuthAccounts, getAuthSession, isFamilyUsername, isAdminSession, fetchAdminAccountsRegistry, updateAccountPassword } from './auth.js';
+import { getAuthAccounts, getAuthSession, isFamilyUsername, isAdminSession, fetchAdminAccountsRegistry, updateAccountPassword, logout } from './auth.js';
+import { getFestiveMode, setFestiveMode } from './christmasTheme.js';
 
 let unlocked = false;
 
@@ -99,6 +100,7 @@ function renderDashboard(container, { onBack, onStateChange }) {
         <img src="./images/clay-parents.png" alt="Phụ huynh" class="parents-clay-title" onerror="this.style.display='none'" />
         <span>Bảng điều khiển Phụ huynh</span>
       </h2>
+      <button type="button" class="btn-danger" id="btn-parent-logout" style="padding:8px 14px; font-size:0.88rem; font-weight:900;">🚪 Đăng xuất</button>
     </div>
 
     <div class="parent-card" style="margin-bottom:16px;">
@@ -181,6 +183,14 @@ function renderDashboard(container, { onBack, onStateChange }) {
             <button type="button" class="zoom-mode-btn ${isZoomAllowed() ? 'active' : ''}" data-zoom="free">🔍 Mở zoom tay tự do</button>
           </div>
           <small style="color:#64748B; font-weight:700; display:block; margin-top:4px;">Khuyên dùng <strong>Cố định</strong> khi bé nhỏ chạm màn hình để tránh phóng to nhầm.</small>
+        </div>
+        <div class="form-group">
+          <label>🎉 Giao diện Lễ hội (Đổi chủ đề cho cả web)</label>
+          <div class="zoom-mode-picker" id="parent-festive-picker">
+            <button type="button" class="zoom-mode-btn ${getFestiveMode() === 'normal' ? 'active' : ''}" data-festive="normal">🌸 Thường</button>
+            <button type="button" class="zoom-mode-btn ${getFestiveMode() === 'xmas' ? 'active' : ''}" data-festive="xmas">❄️ Noel</button>
+            <button type="button" class="zoom-mode-btn ${getFestiveMode() === 'tet' ? 'active' : ''}" data-festive="tet">🧧 Tết</button>
+          </div>
         </div>
         <button class="btn-primary" id="btn-save-settings">Lưu cài đặt</button>
         <span id="save-toast" style="margin-left:10px; color:#2E7D32; font-weight:800;"></span>
@@ -518,6 +528,27 @@ function renderDashboard(container, { onBack, onStateChange }) {
       btn.classList.add('active');
     };
   });
+
+  container.querySelectorAll('#parent-festive-picker .zoom-mode-btn').forEach(btn => {
+    btn.onclick = () => {
+      sound.playClick();
+      setFestiveMode(btn.dataset.festive);
+      container.querySelectorAll('#parent-festive-picker .zoom-mode-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+    };
+  });
+
+  const parentLogoutBtn = container.querySelector('#btn-parent-logout');
+  if (parentLogoutBtn) {
+    parentLogoutBtn.onclick = () => {
+      if (confirm('Bạn có chắc muốn đăng xuất khỏi tài khoản hiện tại không?')) {
+        sound.playClick();
+        unlocked = false;
+        logout();
+        window.location.reload();
+      }
+    };
+  }
 
   container.querySelectorAll('.avatar-img-opt').forEach(btn => {
     btn.onclick = () => {
