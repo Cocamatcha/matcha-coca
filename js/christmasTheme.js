@@ -9,9 +9,12 @@ const FESTIVE_STORAGE_KEY = 'matcha_coca_festive_mode_v1';
 let canvas = null;
 let ctx = null;
 let rafId = null;
+let lastFrameTs = 0;
 let particles = [];
 let bursts = [];
 let currentMode = 'xmas'; // 'normal' | 'xmas' | 'tet'
+let visBound = false;
+const prefersReducedMotion = typeof window !== 'undefined' && window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 export const XMAS_CLAY_CAST = [
   { id: 'santa', name: 'Ông già Noel', pos: 'obj-0-0', wish: 'Ho ho ho! Ông già Noel chúc bé học thật giỏi để nhận quà to nhé!' },
@@ -140,18 +143,20 @@ function drawBlossom(c, x, y, r, rot, alpha, tint, centerColor) {
 
 function resizeCanvas() {
   if (!canvas) return;
-  const dpr = Math.min(window.devicePixelRatio || 1, 2);
+  // Giữ dpr = 1 cho lớp hạt nền giúp giảm 75% tải GPU trên điện thoại/iPad Retina mà vẫn đẹp sắc nét
   const w = window.innerWidth;
   const h = window.innerHeight;
-  canvas.width = Math.floor(w * dpr);
-  canvas.height = Math.floor(h * dpr);
+  canvas.width = w;
+  canvas.height = h;
   canvas.style.width = `${w}px`;
   canvas.style.height = `${h}px`;
-  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  ctx.setTransform(1, 0, 0, 1, 0, 0);
 
-  const targetCount = currentMode === 'tet'
-    ? (w < 640 ? 28 : 50)
-    : (w < 640 ? 85 : 150);
+  const targetCount = prefersReducedMotion
+    ? 0
+    : currentMode === 'tet'
+      ? (w < 640 ? 22 : 34)
+      : (w < 640 ? 32 : 52);
 
   if (particles.length !== targetCount || (particles[0] && particles[0].type !== (currentMode === 'tet' ? 'petal' : 'snow'))) {
     particles = Array.from({ length: targetCount }, () =>
@@ -182,18 +187,27 @@ export function burstSnowFlurry(x, y) {
   }
 }
 
-function tick() {
-  if (currentMode === 'normal' || !ctx || !canvas) return;
+function tick(ts = 0) {
+  if (currentMode === 'normal' || !ctx || !canvas || document.hidden) {
+    rafId = null;
+    return;
+  }
+  // Giới hạn ~30 FPS để tiết kiệm pin & tránh giật lag trên điện thoại
+  if (ts - lastFrameTs < 32) {
+    rafId = requestAnimationFrame(tick);
+    return;
+  }
+  lastFrameTs = ts;
   const w = window.innerWidth;
   const h = window.innerHeight;
   ctx.clearRect(0, 0, w, h);
 
   for (let i = 0; i < particles.length; i++) {
     const p = particles[i];
-    p.phase += p.swaySpeed;
-    p.x += p.vx + Math.sin(p.phase) * p.swayAmp;
-    p.y += p.vy;
-    p.rot += p.rotSpeed;
+    p.phase += p.swaySpeed * 1.6;
+    p.x += (p.vx + Math.sin(p.phase) * p.swayAmp) * 1.4;
+    p.y += p.vy * 1.5;
+    p.rot += p.rotSpeed * 1.5;
 
     if (p.y > h + 22) {
       particles[i] = currentMode === 'tet' ? createTetPetal(w, h, false) : createSnowFlake(w, h, false);
@@ -205,25 +219,20 @@ function tick() {
     if (p.type === 'petal') {
       drawBlossom(ctx, p.x, p.y, p.r, p.rot, p.alpha, p.tint, p.centerColor);
     } else if (p.type === 'spark') {
-      ctx.save();
       ctx.globalAlpha = p.alpha;
       ctx.fillStyle = '#FDE047';
       ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2); ctx.fill();
-      ctx.restore();
     } else if (p.kind === 'crystal') {
       drawCrystal(ctx, p.x, p.y, p.r, p.rot, p.alpha, p.tint);
     } else {
-      ctx.save();
       ctx.globalAlpha = p.alpha;
       ctx.fillStyle = p.tint;
-      ctx.shadowColor = 'rgba(186, 230, 253, 0.85)';
-      ctx.shadowBlur = p.kind === 'soft' ? 8 : 3;
       ctx.beginPath();
       ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
       ctx.fill();
-      ctx.restore();
     }
   }
+  ctx.globalAlpha = 1;
 
   for (let i = bursts.length - 1; i >= 0; i--) {
     const b = bursts[i];
@@ -251,18 +260,37 @@ function tick() {
 }
 
 function startCanvas() {
+  if (prefersReducedMotion) return;
   if (!canvas) {
     canvas = document.createElement('canvas');
     canvas.id = 'xmas-snow-canvas';
     canvas.setAttribute('aria-hidden', 'true');
     document.body.appendChild(canvas);
-    ctx = canvas.getContext('2d');
-    window.addEventListener('resize', resizeCanvas);
+    ctx = canvas.getContext('2d', { alpha: true });
+    let resizeTid = null;
+    window.addEventListener('resize', () => {
+      if (resizeTid) clearTimeout(resizeTid);
+      resizeTid = setTimeout(resizeCanvas, 150);
+    }, { passive: true });
+  }
+  if (!visBound) {
+    visBound = true;
+    document.addEventListener('visibilitychange', () => {
+      if (document.hidden) {
+        if (rafId) { cancelAnimationFrame(rafId); rafId = null; }
+      } else if (currentMode !== 'normal' && !rafId) {
+        lastFrameTs = 0;
+        rafId = requestAnimationFrame(tick);
+      }
+    });
   }
   particles = [];
   resizeCanvas();
   canvas.style.display = 'block';
-  if (!rafId) rafId = requestAnimationFrame(tick);
+  if (!rafId) {
+    lastFrameTs = 0;
+    rafId = requestAnimationFrame(tick);
+  }
 }
 
 function stopCanvas() {

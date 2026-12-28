@@ -75,7 +75,14 @@ export function updateAccountPassword(username, newPassword) {
   const acc = list.find(a => normalizeUsername(a.username) === norm);
   if (!acc) throw new Error('Không tìm thấy tài khoản.');
   acc.password = pwd;
+  acc.passwordUpdatedAt = new Date().toISOString();
   saveAuthAccounts(list);
+  // Thông báo hệ thống đồng bộ Cloud biết danh sách tài khoản vừa thay đổi
+  try {
+    if (typeof window !== 'undefined' && typeof window.dispatchEvent === 'function') {
+      window.dispatchEvent(new CustomEvent('mc-storage-dirty'));
+    }
+  } catch (e) {}
   // Nếu đang đăng nhập tài khoản này, cập nhật lại syncKey trong session
   const cur = getAuthSession();
   if (cur && normalizeUsername(cur.username) === norm) {
@@ -86,6 +93,33 @@ export function updateAccountPassword(username, newPassword) {
     } catch (e) {}
   }
   return list;
+}
+
+export function mergeAuthAccountLists(localList, cloudList) {
+  const map = new Map();
+  const addOrMerge = acc => {
+    if (!acc || !acc.username) return;
+    const norm = normalizeUsername(acc.username);
+    if (!norm || norm === 'phuhuynh') return;
+    const existing = map.get(norm);
+    if (!existing) {
+      map.set(norm, { ...acc });
+      return;
+    }
+    const existingTs = Date.parse(existing.passwordUpdatedAt || 0) || 0;
+    const incomingTs = Date.parse(acc.passwordUpdatedAt || 0) || 0;
+    if (incomingTs > existingTs) {
+      map.set(norm, { ...existing, ...acc });
+    } else if (incomingTs === existingTs && existingTs === 0) {
+      // Nếu cả hai chưa từng có passwordUpdatedAt: ưu tiên mật khẩu khác mặc định '1234'
+      const exDef = existing.password === '1234';
+      const inDef = acc.password === '1234';
+      if (exDef && !inDef) map.set(norm, { ...existing, ...acc });
+    }
+  };
+  (Array.isArray(localList) ? localList : []).forEach(addOrMerge);
+  (Array.isArray(cloudList) ? cloudList : []).forEach(addOrMerge);
+  return Array.from(map.values());
 }
 
 export function computeSyncKey(username, password) {
@@ -255,7 +289,29 @@ export async function authenticateAsync(username, password, remember = true) {
 
   const normU = normalizeUsername(username);
   const pwd = String(password || '').trim();
-  if (!normU || pwd.length < 3 || isFamilyUsername(normU)) {
+  if (!normU || pwd.length < 3) {
+    return { ok: false, error: '❌ Sai tên đăng nhập hoặc mật khẩu. Vui lòng thử lại!' };
+  }
+
+  // Nếu là tài khoản gia đình (coca / matcha) đăng nhập trên thiết bị mới sau khi đã đổi mật khẩu ở máy khác:
+  // Kéo danh sách mật khẩu gia đình mới nhất từ Cloud về hợp nhất rồi xác thực lại!
+  if (isFamilyUsername(normU)) {
+    if (navigator.onLine) {
+      try {
+        const res = await fetch(`${SYNC_ENDPOINT}?key=${encodeURIComponent(FAMILY_SYNC_KEY)}`, { cache: 'no-store' });
+        if (res.ok) {
+          const payload = await res.json();
+          const cloudAccountsRaw = payload?.data?.extras?.matcha_coca_auth_accounts_v1;
+          if (cloudAccountsRaw) {
+            const cloudList = JSON.parse(cloudAccountsRaw);
+            const merged = mergeAuthAccountLists(getAuthAccounts(), cloudList);
+            saveAuthAccounts(merged);
+            const retried = authenticate(username, password, remember);
+            if (retried) return { ok: true, session: retried, fromCloud: true };
+          }
+        }
+      } catch (e) {}
+    }
     return { ok: false, error: '❌ Sai tên đăng nhập hoặc mật khẩu. Vui lòng thử lại!' };
   }
 

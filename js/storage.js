@@ -455,7 +455,7 @@ function normalizeChildState(raw, fallback) {
       : [...STARTER_STICKER_IDS],
     petEnergy: raw && raw.petEnergy !== undefined ? Number(raw.petEnergy) : 5,
     petXp: { ...DEFAULT_PET_XP, ...((raw && raw.petXp) || {}) },
-    updatedAt: (raw && raw.updatedAt) || new Date().toISOString(),
+    updatedAt: (raw && raw.updatedAt) || null,
     streak: (raw && raw.streak) ? { count: Number(raw.streak.count || 0), lastActiveDate: raw.streak.lastActiveDate || null } : { count: 0, lastActiveDate: null },
     dailyQuests: (raw && raw.dailyQuests && raw.dailyQuests.date === today)
       ? { date: today, questionsToday: Number(raw.dailyQuests.questionsToday || 0), lessonsToday: Number(raw.dailyQuests.lessonsToday || 0), claimed: Array.isArray(raw.dailyQuests.claimed) ? raw.dailyQuests.claimed : [] }

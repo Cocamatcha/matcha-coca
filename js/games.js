@@ -56,25 +56,27 @@ function renderAllMasteredScreen(container, lesson, totalCount, { onReset, onBac
   };
 }
 
-export function renderLessonEngine(container, lesson, { autoRead = true, onComplete, onBack }) {
+export function renderLessonEngine(container, lesson, { autoRead = true, levelId = '', readOptions = false, onComplete, onBack }) {
+  const isEarly = Boolean(readOptions || levelId === 'preschool' || levelId === 'preprimary');
+  const opts = { autoRead: autoRead || isEarly, readOptions: isEarly, onComplete, onBack };
   switch (lesson.type) {
     case 'image-choice':
-      return renderImageChoice(container, lesson, { autoRead, onComplete, onBack });
+      return renderImageChoice(container, lesson, opts);
     case 'drag-classify':
-      return renderDragClassify(container, lesson, { autoRead, onComplete, onBack });
+      return renderDragClassify(container, lesson, opts);
     case 'memory-match':
-      return renderMemoryMatch(container, lesson, { autoRead, onComplete, onBack });
+      return renderMemoryMatch(container, lesson, opts);
     case 'tracing-canvas':
-      return renderTracingCanvas(container, lesson, { autoRead, onComplete, onBack });
+      return renderTracingCanvas(container, lesson, opts);
     case 'shadow-match':
-      return renderShadowMatch(container, lesson, { autoRead, onComplete, onBack });
+      return renderShadowMatch(container, lesson, opts);
     case 'spot-hidden':
-      return renderSpotHidden(container, lesson, { autoRead, onComplete, onBack });
+      return renderSpotHidden(container, lesson, opts);
     case 'maze-grid':
-      return renderMazeGrid(container, lesson, { autoRead, onComplete, onBack });
+      return renderMazeGrid(container, lesson, opts);
     case 'quiz':
     default:
-      return renderQuiz(container, lesson, { autoRead, onComplete, onBack });
+      return renderQuiz(container, lesson, opts);
   }
 }
 
@@ -89,11 +91,11 @@ function renderParentTipHtml(tip) {
 }
 
 // 1. Trò chơi Chạm chọn hình ảnh (Mầm non & Tiền tiểu học — tự động loại dần câu đã làm đúng)
-function renderImageChoice(container, lesson, { autoRead, onComplete, onBack }) {
+function renderImageChoice(container, lesson, { autoRead, readOptions = true, onComplete, onBack }) {
   const { remaining, masteredCount: initialMastered, totalCount } = getUnmasteredList(lesson.id, lesson.questions || []);
   if (remaining.length === 0 && totalCount > 0) {
     return renderAllMasteredScreen(container, lesson, totalCount, {
-      onReset: () => renderImageChoice(container, lesson, { autoRead, onComplete, onBack }),
+      onReset: () => renderImageChoice(container, lesson, { autoRead, readOptions, onComplete, onBack }),
       onBack
     });
   }
@@ -123,16 +125,19 @@ function renderImageChoice(container, lesson, { autoRead, onComplete, onBack }) 
           <div class="prompt-row">
             <button class="btn-speak" id="btn-speak" title="Nghe đọc câu hỏi">🔊</button>
             <h2 class="prompt-title">${q.prompt}</h2>
+            <button type="button" class="btn-secondary btn-read-opts" id="btn-speak-all" title="Đọc câu hỏi và tất cả đáp án">🗣️ Đọc đáp án</button>
           </div>
 
           ${q.scene ? renderSpatialSceneHtml(q.scene) : ''}
 
           <div class="choice-grid cols-${q.options.length <= 2 ? 2 : q.options.length}">
-            ${q.options.map(opt => `
-              <button class="choice-card ${opt.size === 'lg' ? 'visual-lg' : opt.size === 'sm' ? 'visual-sm' : ''}" data-id="${opt.id}">
+            ${q.options.map((opt, oi) => `
+              <div class="choice-card ${opt.size === 'lg' ? 'visual-lg' : opt.size === 'sm' ? 'visual-sm' : ''}" role="button" tabindex="0" data-id="${opt.id}" data-idx="${oi}">
+                <span class="choice-num-badge">${oi + 1}</span>
+                <button type="button" class="opt-mini-spk" data-spk-idx="${oi}" title="Nghe đáp án số ${oi + 1}" aria-label="Nghe đáp án số ${oi + 1}">🔊</button>
                 <span class="choice-visual">${renderClayVisual(opt.visual, opt.size || '')}</span>
                 <span class="choice-label">${opt.label}</span>
-              </button>
+              </div>
             `).join('')}
           </div>
 
@@ -144,10 +149,28 @@ function renderImageChoice(container, lesson, { autoRead, onComplete, onBack }) 
 
     const speakText = q.speak || q.prompt;
     const lang = q.lang || 'vi-VN';
-    if (autoRead) setTimeout(() => sound.speak(speakText, lang), 180);
+    if (autoRead) {
+      setTimeout(() => {
+        if (readOptions) sound.speakQuestionAndOptions(speakText, q.options, lang);
+        else sound.speak(speakText, lang);
+      }, 180);
+    }
 
-    container.querySelector('#btn-back').onclick = () => { sound.playClick(); onBack(); };
+    container.querySelector('#btn-back').onclick = () => { sound.stopSpeech(); sound.playClick(); onBack(); };
     container.querySelector('#btn-speak').onclick = () => sound.speak(speakText, lang);
+    const spkAllBtn = container.querySelector('#btn-speak-all');
+    if (spkAllBtn) spkAllBtn.onclick = () => sound.speakQuestionAndOptions(speakText, q.options, lang);
+
+    container.querySelectorAll('.opt-mini-spk').forEach(spk => {
+      spk.onclick = e => {
+        e.stopPropagation();
+        const oi = Number(spk.dataset.spkIdx);
+        const opt = q.options[oi];
+        if (!opt) return;
+        const txt = opt.speak || opt.label || '';
+        sound.speak(`Số ${oi + 1}: ${txt}`, lang);
+      };
+    });
 
     const fb = container.querySelector('#feedback-box');
     container.querySelectorAll('.choice-card').forEach(btn => {
@@ -611,11 +634,11 @@ function renderTracingCanvas(container, lesson, { autoRead, onComplete, onBack }
 }
 
 // 5. Trò chơi Thám Tử Bóng Đen (Tập 2 & Tập 11 — tự động loại dần màn đã làm đúng)
-function renderShadowMatch(container, lesson, { autoRead, onComplete, onBack }) {
+function renderShadowMatch(container, lesson, { autoRead, readOptions = true, onComplete, onBack }) {
   const { remaining, masteredCount: initialMastered, totalCount } = getUnmasteredList(lesson.id, lesson.rounds || []);
   if (remaining.length === 0 && totalCount > 0) {
     return renderAllMasteredScreen(container, lesson, totalCount, {
-      onReset: () => renderShadowMatch(container, lesson, { autoRead, onComplete, onBack }),
+      onReset: () => renderShadowMatch(container, lesson, { autoRead, readOptions, onComplete, onBack }),
       onBack
     });
   }
@@ -643,6 +666,7 @@ function renderShadowMatch(container, lesson, { autoRead, onComplete, onBack }) 
           <div class="prompt-row">
             <button class="btn-speak" id="btn-speak">🔊</button>
             <h2 class="prompt-title">${r.prompt}</h2>
+            <button type="button" class="btn-secondary btn-read-opts" id="btn-speak-all">🗣️ Đọc đáp án</button>
           </div>
 
           <div class="shadow-target-stage">
@@ -651,14 +675,16 @@ function renderShadowMatch(container, lesson, { autoRead, onComplete, onBack }) 
           </div>
 
           <div class="choice-grid cols-3">
-            ${r.options.map(opt => `
-              <button class="choice-card shadow-card" data-id="${opt.id}">
+            ${r.options.map((opt, oi) => `
+              <div class="choice-card shadow-card" role="button" tabindex="0" data-id="${opt.id}" data-idx="${oi}">
+                <span class="choice-num-badge">${oi + 1}</span>
+                <button type="button" class="opt-mini-spk" data-spk-idx="${oi}" title="Nghe đáp án số ${oi + 1}">🔊</button>
                 <span class="choice-visual shadow-silhouette-wrap">
                   <span class="shadow-glyph-mask" aria-hidden="true">${opt.visual}</span>
                   <span class="shadow-clay-reveal">${renderClayVisual(opt.visual, 'md')}</span>
                 </span>
                 <span class="choice-label">${opt.label}</span>
-              </button>
+              </div>
             `).join('')}
           </div>
 
@@ -668,9 +694,24 @@ function renderShadowMatch(container, lesson, { autoRead, onComplete, onBack }) 
       </div>
     `;
 
-    if (autoRead) setTimeout(() => sound.speak(r.speak || r.prompt, 'vi-VN'), 180);
-    container.querySelector('#btn-back').onclick = () => { sound.playClick(); onBack(); };
+    if (autoRead) {
+      setTimeout(() => {
+        if (readOptions) sound.speakQuestionAndOptions(r.speak || r.prompt, r.options, 'vi-VN');
+        else sound.speak(r.speak || r.prompt, 'vi-VN');
+      }, 180);
+    }
+    container.querySelector('#btn-back').onclick = () => { sound.stopSpeech(); sound.playClick(); onBack(); };
     container.querySelector('#btn-speak').onclick = () => sound.speak(r.speak || r.prompt, 'vi-VN');
+    const spkAll = container.querySelector('#btn-speak-all');
+    if (spkAll) spkAll.onclick = () => sound.speakQuestionAndOptions(r.speak || r.prompt, r.options, 'vi-VN');
+    container.querySelectorAll('.opt-mini-spk').forEach(spk => {
+      spk.onclick = e => {
+        e.stopPropagation();
+        const oi = Number(spk.dataset.spkIdx);
+        const opt = r.options[oi];
+        if (opt) sound.speak(`Số ${oi + 1}: ${opt.label}`, 'vi-VN');
+      };
+    });
 
     const fb = container.querySelector('#shadow-fb');
     container.querySelectorAll('.shadow-card').forEach(btn => {
@@ -1033,12 +1074,12 @@ function renderMazeGrid(container, lesson, { autoRead, onComplete, onBack }) {
   startLevel();
 }
 
-// 8. Trò chơi Trắc nghiệm Tiểu học (có giải thích chi tiết + tự động loại dần câu đã làm đúng)
-function renderQuiz(container, lesson, { autoRead, onComplete, onBack }) {
+// 8. Trò chơi Trắc nghiệm (có giải thích chi tiết + đọc câu hỏi & đáp án cho Mầm non / Tiền tiểu học)
+function renderQuiz(container, lesson, { autoRead, readOptions = false, onComplete, onBack }) {
   const { remaining, masteredCount: initialMastered, totalCount } = getUnmasteredList(lesson.id, lesson.questions || []);
   if (remaining.length === 0 && totalCount > 0) {
     return renderAllMasteredScreen(container, lesson, totalCount, {
-      onReset: () => renderQuiz(container, lesson, { autoRead, onComplete, onBack }),
+      onReset: () => renderQuiz(container, lesson, { autoRead, readOptions, onComplete, onBack }),
       onBack
     });
   }
@@ -1052,7 +1093,9 @@ function renderQuiz(container, lesson, { autoRead, onComplete, onBack }) {
     answered = false;
     const doneSoFar = initialMastered + index;
     const progress = Math.round((doneSoFar / totalCount) * 100);
-    const labels = ['A', 'B', 'C', 'D'];
+    const labels = readOptions ? ['1', '2', '3', '4'] : ['A', 'B', 'C', 'D'];
+    const speakText = q.speak || q.prompt;
+    const lang = q.lang || 'vi-VN';
 
     container.innerHTML = `
       <div class="lesson-shell">
@@ -1063,18 +1106,20 @@ function renderQuiz(container, lesson, { autoRead, onComplete, onBack }) {
         </div>
 
         <div class="question-card quiz-card">
-          <div class="quiz-subject-badge">${lesson.subject || 'Kiến thức Tiểu học'} • Còn ${remaining.length - index} câu mới</div>
+          <div class="quiz-subject-badge">${lesson.subject || 'Kiến thức'} • Còn ${remaining.length - index} câu mới</div>
           <div class="prompt-row">
-            ${q.speak ? `<button class="btn-speak" id="btn-speak" title="Nghe phát âm">🔊</button>` : ''}
+            <button class="btn-speak" id="btn-speak" title="Nghe đọc câu hỏi">🔊</button>
             <h2 class="prompt-title">${q.prompt}</h2>
+            ${readOptions ? `<button type="button" class="btn-secondary btn-read-opts" id="btn-speak-all">🗣️ Đọc đáp án</button>` : ''}
           </div>
 
           <div class="quiz-options">
             ${q.options.map((opt, idx) => `
-              <button class="quiz-opt-btn" data-idx="${idx}">
-                <span class="opt-letter">${labels[idx]}</span>
+              <div class="quiz-opt-btn" role="button" tabindex="0" data-idx="${idx}">
+                <span class="opt-letter">${labels[idx] || idx + 1}</span>
                 <span class="opt-text">${opt}</span>
-              </button>
+                ${readOptions ? `<button type="button" class="opt-mini-spk quiz-opt-spk" data-spk-idx="${idx}" title="Nghe đáp án ${labels[idx] || idx + 1}">🔊</button>` : ''}
+              </div>
             `).join('')}
           </div>
 
@@ -1083,12 +1128,28 @@ function renderQuiz(container, lesson, { autoRead, onComplete, onBack }) {
       </div>
     `;
 
-    container.querySelector('#btn-back').onclick = () => { sound.playClick(); onBack(); };
+    container.querySelector('#btn-back').onclick = () => { sound.stopSpeech(); sound.playClick(); onBack(); };
     const speakBtn = container.querySelector('#btn-speak');
     if (speakBtn) {
-      speakBtn.onclick = () => sound.speak(q.speak, q.lang || 'vi-VN');
-      if (autoRead) setTimeout(() => sound.speak(q.speak, q.lang || 'vi-VN'), 200);
+      speakBtn.onclick = () => sound.speak(speakText, lang);
     }
+    const spkAllBtn = container.querySelector('#btn-speak-all');
+    if (spkAllBtn) spkAllBtn.onclick = () => sound.speakQuestionAndOptions(speakText, q.options, lang);
+
+    if (autoRead) {
+      setTimeout(() => {
+        if (readOptions) sound.speakQuestionAndOptions(speakText, q.options, lang);
+        else if (q.speak) sound.speak(q.speak, lang);
+      }, 200);
+    }
+
+    container.querySelectorAll('.quiz-opt-spk').forEach(spk => {
+      spk.onclick = e => {
+        e.stopPropagation();
+        const oi = Number(spk.dataset.spkIdx);
+        sound.speak(`Số ${oi + 1}: ${q.options[oi]}`, lang);
+      };
+    });
 
     const fb = container.querySelector('#quiz-feedback');
     container.querySelectorAll('.quiz-opt-btn').forEach(btn => {

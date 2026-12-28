@@ -143,7 +143,12 @@ class SoundManager {
 
   getActiveChildCallName() {
     try {
-      const raw = localStorage.getItem('matcha_coca_profiles_v2');
+      const sRaw = localStorage.getItem('matcha_coca_auth_session_v1') || sessionStorage.getItem('matcha_coca_auth_session_v1');
+      const s = sRaw ? JSON.parse(sRaw) : null;
+      const storeKey = (s && s.syncKey && s.syncKey !== 'mc_family_matcha_coca_cloud_v2')
+        ? `matcha_coca_user_${s.syncKey}_v2`
+        : 'matcha_coca_profiles_v2';
+      const raw = localStorage.getItem(storeKey);
       if (raw) {
         const parsed = JSON.parse(raw);
         const activeId = parsed.activeProfileId || 'coca';
@@ -156,6 +161,27 @@ class SoundManager {
       }
     } catch (e) {}
     return 'Coca';
+  }
+
+  // Đọc liền mạch: Câu hỏi + lần lượt các đáp án (Số 1..., Số 2..., Số 3...) cho bé Mầm non & Tiền tiểu học
+  speakQuestionAndOptions(questionText, options = [], lang = 'vi-VN') {
+    if (this.muted) return;
+    const shortLang = String(lang || 'vi-VN').toLowerCase().startsWith('en') ? 'en' : 'vi';
+    const segs = [];
+    if (questionText) segs.push({ text: questionText, lang: shortLang });
+    (Array.isArray(options) ? options : []).forEach((opt, idx) => {
+      const label = typeof opt === 'string' ? opt : (opt && (opt.speak || opt.label || opt.text || opt.title)) || '';
+      const clean = this.cleanText(label, true);
+      if (!clean) return;
+      const isPureEn = shortLang === 'en' && /^[a-zA-Z0-9\s'-]+$/.test(clean);
+      if (isPureEn) {
+        segs.push({ text: `Số ${idx + 1}`, lang: 'vi' });
+        segs.push({ text: clean, lang: 'en', rate: 0.86 });
+      } else {
+        segs.push({ text: `Số ${idx + 1}: ${clean}`, lang: 'vi' });
+      }
+    });
+    if (segs.length) this.speakSequence(segs);
   }
 
   cleanText(text, isVietnamese = true, keepOriginalBe = false) {

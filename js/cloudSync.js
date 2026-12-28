@@ -4,7 +4,7 @@
 // - Các bé mới tạo tài khoản riêng sẽ đồng bộ toàn bộ: Sao, Xu đổi Sticker, Sticker đã mở,
 //   12 Thú cưng & XP, Năng lượng, Chuỗi ngày, Nhiệm vụ ngày, Câu đã thuộc, Bài đã xong, Tiếng Anh 5 cấp & Phòng luyện thi.
 
-import { getAuthSession } from './auth.js';
+import { getAuthSession, mergeAuthAccountLists } from './auth.js';
 import { getActiveStorageKey, isCustomAccountSession } from './storage.js';
 
 const SYNC_ENDPOINT = '/api/sync';
@@ -145,6 +145,7 @@ function mergeChildProfile(localP, cloudP) {
   const localTs = Date.parse(localP.updatedAt || 0) || 0;
   const cloudTs = Date.parse(cloudP.updatedAt || 0) || 0;
   const newer = cloudTs > localTs ? cloudP : localP;
+  const older = cloudTs > localTs ? localP : cloudP;
 
   const mergedCompleted = { ...(cloudP.completedLessons || {}), ...(localP.completedLessons || {}) };
   Object.keys(cloudP.completedLessons || {}).forEach(k => {
@@ -196,7 +197,8 @@ function mergeChildProfile(localP, cloudP) {
     ...cloudP,
     ...localP,
     updatedAt: newer.updatedAt || new Date().toISOString(),
-    profile: { ...(cloudP.profile || {}), ...(localP.profile || {}), ...(newer.profile || {}) },
+    profile: { ...(older.profile || {}), ...(newer.profile || {}) },
+    settings: { ...(older.settings || {}), ...(newer.settings || {}) },
     completedLessons: mergedCompleted,
     masteredQuestions: mergedMastered,
     unlockedStickers: mergedStickers,
@@ -242,6 +244,16 @@ function applyCloudSnapshot(cloudData) {
         if (!val) return;
         // Không bao giờ ghi đè danh sách tài khoản máy này khi đang dùng tài khoản bé mới
         if (isCustom && k === 'matcha_coca_auth_accounts_v1') return;
+        if (k === 'matcha_coca_auth_accounts_v1') {
+          try {
+            const localRawAcc = localStorage.getItem(k);
+            const localAccList = localRawAcc ? JSON.parse(localRawAcc) : [];
+            const cloudAccList = JSON.parse(val);
+            const mergedAccList = mergeAuthAccountLists(localAccList, cloudAccList);
+            localStorage.setItem(k, JSON.stringify(mergedAccList));
+          } catch (e) {}
+          return;
+        }
         const cur = localStorage.getItem(k);
         if (!cur || String(val).length >= String(cur).length) {
           localStorage.setItem(k, val);

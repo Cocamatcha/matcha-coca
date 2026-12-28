@@ -96,21 +96,25 @@ export function renderArcadeQuizPanel(containerEl, q, {
 
   // === DẠNG 1: ✅ ĐÚNG / ❌ SAI ===
   if (type === 'truefalse') {
+    const speakTf = () => {
+      if (isEarly) sound.speakQuestionAndOptions(q.speak || q.prompt, ['Đúng', 'Sai'], q.speakLang || 'vi-VN');
+      else speakQuestionWithOptions(q, { autoReadOptions: false });
+    };
     containerEl.innerHTML = `
       <div class="gd-quiz-head">
         <span class="ph-tag-orange">⚡ ĐÚNG HAY SAI • ${badgeText}</span>
-        <button type="button" class="btn-secondary gd-audio-chip" data-role="spk-q">🔊 Nghe câu</button>
+        <button type="button" class="btn-secondary gd-audio-chip" data-role="spk-q">🔊 ${isEarly ? 'Nghe câu & đáp án' : 'Nghe câu'}</button>
       </div>
       <h3 class="gd-quiz-title" style="text-align:center; font-size:1.18rem;">${q.prompt}</h3>
       <div class="gd-tf-grid">
-        <button type="button" class="gd-tf-btn yes" data-tf="true">✅ ĐÚNG</button>
-        <button type="button" class="gd-tf-btn no" data-tf="false">❌ SAI</button>
+        <button type="button" class="gd-tf-btn yes" data-tf="true">✅ 1. ĐÚNG</button>
+        <button type="button" class="gd-tf-btn no" data-tf="false">❌ 2. SAI</button>
       </div>
       <div class="arcade-fb" data-role="fb">${hintText}</div>
     `;
     const fbEl = containerEl.querySelector('[data-role="fb"]');
-    if (autoSpeak) setTimeout(() => speakQuestionWithOptions(q, { autoReadOptions: false }), 150);
-    containerEl.querySelector('[data-role="spk-q"]').onclick = () => speakQuestionWithOptions(q, { autoReadOptions: false });
+    if (autoSpeak) setTimeout(speakTf, 150);
+    containerEl.querySelector('[data-role="spk-q"]').onclick = speakTf;
     containerEl.querySelectorAll('.gd-tf-btn').forEach(btn => {
       btn.onclick = () => {
         if (locked) return;
@@ -158,6 +162,10 @@ export function renderArcadeQuizPanel(containerEl, q, {
         btn.onclick = () => {
           sound.playClick();
           selLeft = btn.dataset.l;
+          if (isEarly) {
+            const pair = lefts.find(x => String(x.id) === String(selLeft));
+            if (pair) sound.speak(stripEmoji(pair.left), 'vi-VN');
+          }
           drawPairs();
         };
       });
@@ -184,7 +192,16 @@ export function renderArcadeQuizPanel(containerEl, q, {
         };
       });
     };
-    if (autoSpeak) setTimeout(() => speakQuestionWithOptions(q, { autoReadOptions: false }), 150);
+    if (autoSpeak) {
+      setTimeout(() => {
+        if (isEarly) {
+          const allLabels = [...lefts.map(p => stripEmoji(p.left)), ...rights.map(p => stripEmoji(p.right))];
+          sound.speakQuestionAndOptions(q.speak || q.prompt, allLabels, 'vi-VN');
+        } else {
+          speakQuestionWithOptions(q, { autoReadOptions: false });
+        }
+      }, 150);
+    }
     drawPairs();
     return;
   }

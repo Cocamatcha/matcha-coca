@@ -997,6 +997,8 @@ function openLesson(lesson, levelId, onExit) {
   trackView('lesson');
   renderLessonEngine(mainEl, lesson, {
     autoRead: state.settings.autoRead,
+    levelId,
+    readOptions: levelId === 'preschool' || levelId === 'preprimary',
     onBack: safeExit,
     onComplete: stars => {
       sound.playVictory();

@@ -169,11 +169,13 @@ export function renderBalanceThinkingGame(container, levelId, { onBack, onReward
           </div>
 
           <div class="choice-grid cols-3">
-            ${r.options.map(val => `
-              <button class="choice-card bal-opt-btn" data-val="${val}">
+            ${r.options.map((val, oi) => `
+              <div class="choice-card bal-opt-btn" role="button" tabindex="0" data-val="${val}">
+                <span class="choice-num-badge">${oi + 1}</span>
+                ${!isPrimary ? `<button type="button" class="opt-mini-spk bal-opt-spk" data-val="${val}" data-idx="${oi}" title="Nghe đáp án">🔊</button>` : ''}
                 <span class="choice-visual">${isPrimary ? `<span class="clay-num-badge" style="width:60px;height:60px;font-size:1.5rem;">${val}</span>` : renderClayVisual(r.itemEmoji.repeat(val), 'sm')}</span>
                 <span class="choice-label">${isPrimary ? `Số ${val}` : `+ ${val} ${r.unit}`}</span>
-              </button>
+              </div>
             `).join('')}
           </div>
           <div class="feedback-banner hidden" id="bal-fb"></div>
@@ -181,9 +183,23 @@ export function renderBalanceThinkingGame(container, levelId, { onBack, onReward
       </div>
     `;
 
-    sound.speak(r.prompt, 'vi-VN');
-    container.querySelector('#bal-back').onclick = () => { sound.playClick(); onBack(); };
-    container.querySelector('#bal-spk').onclick = () => sound.speak(r.prompt, 'vi-VN');
+    const speakBal = () => {
+      if (!isPrimary) {
+        const optTexts = r.options.map(v => `Thêm ${v} ${r.unit}`);
+        sound.speakQuestionAndOptions(r.prompt, optTexts, 'vi-VN');
+      } else {
+        sound.speak(r.prompt, 'vi-VN');
+      }
+    };
+    speakBal();
+    container.querySelector('#bal-back').onclick = () => { sound.stopSpeech(); sound.playClick(); onBack(); };
+    container.querySelector('#bal-spk').onclick = speakBal;
+    container.querySelectorAll('.bal-opt-spk').forEach(spk => {
+      spk.onclick = e => {
+        e.stopPropagation();
+        sound.speak(`Số ${Number(spk.dataset.idx) + 1}: Thêm ${spk.dataset.val} ${r.unit}`, 'vi-VN');
+      };
+    });
 
     const beam = container.querySelector('#balance-beam');
     const fb = container.querySelector('#bal-fb');
@@ -289,8 +305,11 @@ export function renderSequenceThinkingGame(container, levelId, { onBack, onRewar
         </div>
       `;
 
-      container.querySelector('#seq-back').onclick = () => { sound.playClick(); onBack(); };
-      container.querySelector('#seq-spk').onclick = () => sound.speak(r.speak || r.prompt, 'vi-VN');
+      container.querySelector('#seq-back').onclick = () => { sound.stopSpeech(); sound.playClick(); onBack(); };
+      container.querySelector('#seq-spk').onclick = () => {
+        if (!isPrimary) sound.speakQuestionAndOptions(r.speak || r.prompt, scrambled.map(s => s.label), 'vi-VN');
+        else sound.speak(r.speak || r.prompt, 'vi-VN');
+      };
       const fb = container.querySelector('#seq-fb');
 
       container.querySelectorAll('.seq-pick-btn').forEach(btn => {
@@ -320,7 +339,8 @@ export function renderSequenceThinkingGame(container, levelId, { onBack, onRewar
       });
     }
 
-    sound.speak(r.speak || r.prompt, 'vi-VN');
+    if (!isPrimary) sound.speakQuestionAndOptions(r.speak || r.prompt, scrambled.map(s => s.label), 'vi-VN');
+    else sound.speak(r.speak || r.prompt, 'vi-VN');
     renderBoard();
   }
   draw();

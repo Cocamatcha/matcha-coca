@@ -1,5 +1,5 @@
 // Service Worker PWA cho Matcha - Coca (Hỗ trợ cài app toàn màn hình & tăng tốc tải ảnh)
-const CACHE_NAME = 'matcha-coca-pwa-v2';
+const CACHE_NAME = 'matcha-coca-pwa-v3';
 const STATIC_ASSETS = [
   '/',
   '/index.html',

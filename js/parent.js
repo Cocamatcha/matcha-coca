@@ -575,7 +575,7 @@ function renderDashboard(container, { onBack, onStateChange }) {
     }
   };
 
-  container.querySelector('#btn-save-settings').onclick = () => {
+  container.querySelector('#btn-save-settings').onclick = async () => {
     const name = container.querySelector('#child-name').value;
     const age = Number(container.querySelector('#child-age').value) || state.profile.age;
     const dailyLimitMinutes = Math.max(5, Math.min(240, Number(container.querySelector('#daily-limit').value) || 30));
@@ -586,8 +586,10 @@ function renderDashboard(container, { onBack, onStateChange }) {
     sound.playCorrect();
     onStateChange();
     const toast = container.querySelector('#save-toast');
-    toast.textContent = '✓ Đã lưu!';
-    setTimeout(() => (toast.textContent = ''), 2000);
+    toast.textContent = '⏳ Đang lưu & đồng bộ Cloud...';
+    await pushToCloudNow();
+    toast.textContent = '✓ Đã lưu & đồng bộ Cloud!';
+    setTimeout(() => (toast.textContent = ''), 2500);
   };
 
   container.querySelector('#btn-reset-progress').onclick = () => {
