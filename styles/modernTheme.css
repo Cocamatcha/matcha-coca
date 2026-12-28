@@ -5022,3 +5022,41 @@ body.tet-mode .level-card {
   font-size: 2rem;
   line-height: 1;
 }
+
+/* ==================== LOGO MCC ĐẤT SÉT & ĐỒNG BỘ ICON ==================== */
+.brand-dino-logo {
+  border-radius: 12px !important;
+  object-fit: cover !important;
+  box-shadow: 0 3px 10px rgba(15, 23, 42, 0.16) !important;
+  background: #FAF5EB;
+}
+.login-logo {
+  border-radius: 22px !important;
+  object-fit: cover !important;
+  box-shadow: 0 10px 24px rgba(15, 23, 42, 0.14) !important;
+}
+.grade-tab-clay {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  flex-shrink: 0;
+}
+.grade-tab-clay .clay-svg-icon,
+.grade-tab-clay .clay-icon {
+  width: 22px !important;
+  height: 22px !important;
+}
+.tet-cast-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+}
+.tet-cast-icon .clay-svg-icon,
+.tet-cast-icon .clay-icon {
+  width: 42px !important;
+  height: 42px !important;
+}

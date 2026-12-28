@@ -2,6 +2,9 @@
 import { grade2Hk1Data } from './data/grade2Hk1.js';
 import { extraMathExams7To15 } from './data/grade2MathExamsExtra.js';
 import { tiktokMathExams16To19, tiktokVietExams7To9 } from './data/grade2TiktokExams.js';
+import { mathKnttExamsPart1 } from './data/grade2MathKnttPart1.js';
+import { mathKnttExamsPart2 } from './data/grade2MathKnttPart2.js';
+import { vietExams2026_1To20 } from './data/grade2VietExams2026.js';
 import { sound } from './audio.js';
 import { recordLessonCompletion, getActiveProfileId, loadState } from './storage.js';
 import { renderClayVisual } from './clayIcons.js';
@@ -84,13 +87,13 @@ export function renderGrade2Hk1Hub(container, { onBack, onStarsChange }) {
             <div class="hk1-kicker">🎯 BỘ ĐỀ ÔN THI CHÍNH THỨC • LỚP 2</div>
             <h1>${grade2Hk1Data.meta.title}</h1>
             <p>📅 <strong>Lịch thi của bé:</strong> 🇬🇧 Tiếng Anh <strong>28/12/2026</strong> • 🧮 Toán &amp; 📖 Tiếng Việt <strong>06/01/2027</strong></p>
-            <p style="margin-top:4px; opacity:0.92;">Tổng hợp chuẩn kiến thức 3 môn chính: <strong>19 Đề Toán</strong> • <strong>9 Đề Tiếng Việt</strong> • <strong>Đề cương Tiếng Anh (Full Part A–B–C)</strong> • <strong>Bù lỗ hổng Toán (30 câu)</strong></p>
+            <p style="margin-top:4px; opacity:0.92;">Tổng hợp chuẩn kiến thức 3 môn chính: <strong>55 Đề Toán</strong> • <strong>29 Đề Tiếng Việt</strong> • <strong>Đề cương Tiếng Anh (Full Part A–B–C)</strong> • <strong>Bù lỗ hổng Toán (30 câu)</strong></p>
           </div>
         </section>
 
         <div class="hk1-subject-tabs">
-          <button class="hk1-tab ${activeSubject === 'math' ? 'active' : ''}" data-sub="math">🧮 Toán (19 Đề)</button>
-          <button class="hk1-tab ${activeSubject === 'viet' ? 'active' : ''}" data-sub="viet">📖 Tiếng Việt (9 Đề)</button>
+          <button class="hk1-tab ${activeSubject === 'math' ? 'active' : ''}" data-sub="math">🧮 Toán (55 Đề)</button>
+          <button class="hk1-tab ${activeSubject === 'viet' ? 'active' : ''}" data-sub="viet">📖 Tiếng Việt (29 Đề)</button>
           <button class="hk1-tab ${activeSubject === 'english' ? 'active' : ''}" data-sub="english">🇬🇧 Tiếng Anh (Đề cương U1–8)</button>
           <button class="hk1-tab ${activeSubject === 'remedial' ? 'active' : ''}" data-sub="remedial">🩺 Bù lỗ hổng Toán <span class="remedial-tab-badge">30 câu</span></button>
         </div>
@@ -122,9 +125,9 @@ export function renderGrade2Hk1Hub(container, { onBack, onStarsChange }) {
     else renderEnglishOutline(body);
   }
 
-  // ===================== 1. MÔN TOÁN (TRỌN BỘ 19 ĐỀ CHUẨN GIẤY THI) =====================
-  const allMathExams = [...grade2Hk1Data.mathExams, ...extraMathExams7To15, ...tiktokMathExams16To19];
-  const allVietExams = [...grade2Hk1Data.vietnameseExams, ...tiktokVietExams7To9];
+  // ===================== 1. MÔN TOÁN (TRỌN BỘ 55 ĐỀ CHUẨN GIẤY THI) =====================
+  const allMathExams = [...grade2Hk1Data.mathExams, ...extraMathExams7To15, ...tiktokMathExams16To19, ...mathKnttExamsPart1, ...mathKnttExamsPart2];
+  const allVietExams = [...grade2Hk1Data.vietnameseExams, ...tiktokVietExams7To9, ...vietExams2026_1To20];
 
   function parseVerticalCalc(label) {
     const m = String(label || '').match(/(\d+)\s*([+\-−])\s*(\d+)/);
@@ -214,7 +217,7 @@ export function renderGrade2Hk1Hub(container, { onBack, onStarsChange }) {
       body.innerHTML = `
         <div class="hk1-paper real-exam-sheet">
           <div class="hk1-paper-head">
-            <button class="btn-icon-back" id="m-back-list">← Danh sách 19 đề Toán</button>
+            <button class="btn-icon-back" id="m-back-list">← Danh sách ${allMathExams.length} đề Toán</button>
             <div class="hk1-timer-pill" id="m-timer">⏱️ ${formatTime(secondsLeft)}</div>
           </div>
 
@@ -486,7 +489,7 @@ export function renderGrade2Hk1Hub(container, { onBack, onStarsChange }) {
     let checked = false;
 
     function draw() {
-      const labels = ['A', 'B', 'C'];
+      const labels = ['A', 'B', 'C', 'D'];
       body.innerHTML = `
         <div class="hk1-paper">
           <div class="hk1-paper-head">
@@ -496,7 +499,7 @@ export function renderGrade2Hk1Hub(container, { onBack, onStarsChange }) {
           <h2 class="hk1-paper-title">${exam.title}</h2>
 
           <div class="hk1-passage-box">
-            <p>${exam.passage}</p>
+            <p style="white-space: pre-line;">${exam.passage}</p>
             <div class="hk1-passage-author">— ${exam.author}</div>
           </div>
 

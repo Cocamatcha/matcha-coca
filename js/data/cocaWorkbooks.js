@@ -30,7 +30,7 @@ export const cocaWorkbookMeta = {
   student: 'Coca',
   totalWorkbooks: 20,
   characters: [
-    { id: 'all', label: 'Tất cả (20 Tập)', icon: '⭐', img: './images/logo-brawl-star.png' },
+    { id: 'all', label: 'Tất cả (20 Tập)', icon: '⭐', img: './images/logo-mcc-clay.png' },
     { id: 'Mortis', label: 'Mortis (1–7)', icon: '🦇', img: './images/brawl-mortis.png' },
     { id: 'Shelly', label: 'Shelly (8–13)', icon: '🟣', img: './images/brawl-shelly.png' },
     { id: 'Crow', label: 'Crow (14–15)', icon: '🦅', img: './images/brawl-crow.png' },

@@ -9,7 +9,13 @@
   "orientation": "portrait-primary",
   "icons": [
     {
-      "src": "./images/logo-brawl-star.png",
+      "src": "./images/logo-mcc-clay-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "./images/logo-mcc-clay.png",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "any maskable"

@@ -214,7 +214,7 @@ export function mountKnttSection(hostEl, { grade = 1, onOpenEnglishHub, onStarsC
         <div class="char-filter-bar" style="margin-bottom:14px;">
           ${Object.entries(SUBJECT_META).map(([key, info]) => `
             <button class="char-filter-btn ${activeSubject === key ? 'active' : ''}" data-kntt-sub="${key}">
-              <span>${info.icon}</span>
+              <span class="grade-tab-clay">${renderClayVisual(info.icon, 'xs')}</span>
               <span>${info.label}</span>
             </button>
           `).join('')}
@@ -222,7 +222,7 @@ export function mountKnttSection(hostEl, { grade = 1, onOpenEnglishHub, onStarsC
 
         ${activeSubject === 'TiengAnh_GlobalSuccess' ? `
           <div style="margin-bottom:14px; padding:12px 16px; background:#EEF2FF; border:2px solid #C7D2FE; border-radius:16px; display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:10px;">
-            <span style="font-weight:800; color:#3730A3;">🇬🇧 Muốn học thêm Flashcards, Game &amp; Phát âm đầy đủ 5 cấp độ?</span>
+            <span style="font-weight:800; color:#3730A3;">🇬🇧 Muốn học thêm Flashcards, Game &amp; Phát âm đầy đủ 7 cấp độ?</span>
             <button class="btn-primary" id="btn-kntt-goto-en">Mở Lộ trình Tiếng Anh liên cấp →</button>
           </div>
         ` : ''}

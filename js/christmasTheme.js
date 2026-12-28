@@ -1,6 +1,7 @@
 // Giao diện Lễ hội 3 chế độ cho Matcha - Coca:
 // 'normal' (Mặc định sáng) | 'xmas' (Giáng Sinh tuyết rơi 3 lớp) | 'tet' (Tết Cổ Truyền: Đỏ–Vàng kim, Hoa đào/Hoa mai rơi, Pháo hoa!)
 import { sound } from './audio.js';
+import { renderClayVisual } from './clayIcons.js';
 
 const XMAS_STORAGE_KEY = 'matcha_coca_xmas_2026';
 const FESTIVE_STORAGE_KEY = 'matcha_coca_festive_mode_v1';
@@ -344,7 +345,7 @@ export function renderXmasHomeStripHtml(childName = 'bé') {
         <div class="xmas-cast-row">
           ${TET_FESTIVE_CAST.map(item => `
             <button type="button" class="xmas-cast-btn tet-cast-btn" data-tid="${item.id}" title="${item.name}">
-              <span class="tet-cast-emoji" aria-hidden="true">${item.emoji}</span>
+              <span class="tet-cast-icon" aria-hidden="true">${renderClayVisual(item.emoji, 'sm')}</span>
               <span class="xmas-cast-label">${item.name}</span>
             </button>
           `).join('')}

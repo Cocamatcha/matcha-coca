@@ -800,7 +800,7 @@ function renderPrimaryLevel() {
     <div class="grade-tabs">
       ${primaryData.grades.map(g => `
         <button class="grade-tab ${g.grade === selectedPrimaryGrade ? 'active' : ''}" data-grade="${g.grade}">
-          <span>${g.icon}</span>
+          <span class="grade-tab-clay">${renderClayVisual(g.icon, 'xs')}</span>
           <span>${g.title}</span>
         </button>
       `).join('')}
@@ -813,7 +813,7 @@ function renderPrimaryLevel() {
           <div>
             <div class="hk1-promo-badge">🔥 LỊCH THI HK1 LỚP 2: TIẾNG ANH 28/12 • TOÁN &amp; TIẾNG VIỆT 06/01/2027</div>
             <h3>Trung tâm Ôn thi HK1 Lớp 2 (Toán • Tiếng Việt • Tiếng Anh)</h3>
-            <p>15 Đề Toán chuẩn phiếu thi giấy + 30 câu Bù lỗ hổng • 6 Đề Tiếng Việt • Đề cương Tiếng Anh Full Part A–B–C!</p>
+            <p>55 Đề Toán chuẩn phiếu thi giấy + 30 câu Bù lỗ hổng • 29 Đề Tiếng Việt • Đề cương Tiếng Anh Full Part A–B–C!</p>
           </div>
         </div>
         <button class="btn-primary en-touch-btn" id="btn-open-g2-hk1">Vào Ôn thi HK1 ngay →</button>
@@ -836,7 +836,7 @@ function renderPrimaryLevel() {
     <section class="category-block">
       <div class="category-head">
         <div class="category-title-wrap">
-          <div class="category-icon" style="background:${gradeObj.color}">${gradeObj.icon}</div>
+          <div class="category-icon" style="background:${gradeObj.color}; padding:4px;">${renderClayVisual(gradeObj.icon, 'sm')}</div>
           <div>
             <h2 class="category-title">Chương trình ${gradeObj.title}</h2>
             <p class="category-desc">Chọn môn học để luyện tập cùng lời giải chi tiết</p>

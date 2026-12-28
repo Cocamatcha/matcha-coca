@@ -221,7 +221,7 @@ export function authenticate(username, password, remember = true) {
       displayName: 'Ba Mẹ (Admin)',
       profileId: 'coca',
       age: 4,
-      avatarImg: './images/logo-brawl-star.png',
+      avatarImg: './images/logo-mcc-clay.png',
       role: 'admin',
       isCustom: false,
       adminProof: ADMIN_CRED_HASH,
@@ -378,7 +378,7 @@ export function renderLoginGate(overlayEl, { onLoginSuccess }) {
     overlayEl.classList.remove('hidden');
     overlayEl.innerHTML = `
       <div class="login-card">
-        <img src="./images/logo-brawl-star.png" alt="Matcha - Coca" class="login-logo" />
+        <img src="./images/logo-mcc-clay.png" alt="Matcha - Coca" class="login-logo" />
         <h1 class="login-title">Matcha - Coca</h1>
         <p class="login-sub">Mỗi bé có 1 tài khoản riêng — Sao, Sticker, Thú cưng &amp; Tiến độ đồng bộ riêng theo Tên + Mật khẩu!</p>
 

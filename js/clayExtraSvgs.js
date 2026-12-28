@@ -257,5 +257,236 @@ export const EXTRA_CLAY_SVGS = {
     <path d="M52 14 Q58 20 52 26" fill="none" stroke="#16A34A" stroke-width="5" stroke-linecap="round"/>
     <path d="M52 24 C60 34 50 62 22 66 C18 66 16 62 20 58 C34 50 38 36 42 24 C45 20 50 20 52 24 Z" fill="#EF4444" stroke="#B91C1C" stroke-width="2.5"/>
     <path d="M44 30 Q40 44 28 54" fill="none" stroke="rgba(255,255,255,0.45)" stroke-width="3.5" stroke-linecap="round"/>
+  </svg>`,
+
+  // ==================== BỔ SUNG ĐỒNG BỘ 29 ICON 3D ĐẤT SÉT (BÀI HỌC, LỊCH TRÌNH 21 NGÀY, TẾT & PHÒNG THI) ====================
+  '🗺️': () => `<svg class="clay-svg-icon" viewBox="0 0 80 80" aria-label="Bản đồ 3D">
+    <path d="M10 20 L28 13 L52 22 L70 14 L70 60 L52 68 L28 59 L10 66 Z" fill="#86EFAC" stroke="#15803D" stroke-width="3" stroke-linejoin="round"/>
+    <path d="M28 13 L52 22 L52 68 L28 59 Z" fill="#FEF08A" stroke="#15803D" stroke-width="2.5" stroke-linejoin="round"/>
+    <path d="M18 46 Q32 30 44 42 T62 28" fill="none" stroke="#EF4444" stroke-width="3.5" stroke-dasharray="4 4" stroke-linecap="round"/>
+    <circle cx="58" cy="28" r="6" fill="#EF4444" stroke="#FFFFFF" stroke-width="2"/>
+  </svg>`,
+
+  '🛡️': () => `<svg class="clay-svg-icon" viewBox="0 0 80 80" aria-label="Khiên bảo vệ">
+    <path d="M40 8 L66 18 V38 C66 56 54 67 40 73 C26 67 14 56 14 38 V18 Z" fill="#2563EB" stroke="#1D4ED8" stroke-width="3" stroke-linejoin="round"/>
+    <path d="M40 16 L58 23 V38 C58 51 49 60 40 65 C31 60 22 51 22 38 V23 Z" fill="#60A5FA"/>
+    <path d="M30 40 L37 47 L51 31" fill="none" stroke="#FEF08A" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"/>
+  </svg>`,
+
+  '💵': () => `<svg class="clay-svg-icon" viewBox="0 0 80 80" aria-label="Tiền Việt Nam">
+    <rect x="8" y="20" width="64" height="40" rx="10" fill="#4ADE80" stroke="#15803D" stroke-width="3"/>
+    <rect x="14" y="26" width="52" height="28" rx="6" fill="#86EFAC" stroke="#16A34A" stroke-width="2"/>
+    <circle cx="40" cy="40" r="10" fill="#16A34A"/>
+    <text x="40" y="45" text-anchor="middle" font-size="14" font-weight="900" fill="#FEF08A">đ</text>
+    <circle cx="21" cy="40" r="3" fill="#15803D"/><circle cx="59" cy="40" r="3" fill="#15803D"/>
+  </svg>`,
+
+  '🌼': () => `<svg class="clay-svg-icon" viewBox="0 0 80 80" aria-label="Hoa mai vàng">
+    <circle cx="40" cy="20" r="12" fill="#FACC15" stroke="#CA8A04" stroke-width="2"/>
+    <circle cx="59" cy="34" r="12" fill="#FDE047" stroke="#CA8A04" stroke-width="2"/>
+    <circle cx="52" cy="56" r="12" fill="#FACC15" stroke="#CA8A04" stroke-width="2"/>
+    <circle cx="28" cy="56" r="12" fill="#FDE047" stroke="#CA8A04" stroke-width="2"/>
+    <circle cx="21" cy="34" r="12" fill="#FACC15" stroke="#CA8A04" stroke-width="2"/>
+    <circle cx="40" cy="40" r="11" fill="#F97316" stroke="#C2410C" stroke-width="2"/>
+    <ellipse cx="36" cy="36" rx="4" ry="2.5" fill="rgba(255,255,255,0.45)"/>
+  </svg>`,
+
+  '📜': () => `<svg class="clay-svg-icon" viewBox="0 0 80 80" aria-label="Cuộn thư">
+    <rect x="18" y="14" width="44" height="52" rx="8" fill="#FEF3C7" stroke="#D97706" stroke-width="3"/>
+    <rect x="12" y="12" width="56" height="10" rx="5" fill="#F59E0B" stroke="#B45309" stroke-width="2.5"/>
+    <rect x="12" y="58" width="56" height="10" rx="5" fill="#F59E0B" stroke="#B45309" stroke-width="2.5"/>
+    <line x1="26" y1="32" x2="54" y2="32" stroke="#92400E" stroke-width="3.5" stroke-linecap="round"/>
+    <line x1="26" y1="42" x2="50" y2="42" stroke="#92400E" stroke-width="3.5" stroke-linecap="round"/>
+    <line x1="26" y1="51" x2="42" y2="51" stroke="#D97706" stroke-width="3.5" stroke-linecap="round"/>
+  </svg>`,
+
+  '✨': () => `<svg class="clay-svg-icon" viewBox="0 0 80 80" aria-label="Lấp lánh">
+    <path d="M40 8 L46 30 L68 36 L46 42 L40 64 L34 42 L12 36 L34 30 Z" fill="#FACC15" stroke="#D97706" stroke-width="2.5" stroke-linejoin="round"/>
+    <path d="M62 12 L65 20 L73 23 L65 26 L62 34 L59 26 L51 23 L59 20 Z" fill="#FB7185"/>
+    <path d="M18 52 L20 58 L26 60 L20 62 L18 68 L16 62 L10 60 L16 58 Z" fill="#38BDF8"/>
+  </svg>`,
+
+  '🌟': () => `<svg class="clay-svg-icon" viewBox="0 0 80 80" aria-label="Ngôi sao rực rỡ">
+    <path d="M40 9 L49 29 L71 31 L54 46 L59 68 L40 56 L21 68 L26 46 L9 31 L31 29 Z" fill="#FACC15" stroke="#EA580C" stroke-width="3" stroke-linejoin="round"/>
+    <circle cx="34" cy="34" r="5" fill="rgba(255,255,255,0.55)"/>
+  </svg>`,
+
+  '🌅': () => `<svg class="clay-svg-icon" viewBox="0 0 80 80" aria-label="Bình minh">
+    <rect x="8" y="10" width="64" height="60" rx="16" fill="#FDE68A" stroke="#F59E0B" stroke-width="2.5"/>
+    <path d="M22 46 A18 18 0 0 1 58 46 Z" fill="#F97316"/>
+    <rect x="8" y="46" width="64" height="24" rx="12" fill="#38BDF8"/>
+    <path d="M20 56 Q32 52 44 56 T64 56" fill="none" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" opacity="0.8"/>
+  </svg>`,
+
+  '🧸': () => `<svg class="clay-svg-icon" viewBox="0 0 80 80" aria-label="Gấu bông">
+    <circle cx="22" cy="20" r="10" fill="#B45309"/><circle cx="58" cy="20" r="10" fill="#B45309"/>
+    <circle cx="22" cy="20" r="5" fill="#FDE68A"/><circle cx="58" cy="20" r="5" fill="#FDE68A"/>
+    <ellipse cx="40" cy="56" rx="18" ry="16" fill="#D97706" stroke="#92400E" stroke-width="2.5"/>
+    <ellipse cx="40" cy="58" rx="10" ry="9" fill="#FDE68A"/>
+    <circle cx="40" cy="34" r="18" fill="#D97706" stroke="#92400E" stroke-width="2.5"/>
+    <ellipse cx="40" cy="39" rx="8" ry="6" fill="#FEF3C7"/>
+    <circle cx="33" cy="30" r="3" fill="#0F172A"/><circle cx="47" cy="30" r="3" fill="#0F172A"/>
+    <circle cx="40" cy="37" r="3.2" fill="#78350F"/>
+  </svg>`,
+
+  '🅰️': () => `<svg class="clay-svg-icon" viewBox="0 0 80 80" aria-label="Chữ A">
+    <rect x="10" y="10" width="60" height="60" rx="18" fill="#EF4444" stroke="#B91C1C" stroke-width="3"/>
+    <rect x="16" y="15" width="26" height="8" rx="4" fill="rgba(255,255,255,0.35)"/>
+    <text x="40" y="54" text-anchor="middle" font-size="38" font-weight="900" fill="#FFFFFF" font-family="Nunito, sans-serif">A</text>
+  </svg>`,
+
+  '📘': () => `<svg class="clay-svg-icon" viewBox="0 0 80 80" aria-label="Sách xanh">
+    <rect x="16" y="10" width="48" height="60" rx="10" fill="#2563EB" stroke="#1D4ED8" stroke-width="3"/>
+    <rect x="24" y="10" width="40" height="60" rx="8" fill="#3B82F6"/>
+    <rect x="30" y="24" width="26" height="8" rx="4" fill="#FEF08A"/>
+    <rect x="30" y="38" width="20" height="5" rx="2.5" fill="rgba(255,255,255,0.7)"/>
+    <rect x="16" y="58" width="48" height="8" rx="4" fill="#FFFFFF"/>
+  </svg>`,
+
+  '🔮': () => `<svg class="clay-svg-icon" viewBox="0 0 80 80" aria-label="Quả cầu pha lê">
+    <rect x="20" y="58" width="40" height="12" rx="6" fill="#78350F" stroke="#451A03" stroke-width="2.5"/>
+    <circle cx="40" cy="36" r="26" fill="#A855F7" stroke="#6B21A8" stroke-width="3"/>
+    <ellipse cx="30" cy="24" rx="10" ry="6" transform="rotate(-25 30 24)" fill="rgba(255,255,255,0.52)"/>
+    <path d="M46 34 L49 41 L56 44 L49 47 L46 54 L43 47 L36 44 L43 41 Z" fill="#FEF08A"/>
+  </svg>`,
+
+  '🏗️': () => `<svg class="clay-svg-icon" viewBox="0 0 80 80" aria-label="Khối xếp hình">
+    <rect x="12" y="42" width="26" height="24" rx="6" fill="#3B82F6" stroke="#1D4ED8" stroke-width="2.5"/>
+    <rect x="42" y="42" width="26" height="24" rx="6" fill="#22C55E" stroke="#15803D" stroke-width="2.5"/>
+    <rect x="27" y="16" width="26" height="24" rx="6" fill="#F97316" stroke="#C2410C" stroke-width="2.5"/>
+    <rect x="31" y="20" width="12" height="5" rx="2.5" fill="rgba(255,255,255,0.45)"/>
+  </svg>`,
+
+  '🎓': () => `<svg class="clay-svg-icon" viewBox="0 0 80 80" aria-label="Mũ tốt nghiệp">
+    <path d="M22 40 V54 C22 61 58 61 58 54 V40 Z" fill="#334155" stroke="#0F172A" stroke-width="2.5"/>
+    <polygon points="40,14 72,30 40,46 8,30" fill="#1E293B" stroke="#0F172A" stroke-width="2.5" stroke-linejoin="round"/>
+    <path d="M62 34 V56" stroke="#FACC15" stroke-width="4" stroke-linecap="round"/>
+    <circle cx="62" cy="59" r="5" fill="#F59E0B"/>
+  </svg>`,
+
+  '🔗': () => `<svg class="clay-svg-icon" viewBox="0 0 80 80" aria-label="Mắt xích ghép âm">
+    <rect x="10" y="28" width="36" height="24" rx="12" fill="none" stroke="#3B82F6" stroke-width="8"/>
+    <rect x="34" y="28" width="36" height="24" rx="12" fill="none" stroke="#F97316" stroke-width="8"/>
+  </svg>`,
+
+  '🕵️': () => `<svg class="clay-svg-icon" viewBox="0 0 80 80" aria-label="Thám tử">
+    <circle cx="34" cy="34" r="20" fill="#BAE6FD" stroke="#0284C7" stroke-width="5"/>
+    <ellipse cx="27" cy="27" rx="7" ry="4" transform="rotate(-25 27 27)" fill="rgba(255,255,255,0.65)"/>
+    <line x1="48" y1="48" x2="68" y2="68" stroke="#92400E" stroke-width="9" stroke-linecap="round"/>
+  </svg>`,
+
+  '🗄️': () => `<svg class="clay-svg-icon" viewBox="0 0 80 80" aria-label="Tủ phân loại">
+    <rect x="14" y="10" width="52" height="60" rx="10" fill="#60A5FA" stroke="#1D4ED8" stroke-width="3"/>
+    <rect x="20" y="18" width="40" height="14" rx="5" fill="#DBEAFE"/>
+    <rect x="20" y="36" width="40" height="14" rx="5" fill="#DBEAFE"/>
+    <rect x="20" y="54" width="40" height="10" rx="4" fill="#DBEAFE"/>
+    <rect x="34" y="23" width="12" height="4" rx="2" fill="#1D4ED8"/>
+    <rect x="34" y="41" width="12" height="4" rx="2" fill="#1D4ED8"/>
+  </svg>`,
+
+  '🎪': () => `<svg class="clay-svg-icon" viewBox="0 0 80 80" aria-label="Rạp xiếc">
+    <polygon points="40,12 70,38 10,38" fill="#EF4444" stroke="#B91C1C" stroke-width="2.5" stroke-linejoin="round"/>
+    <polygon points="40,12 52,38 28,38" fill="#FFFFFF"/>
+    <rect x="14" y="38" width="52" height="30" rx="6" fill="#FEE2E2" stroke="#B91C1C" stroke-width="2.5"/>
+    <path d="M31 68 V50 A9 9 0 0 1 49 50 V68 Z" fill="#FACC15" stroke="#CA8A04" stroke-width="2"/>
+  </svg>`,
+
+  '🔧': () => `<svg class="clay-svg-icon" viewBox="0 0 80 80" aria-label="Cờ lê">
+    <path d="M22 58 L48 32 A14 14 0 1 1 60 20 L51 29 L58 36 L67 27 A14 14 0 0 1 48 44 L26 66 Z" fill="#60A5FA" stroke="#1D4ED8" stroke-width="3" stroke-linejoin="round"/>
+  </svg>`,
+
+  '💰': () => `<svg class="clay-svg-icon" viewBox="0 0 80 80" aria-label="Túi xu vàng">
+    <path d="M30 22 L24 12 H56 L50 22 Z" fill="#F59E0B" stroke="#B45309" stroke-width="2.5"/>
+    <path d="M28 22 C12 36 12 68 40 68 C68 68 68 36 52 22 Z" fill="#FACC15" stroke="#B45309" stroke-width="3"/>
+    <circle cx="40" cy="46" r="10" fill="#F59E0B"/>
+    <text x="40" y="51" text-anchor="middle" font-size="14" font-weight="900" fill="#FFFFFF">$</text>
+  </svg>`,
+
+  '🧪': () => `<svg class="clay-svg-icon" viewBox="0 0 80 80" aria-label="Ống nghiệm">
+    <path d="M32 12 H48 V34 L62 60 Q64 68 56 68 H24 Q16 68 18 60 L32 34 Z" fill="#E0F2FE" stroke="#0284C7" stroke-width="3" stroke-linejoin="round"/>
+    <path d="M24 48 H56 L61 60 Q62 65 56 65 H24 Q18 65 19 60 Z" fill="#34D399"/>
+    <circle cx="34" cy="56" r="3" fill="#FFFFFF"/><circle cx="47" cy="53" r="2.5" fill="#FFFFFF"/>
+  </svg>`,
+
+  '🗂️': () => `<svg class="clay-svg-icon" viewBox="0 0 80 80" aria-label="Hộp thẻ màu">
+    <rect x="14" y="18" width="52" height="18" rx="6" fill="#F97316"/>
+    <rect x="14" y="26" width="52" height="18" rx="6" fill="#22C55E"/>
+    <rect x="12" y="34" width="56" height="34" rx="8" fill="#3B82F6" stroke="#1D4ED8" stroke-width="3"/>
+    <rect x="28" y="45" width="24" height="10" rx="5" fill="#FEF08A"/>
+  </svg>`,
+
+  '📋': () => `<svg class="clay-svg-icon" viewBox="0 0 80 80" aria-label="Bảng kẹp">
+    <rect x="16" y="14" width="48" height="56" rx="10" fill="#FDBA74" stroke="#C2410C" stroke-width="3"/>
+    <rect x="22" y="22" width="36" height="42" rx="6" fill="#FFFFFF"/>
+    <rect x="29" y="8" width="22" height="12" rx="5" fill="#64748B"/>
+    <line x1="28" y1="34" x2="52" y2="34" stroke="#94A3B8" stroke-width="4" stroke-linecap="round"/>
+    <line x1="28" y1="45" x2="48" y2="45" stroke="#94A3B8" stroke-width="4" stroke-linecap="round"/>
+    <line x1="28" y1="56" x2="42" y2="56" stroke="#94A3B8" stroke-width="4" stroke-linecap="round"/>
+  </svg>`,
+
+  // ==================== ICON TẾT CỔ TRUYỀN 3D ĐẤT SÉT ====================
+  '🧧': () => `<svg class="clay-svg-icon" viewBox="0 0 80 80" aria-label="Bao lì xì">
+    <rect x="18" y="8" width="44" height="64" rx="10" fill="#DC2626" stroke="#991B1B" stroke-width="3"/>
+    <path d="M18 18 Q40 38 62 18" fill="#B91C1C" stroke="#FACC15" stroke-width="2.5"/>
+    <circle cx="40" cy="34" r="10" fill="#FACC15" stroke="#CA8A04" stroke-width="2"/>
+    <text x="40" y="39" text-anchor="middle" font-size="13" font-weight="900" fill="#991B1B">TẾT</text>
+  </svg>`,
+
+  '🌸': () => `<svg class="clay-svg-icon" viewBox="0 0 80 80" aria-label="Hoa đào">
+    <circle cx="40" cy="20" r="12" fill="#FDA4AF" stroke="#E11D48" stroke-width="2"/>
+    <circle cx="59" cy="34" r="12" fill="#FB7185" stroke="#E11D48" stroke-width="2"/>
+    <circle cx="52" cy="56" r="12" fill="#FDA4AF" stroke="#E11D48" stroke-width="2"/>
+    <circle cx="28" cy="56" r="12" fill="#FB7185" stroke="#E11D48" stroke-width="2"/>
+    <circle cx="21" cy="34" r="12" fill="#FDA4AF" stroke="#E11D48" stroke-width="2"/>
+    <circle cx="40" cy="40" r="10" fill="#FACC15" stroke="#B45309" stroke-width="2"/>
+  </svg>`,
+
+  '🏮': () => `<svg class="clay-svg-icon" viewBox="0 0 80 80" aria-label="Đèn lồng đỏ">
+    <line x1="40" y1="6" x2="40" y2="16" stroke="#F59E0B" stroke-width="3"/>
+    <rect x="28" y="14" width="24" height="7" rx="3" fill="#FACC15" stroke="#B45309" stroke-width="2"/>
+    <ellipse cx="40" cy="38" rx="22" ry="19" fill="#EF4444" stroke="#B91C1C" stroke-width="3"/>
+    <ellipse cx="40" cy="38" rx="11" ry="19" fill="none" stroke="#FCA5A5" stroke-width="2" opacity="0.7"/>
+    <rect x="28" y="55" width="24" height="7" rx="3" fill="#FACC15" stroke="#B45309" stroke-width="2"/>
+    <line x1="40" y1="62" x2="40" y2="74" stroke="#FACC15" stroke-width="4" stroke-linecap="round"/>
+  </svg>`,
+
+  '🫔': () => `<svg class="clay-svg-icon" viewBox="0 0 80 80" aria-label="Bánh chưng xanh">
+    <rect x="14" y="14" width="52" height="52" rx="12" fill="#22C55E" stroke="#15803D" stroke-width="3"/>
+    <rect x="20" y="20" width="40" height="40" rx="8" fill="#4ADE80"/>
+    <rect x="14" y="36" width="52" height="8" fill="#FEF08A" stroke="#CA8A04" stroke-width="1.5"/>
+    <rect x="36" y="14" width="8" height="52" fill="#FEF08A" stroke="#CA8A04" stroke-width="1.5"/>
+  </svg>`,
+
+  '🦁': () => `<svg class="clay-svg-icon" viewBox="0 0 80 80" aria-label="Múa lân">
+    <circle cx="40" cy="40" r="28" fill="#EF4444" stroke="#B91C1C" stroke-width="3"/>
+    <circle cx="40" cy="42" r="19" fill="#FDE047" stroke="#CA8A04" stroke-width="2.5"/>
+    <circle cx="32" cy="36" r="5" fill="#0F172A"/><circle cx="48" cy="36" r="5" fill="#0F172A"/>
+    <circle cx="33.5" cy="34.5" r="1.8" fill="#FFFFFF"/><circle cx="49.5" cy="34.5" r="1.8" fill="#FFFFFF"/>
+    <path d="M28 50 Q40 58 52 50" fill="none" stroke="#DC2626" stroke-width="4.5" stroke-linecap="round"/>
+    <circle cx="40" cy="14" r="7" fill="#FACC15" stroke="#B91C1C" stroke-width="2"/>
+  </svg>`,
+
+  '🎆': () => `<svg class="clay-svg-icon" viewBox="0 0 80 80" aria-label="Pháo hoa">
+    <rect x="8" y="8" width="64" height="64" rx="18" fill="#1E1B4B"/>
+    <g stroke-width="4" stroke-linecap="round">
+      <line x1="40" y1="40" x2="40" y2="16" stroke="#FACC15"/>
+      <line x1="40" y1="40" x2="60" y2="24" stroke="#FB7185"/>
+      <line x1="40" y1="40" x2="62" y2="46" stroke="#38BDF8"/>
+      <line x1="40" y1="40" x2="46" y2="62" stroke="#FDE047"/>
+      <line x1="40" y1="40" x2="22" y2="56" stroke="#4ADE80"/>
+      <line x1="40" y1="40" x2="18" y2="30" stroke="#F472B6"/>
+    </g>
+    <circle cx="40" cy="40" r="6" fill="#FFFFFF"/>
+  </svg>`,
+
+  // 🦇 Dơi tím dễ thương (Hồ sơ Mortis / Mầm non)
+  '🦇': () => `<svg class="clay-svg-icon" viewBox="0 0 80 80" aria-label="Chú dơi dễ thương">
+    <path d="M10 34 Q18 18 32 32 L32 48 Q20 42 10 48 Z" fill="#6D28D9" stroke="#4C1D95" stroke-width="2.5" stroke-linejoin="round"/>
+    <path d="M70 34 Q62 18 48 32 L48 48 Q60 42 70 48 Z" fill="#6D28D9" stroke="#4C1D95" stroke-width="2.5" stroke-linejoin="round"/>
+    <ellipse cx="40" cy="42" rx="13" ry="15" fill="#7C3AED" stroke="#4C1D95" stroke-width="2.5"/>
+    <polygon points="32,29 35,19 39,29" fill="#7C3AED" stroke="#4C1D95" stroke-width="2" stroke-linejoin="round"/>
+    <polygon points="41,29 45,19 48,29" fill="#7C3AED" stroke="#4C1D95" stroke-width="2" stroke-linejoin="round"/>
+    <circle cx="35" cy="39" r="3" fill="#FEF08A"/><circle cx="45" cy="39" r="3" fill="#FEF08A"/>
+    <circle cx="35" cy="39" r="1.4" fill="#0F172A"/><circle cx="45" cy="39" r="1.4" fill="#0F172A"/>
   </svg>`
 };
