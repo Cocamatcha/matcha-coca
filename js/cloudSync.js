@@ -154,6 +154,26 @@ function mergeChildProfile(localP, cloudP) {
     if (l && c && (c.stars || 0) > (l.stars || 0)) mergedCompleted[k] = c;
   });
 
+  const mergedExamHistory = {};
+  const allExamIds = new Set([
+    ...Object.keys(localP.examHistory || {}),
+    ...Object.keys(cloudP.examHistory || {})
+  ]);
+  allExamIds.forEach(eid => {
+    const l = localP.examHistory && localP.examHistory[eid];
+    const c = cloudP.examHistory && cloudP.examHistory[eid];
+    if (!l) { mergedExamHistory[eid] = c; return; }
+    if (!c) { mergedExamHistory[eid] = l; return; }
+    const lTs = Date.parse(l.submittedAt || 0) || 0;
+    const cTs = Date.parse(c.submittedAt || 0) || 0;
+    const latest = cTs > lTs ? c : l;
+    mergedExamHistory[eid] = {
+      ...latest,
+      attempts: Math.max(Number(l.attempts || 1), Number(c.attempts || 1)),
+      bestScore10: Math.max(Number(l.bestScore10 ?? l.score10 ?? 0), Number(c.bestScore10 ?? c.score10 ?? 0))
+    };
+  });
+
   const mergedMastered = {};
   const allLessonKeys = new Set([
     ...Object.keys(localP.masteredQuestions || {}),
@@ -200,6 +220,7 @@ function mergeChildProfile(localP, cloudP) {
     profile: { ...(older.profile || {}), ...(newer.profile || {}) },
     settings: { ...(older.settings || {}), ...(newer.settings || {}) },
     completedLessons: mergedCompleted,
+    examHistory: mergedExamHistory,
     masteredQuestions: mergedMastered,
     unlockedStickers: mergedStickers,
     totalStars: Math.max(Number(localP.totalStars || 0), Number(cloudP.totalStars || 0)),

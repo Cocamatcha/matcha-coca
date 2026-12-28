@@ -381,6 +381,7 @@ function makeProfileState(overrides = {}) {
       petId: overrides.petId || 'chick'
     },
     completedLessons: {},
+    examHistory: {},
     masteredQuestions: {},
     questionHistory: [],
     totalStars: 0,
@@ -445,6 +446,7 @@ function normalizeChildState(raw, fallback) {
     profile: { ...fallback.profile, ...((raw && raw.profile) || {}) },
     settings: { ...fallback.settings, ...((raw && raw.settings) || {}) },
     completedLessons: (raw && raw.completedLessons) || {},
+    examHistory: (raw && raw.examHistory && typeof raw.examHistory === 'object') ? raw.examHistory : {},
     masteredQuestions: (raw && raw.masteredQuestions) || {},
     questionHistory: Array.isArray(raw && raw.questionHistory) ? raw.questionHistory : [],
     customPreschoolLessons: Array.isArray(raw && raw.customPreschoolLessons) ? raw.customPreschoolLessons : [],
@@ -682,6 +684,46 @@ export function recordLessonCompletion(lessonId, starsEarned, levelId) {
   touchStreakAndQuest(state, { lessonsDelta: 1 });
   saveState(state);
   return { state, newlyEarnedStars: Math.max(0, delta) };
+}
+
+export function saveExamSubmission(examId, record = {}) {
+  if (!examId) return null;
+  const state = loadState();
+  state.examHistory = state.examHistory || {};
+  const prev = state.examHistory[examId] || null;
+  const score10 = record.score10 !== undefined ? Number(record.score10) : null;
+  const bestScore10 = score10 !== null
+    ? Math.max(prev && prev.bestScore10 !== undefined ? Number(prev.bestScore10) : 0, score10)
+    : (prev && prev.bestScore10 !== undefined ? Number(prev.bestScore10) : null);
+
+  const entry = {
+    examId,
+    subject: record.subject || 'math',
+    title: record.title || examId,
+    score10,
+    bestScore10,
+    got: Number(record.got || 0),
+    total: Number(record.total || 0),
+    stars: Number(record.stars || 1),
+    teacherComment: record.teacherComment || '',
+    answers: record.answers || {},
+    attempts: Number(prev && prev.attempts ? prev.attempts : 0) + 1,
+    submittedAt: new Date().toISOString()
+  };
+  state.examHistory[examId] = entry;
+  saveState(state);
+  return entry;
+}
+
+export function getExamSubmission(examId) {
+  if (!examId) return null;
+  const state = loadState();
+  return (state.examHistory && state.examHistory[examId]) || null;
+}
+
+export function getAllExamHistory() {
+  const state = loadState();
+  return (state.examHistory && typeof state.examHistory === 'object') ? state.examHistory : {};
 }
 
 export function awardBonusRewards({ coins = 0, energy = 0, stars = 0 } = {}) {

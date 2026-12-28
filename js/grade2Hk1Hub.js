@@ -6,7 +6,15 @@ import { mathKnttExamsPart1 } from './data/grade2MathKnttPart1.js';
 import { mathKnttExamsPart2 } from './data/grade2MathKnttPart2.js';
 import { vietExams2026_1To20 } from './data/grade2VietExams2026.js';
 import { sound } from './audio.js';
-import { recordLessonCompletion, getActiveProfileId, loadState } from './storage.js';
+import {
+  recordLessonCompletion,
+  saveExamSubmission,
+  getExamSubmission,
+  getAllExamHistory,
+  getActiveProfileId,
+  loadState
+} from './storage.js';
+import { pushToCloudNow } from './cloudSync.js';
 import { renderClayVisual } from './clayIcons.js';
 import { renderMathDiagram } from './mathDiagrams.js';
 import { setScratchpadVisible } from './scratchpad.js';
@@ -62,8 +70,51 @@ function inferExamDiagram(prompt) {
 }
 
 export function renderGrade2Hk1Hub(container, { onBack, onStarsChange }) {
-  let activeSubject = 'math'; // 'math' | 'viet' | 'english'
+  let activeSubject = 'math'; // 'math' | 'viet' | 'english' | 'remedial'
+  let mathFilter = 'all'; // 'all' | 'todo' | 'done'
+  let vietFilter = 'all'; // 'all' | 'todo' | 'done'
   let timerInterval = null;
+
+  const allMathExams = [...grade2Hk1Data.mathExams, ...extraMathExams7To15, ...tiktokMathExams16To19, ...mathKnttExamsPart1, ...mathKnttExamsPart2];
+  const allVietExams = [...grade2Hk1Data.vietnameseExams, ...tiktokVietExams7To9, ...vietExams2026_1To20];
+
+  function formatShortDate(iso) {
+    if (!iso) return '';
+    try {
+      const d = new Date(iso);
+      const dd = String(d.getDate()).padStart(2, '0');
+      const mm = String(d.getMonth() + 1).padStart(2, '0');
+      const hh = String(d.getHours()).padStart(2, '0');
+      const mi = String(d.getMinutes()).padStart(2, '0');
+      return `${hh}:${mi} ${dd}/${mm}`;
+    } catch (e) {
+      return '';
+    }
+  }
+
+  function getExamRecord(examId) {
+    const st = loadState();
+    const hist = st.examHistory && st.examHistory[examId];
+    if (hist) return hist;
+    const comp = st.completedLessons && st.completedLessons[examId];
+    if (comp) {
+      return {
+        examId,
+        stars: comp.stars || 1,
+        score10: null,
+        submittedAt: comp.date || null,
+        legacyOnly: true
+      };
+    }
+    return null;
+  }
+
+  function countDone(examList) {
+    const st = loadState();
+    const hist = st.examHistory || {};
+    const comp = st.completedLessons || {};
+    return examList.filter(ex => Boolean(hist[ex.id] || comp[ex.id])).length;
+  }
 
   function clearTimer() {
     if (timerInterval) {
@@ -75,6 +126,9 @@ export function renderGrade2Hk1Hub(container, { onBack, onStarsChange }) {
   function renderMain() {
     clearTimer();
     setScratchpadVisible(true);
+    const mathDone = countDone(allMathExams);
+    const vietDone = countDone(allVietExams);
+
     container.innerHTML = `
       <div class="hk1-root">
         <div class="view-header">
@@ -87,13 +141,13 @@ export function renderGrade2Hk1Hub(container, { onBack, onStarsChange }) {
             <div class="hk1-kicker">🎯 BỘ ĐỀ ÔN THI CHÍNH THỨC • LỚP 2</div>
             <h1>${grade2Hk1Data.meta.title}</h1>
             <p>📅 <strong>Lịch thi của bé:</strong> 🇬🇧 Tiếng Anh <strong>28/12/2026</strong> • 🧮 Toán &amp; 📖 Tiếng Việt <strong>06/01/2027</strong></p>
-            <p style="margin-top:4px; opacity:0.92;">Tổng hợp chuẩn kiến thức 3 môn chính: <strong>55 Đề Toán</strong> • <strong>29 Đề Tiếng Việt</strong> • <strong>Đề cương Tiếng Anh (Full Part A–B–C)</strong> • <strong>Bù lỗ hổng Toán (30 câu)</strong></p>
+            <p style="margin-top:4px; opacity:0.95;">📊 Tiến độ hiện tại: <strong>Toán ${mathDone}/${allMathExams.length} đề</strong> • <strong>Tiếng Việt ${vietDone}/${allVietExams.length} đề</strong> • <strong>Đề cương Tiếng Anh (Full Part A–B–C)</strong> • <strong>Bù lỗ hổng Toán (30 câu)</strong></p>
           </div>
         </section>
 
         <div class="hk1-subject-tabs">
-          <button class="hk1-tab ${activeSubject === 'math' ? 'active' : ''}" data-sub="math">🧮 Toán (55 Đề)</button>
-          <button class="hk1-tab ${activeSubject === 'viet' ? 'active' : ''}" data-sub="viet">📖 Tiếng Việt (29 Đề)</button>
+          <button class="hk1-tab ${activeSubject === 'math' ? 'active' : ''}" data-sub="math">🧮 Toán (${mathDone}/${allMathExams.length})</button>
+          <button class="hk1-tab ${activeSubject === 'viet' ? 'active' : ''}" data-sub="viet">📖 Tiếng Việt (${vietDone}/${allVietExams.length})</button>
           <button class="hk1-tab ${activeSubject === 'english' ? 'active' : ''}" data-sub="english">🇬🇧 Tiếng Anh (Đề cương U1–8)</button>
           <button class="hk1-tab ${activeSubject === 'remedial' ? 'active' : ''}" data-sub="remedial">🩺 Bù lỗ hổng Toán <span class="remedial-tab-badge">30 câu</span></button>
         </div>
@@ -126,8 +180,6 @@ export function renderGrade2Hk1Hub(container, { onBack, onStarsChange }) {
   }
 
   // ===================== 1. MÔN TOÁN (TRỌN BỘ 55 ĐỀ CHUẨN GIẤY THI) =====================
-  const allMathExams = [...grade2Hk1Data.mathExams, ...extraMathExams7To15, ...tiktokMathExams16To19, ...mathKnttExamsPart1, ...mathKnttExamsPart2];
-  const allVietExams = [...grade2Hk1Data.vietnameseExams, ...tiktokVietExams7To9, ...vietExams2026_1To20];
 
   function parseVerticalCalc(label) {
     const m = String(label || '').match(/(\d+)\s*([+\-−])\s*(\d+)/);
@@ -135,25 +187,65 @@ export function renderGrade2Hk1Hub(container, { onBack, onStarsChange }) {
     return { a: m[1], op: m[2] === '-' ? '−' : m[2], b: m[3] };
   }
 
+  function parseCompareSides(task) {
+    if (task.left && task.right) return { left: task.left, right: task.right };
+    const cleaned = String(task.label || '').replace(/^[^:]+:\s*/, '');
+    const parts = cleaned.split(/…|\.{3,}/);
+    if (parts.length >= 2) {
+      return { left: parts[0].trim(), right: parts[1].trim() };
+    }
+    return { left: cleaned, right: '' };
+  }
+
   function renderMathList(body) {
     const mapMode = isMapMode();
+    const total = allMathExams.length;
+    const enriched = allMathExams.map((ex, i) => ({ ex, i, rec: getExamRecord(ex.id) }));
+    const doneCount = enriched.filter(x => Boolean(x.rec)).length;
+    const todoCount = total - doneCount;
+    const pct = total ? Math.round((doneCount / total) * 100) : 0;
+    const visible = enriched.filter(x => {
+      if (mathFilter === 'done') return Boolean(x.rec);
+      if (mathFilter === 'todo') return !x.rec;
+      return true;
+    });
+
     body.innerHTML = `
-      <div style="display:flex; justify-content:flex-end; margin-bottom:10px;">
-        ${renderViewModeToggleBtn('btn-hk1-math-view')}
+      <div class="hk1-progress-card">
+        <div class="hk1-progress-top">
+          <div>
+            <div class="hk1-progress-title">📊 Tiến độ ôn tập Toán Lớp 2: <strong>${doneCount}/${total} đề</strong> (${pct}%)</div>
+            <div class="hk1-progress-sub">${doneCount > 0 ? 'Bấm vào đề có dấu ✅ để xem lại điểm và bài làm đã chấm của bé.' : 'Bé hãy chọn Đề 1 để bắt đầu làm bài và lưu lịch sử điểm nhé!'}</div>
+          </div>
+          ${renderViewModeToggleBtn('btn-hk1-math-view')}
+        </div>
+        <div class="hk1-progress-bar-track"><div class="hk1-progress-bar-fill" style="width:${pct}%"></div></div>
+        <div class="hk1-filter-pills">
+          <button type="button" class="hk1-filter-pill ${mathFilter === 'all' ? 'active' : ''}" data-mf="all">Tất cả (${total})</button>
+          <button type="button" class="hk1-filter-pill ${mathFilter === 'todo' ? 'active' : ''}" data-mf="todo">⏳ Chưa làm (${todoCount})</button>
+          <button type="button" class="hk1-filter-pill ${mathFilter === 'done' ? 'active' : ''}" data-mf="done">✅ Đã làm (${doneCount})</button>
+        </div>
       </div>
-      ${mapMode ? `
+      ${visible.length === 0 ? `
+        <div class="hk1-empty-filter">
+          ${mathFilter === 'done' ? '📝 Bé chưa hoàn thành đề Toán nào. Hãy chuyển sang "⏳ Chưa làm" để bắt đầu nhé!' : '🏆 Tuyệt vời! Bé đã hoàn thành tất cả các đề Toán!'}
+        </div>
+      ` : mapMode ? `
         <div class="adventure-map">
-          ${allMathExams.map((ex, i) => {
+          ${visible.map(({ ex, i, rec }, vi) => {
             const posPattern = ['pos-left', 'pos-center', 'pos-right', 'pos-center'];
-            const posCls = posPattern[i % posPattern.length];
+            const posCls = posPattern[vi % posPattern.length];
+            const scoreBadge = rec
+              ? (rec.score10 !== null && rec.score10 !== undefined ? `✅ ${rec.score10}/10đ` : `✅ ${'⭐'.repeat(rec.stars || 1)}`)
+              : `⏳ Chưa làm • ⏱️ ${ex.durationMin}p`;
             return `
               <div class="adv-row ${posCls}">
-                <button type="button" class="adv-node lesson-card hk1-exam-card" data-idx="${i}">
-                  <span class="adv-step-num">Đề ${i + 1} • ⏱️ ${ex.durationMin}p</span>
+                <button type="button" class="adv-node lesson-card hk1-exam-card ${rec ? 'hk1-exam-done' : ''}" data-idx="${i}">
+                  <span class="adv-step-num ${rec ? 'hk1-done-badge' : ''}">Đề ${i + 1} • ${scoreBadge}</span>
                   <span class="lesson-icon">${renderClayVisual('🧮', 'sm')}</span>
                   <div class="adv-node-info">
                     <div class="adv-node-title">${ex.title}</div>
-                    <div class="adv-node-sub">${ex.mcQuestions.length} câu Trắc nghiệm + ${ex.writtenTasks.length} bài Tự luận</div>
+                    <div class="adv-node-sub">${rec ? `Đã chấm${rec.submittedAt ? ` lúc ${formatShortDate(rec.submittedAt)}` : ''} • Bấm xem lại bài` : `${ex.mcQuestions.length} câu Trắc nghiệm + ${ex.writtenTasks.length} bài Tự luận`}</div>
                   </div>
                 </button>
               </div>
@@ -162,14 +254,20 @@ export function renderGrade2Hk1Hub(container, { onBack, onStarsChange }) {
         </div>
       ` : `
         <div class="lesson-list">
-          ${allMathExams.map((ex, i) => `
-            <button class="lesson-card hk1-exam-card" data-idx="${i}">
+          ${visible.map(({ ex, i, rec }) => `
+            <button class="lesson-card hk1-exam-card ${rec ? 'hk1-exam-done' : ''}" data-idx="${i}">
               <div class="lesson-card-head">
                 <span class="lesson-icon">${renderClayVisual('🧮', 'sm')}</span>
-                <span class="hk1-time-badge">⏱️ ${ex.durationMin} phút</span>
+                ${rec
+                  ? `<span class="hk1-done-badge">✅ ${rec.score10 !== null && rec.score10 !== undefined ? `${rec.score10}/10 điểm` : `${'⭐'.repeat(rec.stars || 1)}`}</span>`
+                  : `<span class="hk1-todo-badge">⏳ Chưa làm • ${ex.durationMin}p</span>`}
               </div>
               <div class="lesson-name">${ex.title}</div>
-              <div class="lesson-type-tag">${ex.mcQuestions.length} câu Trắc nghiệm + ${ex.writtenTasks.length} bài Tự luận</div>
+              <div class="lesson-type-tag">
+                ${rec
+                  ? `📋 Đã làm${rec.attempts ? ` (${rec.attempts} lần)` : ''}${rec.submittedAt ? ` • ${formatShortDate(rec.submittedAt)}` : ''} • Bấm xem lại bài`
+                  : `${ex.mcQuestions.length} câu Trắc nghiệm + ${ex.writtenTasks.length} bài Tự luận`}
+              </div>
             </button>
           `).join('')}
         </div>
@@ -177,22 +275,28 @@ export function renderGrade2Hk1Hub(container, { onBack, onStarsChange }) {
     `;
     const mvBtn = body.querySelector('#btn-hk1-math-view');
     if (mvBtn) mvBtn.onclick = () => { sound.playClick(); toggleViewMode(); renderMathList(body); };
+    body.querySelectorAll('[data-mf]').forEach(btn => {
+      btn.onclick = () => { sound.playClick(); mathFilter = btn.dataset.mf; renderMathList(body); };
+    });
     body.querySelectorAll('.hk1-exam-card').forEach(btn => {
       btn.onclick = () => {
         sound.playClick();
-        renderMathExam(body, allMathExams[Number(btn.dataset.idx)], Number(btn.dataset.idx) + 1);
+        renderMathExam(body, allMathExams[Number(btn.dataset.idx)], Number(btn.dataset.idx) + 1, { reviewSaved: true });
       };
     });
   }
 
-  function renderMathExam(body, exam, examNum = 1) {
+  function renderMathExam(body, exam, examNum = 1, { reviewSaved = true } = {}) {
     clearTimer();
+    const savedRec = reviewSaved ? getExamSubmission(exam.id) : null;
     let secondsLeft = (exam.durationMin || 40) * 60;
-    const mcSelected = {};
-    const writtenValues = {};
-    let submitted = false;
-    let finalScore10 = null;
-    let teacherComment = '';
+    const mcSelected = savedRec && savedRec.answers && savedRec.answers.mcSelected ? { ...savedRec.answers.mcSelected } : {};
+    const writtenValues = savedRec && savedRec.answers && savedRec.answers.writtenValues ? { ...savedRec.answers.writtenValues } : {};
+    let submitted = Boolean(savedRec);
+    let finalScore10 = savedRec ? savedRec.score10 : null;
+    let teacherComment = savedRec ? (savedRec.teacherComment || '') : '';
+    let savedAtText = savedRec ? formatShortDate(savedRec.submittedAt) : '';
+    let attemptsCount = savedRec ? (savedRec.attempts || 1) : 0;
     const profileName = (loadState().profile && loadState().profile.name) || 'Bé Matcha';
 
     function formatTime(sec) {
@@ -218,8 +322,15 @@ export function renderGrade2Hk1Hub(container, { onBack, onStarsChange }) {
         <div class="hk1-paper real-exam-sheet">
           <div class="hk1-paper-head">
             <button class="btn-icon-back" id="m-back-list">← Danh sách ${allMathExams.length} đề Toán</button>
-            <div class="hk1-timer-pill" id="m-timer">⏱️ ${formatTime(secondsLeft)}</div>
+            <div class="hk1-timer-pill" id="m-timer">${submitted ? `✅ Đã chấm • ${finalScore10}/10` : `⏱️ ${formatTime(secondsLeft)}`}</div>
           </div>
+
+          ${submitted && savedAtText ? `
+            <div class="hk1-review-banner">
+              <span>📋 <strong>Đang xem lại bài làm đã lưu</strong> (${savedAtText}${attemptsCount > 1 ? ` • Lần làm thứ ${attemptsCount}` : ''})</span>
+              <button type="button" class="btn-secondary" id="btn-redo-math-top" style="padding:6px 12px; font-size:0.84rem;">🔄 Làm lại đề mới</button>
+            </div>
+          ` : ''}
 
           <div class="exam-sheet-masthead">
             <div class="esm-col">
@@ -303,18 +414,19 @@ export function renderGrade2Hk1Hub(container, { onBack, onStarsChange }) {
               <div class="hk1-q-prompt"><strong>Bài ${sectionNo++}. Điền dấu &gt; , &lt; , = thích hợp vào chỗ chấm:</strong></div>
               <div class="compare-exam-grid">
                 ${compareTasks.map(t => {
+                  const sides = parseCompareSides(t);
                   const chosen = writtenValues[t.ti] || '';
                   const isOk = submitted && chosen === t.answer;
                   return `
                     <div class="compare-exam-row ${submitted ? (isOk ? 'vc-right' : 'vc-wrong') : ''}">
-                      <span class="cmp-side">${t.left}</span>
+                      <span class="cmp-side">${sides.left}</span>
                       <div class="cmp-btn-group">
                         ${['>', '<', '='].map(sym => `
                           <button type="button" class="cmp-sign-btn ${chosen === sym ? 'active' : ''}" data-ti="${t.ti}" data-sym="${sym}" ${submitted ? 'disabled' : ''}>${sym}</button>
                         `).join('')}
                       </div>
-                      <span class="cmp-side">${t.right}</span>
-                      ${submitted ? `<div class="cmp-fb">${isOk ? '✅ Đúng' : `❌ Đúng: ${t.answer}`} <small>(${t.explanation})</small></div>` : ''}
+                      <span class="cmp-side">${sides.right}</span>
+                      ${submitted ? `<div class="cmp-fb">${isOk ? '✅ Đúng' : `❌ Đúng: ${t.answer}`}${t.explanation ? ` <small>(${t.explanation})</small>` : ''}</div>` : ''}
                     </div>
                   `;
                 }).join('')}
@@ -358,7 +470,9 @@ export function renderGrade2Hk1Hub(container, { onBack, onStarsChange }) {
         </div>
       `;
 
-      body.querySelector('#m-back-list').onclick = () => { clearTimer(); sound.playClick(); renderMathList(body); };
+      body.querySelector('#m-back-list').onclick = () => { clearTimer(); sound.playClick(); renderMain(); };
+      const topRedo = body.querySelector('#btn-redo-math-top');
+      if (topRedo) topRedo.onclick = () => { sound.playClick(); renderMathExam(body, exam, examNum, { reviewSaved: false }); };
 
       body.querySelectorAll('.hk1-opt-btn').forEach(btn => {
         btn.onclick = () => {
@@ -403,51 +517,99 @@ export function renderGrade2Hk1Hub(container, { onBack, onStarsChange }) {
               : 'Cần ôn thêm các dạng tính nhẩm & lời văn ở tab Bù lỗ hổng Toán nhé!';
 
           const stars = finalScore10 >= 8.5 ? 3 : finalScore10 >= 5 ? 2 : 1;
+          const savedEntry = saveExamSubmission(exam.id, {
+            subject: 'math',
+            title: exam.title,
+            score10: finalScore10,
+            got,
+            total,
+            stars,
+            teacherComment,
+            answers: { mcSelected: { ...mcSelected }, writtenValues: { ...writtenValues } }
+          });
+          savedAtText = savedEntry ? formatShortDate(savedEntry.submittedAt) : formatShortDate(new Date().toISOString());
+          attemptsCount = savedEntry ? savedEntry.attempts : 1;
           recordLessonCompletion(exam.id, stars, 'primary');
+          pushToCloudNow();
           if (onStarsChange) onStarsChange();
           sound.playVictory();
           submitted = true;
+          // Cập nhật số đề đã làm trên tab Toán ngay lập tức
+          const mathTabBtn = container.querySelector('.hk1-tab[data-sub="math"]');
+          if (mathTabBtn) mathTabBtn.textContent = `🧮 Toán (${countDone(allMathExams)}/${allMathExams.length})`;
           draw();
           window.scrollTo({ top: 0, behavior: 'smooth' });
         };
       }
 
       const redoBtn = body.querySelector('#btn-redo-math');
-      if (redoBtn) redoBtn.onclick = () => { sound.playClick(); renderMathExam(body, exam, examNum); };
+      if (redoBtn) redoBtn.onclick = () => { sound.playClick(); renderMathExam(body, exam, examNum, { reviewSaved: false }); };
     }
 
     draw();
-    timerInterval = setInterval(() => {
-      if (secondsLeft > 0) {
-        secondsLeft--;
-        const tEl = body.querySelector('#m-timer');
-        if (tEl) tEl.textContent = `⏱️ ${formatTime(secondsLeft)}`;
-      } else {
-        clearTimer();
-      }
-    }, 1000);
+    if (!submitted) {
+      timerInterval = setInterval(() => {
+        if (secondsLeft > 0) {
+          secondsLeft--;
+          const tEl = body.querySelector('#m-timer');
+          if (tEl) tEl.textContent = `⏱️ ${formatTime(secondsLeft)}`;
+        } else {
+          clearTimer();
+        }
+      }, 1000);
+    }
   }
 
   // ===================== 2. MÔN TIẾNG VIỆT =====================
   function renderVietList(body) {
     const mapMode = isMapMode();
+    const total = allVietExams.length;
+    const enriched = allVietExams.map((ex, i) => ({ ex, i, rec: getExamRecord(ex.id) }));
+    const doneCount = enriched.filter(x => Boolean(x.rec)).length;
+    const todoCount = total - doneCount;
+    const pct = total ? Math.round((doneCount / total) * 100) : 0;
+    const visible = enriched.filter(x => {
+      if (vietFilter === 'done') return Boolean(x.rec);
+      if (vietFilter === 'todo') return !x.rec;
+      return true;
+    });
+
     body.innerHTML = `
-      <div style="display:flex; justify-content:flex-end; margin-bottom:10px;">
-        ${renderViewModeToggleBtn('btn-hk1-viet-view')}
+      <div class="hk1-progress-card">
+        <div class="hk1-progress-top">
+          <div>
+            <div class="hk1-progress-title">📊 Tiến độ ôn tập Tiếng Việt Lớp 2: <strong>${doneCount}/${total} đề</strong> (${pct}%)</div>
+            <div class="hk1-progress-sub">${doneCount > 0 ? 'Bấm vào đề có dấu ✅ để xem lại điểm, bài đọc hiểu, chính tả và đoạn văn bé đã viết.' : 'Bé hãy chọn một đề Tiếng Việt để bắt đầu ôn tập và lưu lịch sử điểm nhé!'}</div>
+          </div>
+          ${renderViewModeToggleBtn('btn-hk1-viet-view')}
+        </div>
+        <div class="hk1-progress-bar-track"><div class="hk1-progress-bar-fill" style="width:${pct}%"></div></div>
+        <div class="hk1-filter-pills">
+          <button type="button" class="hk1-filter-pill ${vietFilter === 'all' ? 'active' : ''}" data-vf="all">Tất cả (${total})</button>
+          <button type="button" class="hk1-filter-pill ${vietFilter === 'todo' ? 'active' : ''}" data-vf="todo">⏳ Chưa làm (${todoCount})</button>
+          <button type="button" class="hk1-filter-pill ${vietFilter === 'done' ? 'active' : ''}" data-vf="done">✅ Đã làm (${doneCount})</button>
+        </div>
       </div>
-      ${mapMode ? `
+      ${visible.length === 0 ? `
+        <div class="hk1-empty-filter">
+          ${vietFilter === 'done' ? '📝 Bé chưa hoàn thành đề Tiếng Việt nào. Hãy chọn "⏳ Chưa làm" để bắt đầu nhé!' : '🏆 Xuất sắc! Bé đã hoàn thành tất cả các đề Tiếng Việt!'}
+        </div>
+      ` : mapMode ? `
         <div class="adventure-map">
-          ${allVietExams.map((ex, i) => {
+          ${visible.map(({ ex, i, rec }, vi) => {
             const posPattern = ['pos-left', 'pos-center', 'pos-right', 'pos-center'];
-            const posCls = posPattern[i % posPattern.length];
+            const posCls = posPattern[vi % posPattern.length];
+            const badge = rec
+              ? (rec.score10 !== null && rec.score10 !== undefined ? `✅ ${rec.score10}/10đ` : `✅ ${'⭐'.repeat(rec.stars || 1)}`)
+              : '⏳ Chưa làm • ⏱️ 40p';
             return `
               <div class="adv-row ${posCls}">
-                <button type="button" class="adv-node lesson-card hk1-exam-card" data-idx="${i}">
-                  <span class="adv-step-num">Đề ${i + 1} • ⏱️ 40p</span>
+                <button type="button" class="adv-node lesson-card hk1-exam-card ${rec ? 'hk1-exam-done' : ''}" data-idx="${i}">
+                  <span class="adv-step-num ${rec ? 'hk1-done-badge' : ''}">Đề ${i + 1} • ${badge}</span>
                   <span class="lesson-icon">${renderClayVisual('📖', 'sm')}</span>
                   <div class="adv-node-info">
                     <div class="adv-node-title">${ex.title}</div>
-                    <div class="adv-node-sub">Đọc hiểu • Chính tả • Tập làm văn 3–4 câu</div>
+                    <div class="adv-node-sub">${rec ? `Đã chấm${rec.submittedAt ? ` lúc ${formatShortDate(rec.submittedAt)}` : ''} • Bấm xem lại bài` : 'Đọc hiểu • Chính tả • Tập làm văn 3–4 câu'}</div>
                   </div>
                 </button>
               </div>
@@ -456,14 +618,20 @@ export function renderGrade2Hk1Hub(container, { onBack, onStarsChange }) {
         </div>
       ` : `
         <div class="lesson-list">
-          ${allVietExams.map((ex, i) => `
-            <button class="lesson-card hk1-exam-card" data-idx="${i}">
+          ${visible.map(({ ex, i, rec }) => `
+            <button class="lesson-card hk1-exam-card ${rec ? 'hk1-exam-done' : ''}" data-idx="${i}">
               <div class="lesson-card-head">
                 <span class="lesson-icon">${renderClayVisual('📖', 'sm')}</span>
-                <span class="hk1-time-badge">⏱️ 40 phút</span>
+                ${rec
+                  ? `<span class="hk1-done-badge">✅ ${rec.score10 !== null && rec.score10 !== undefined ? `${rec.score10}/10 điểm` : `${'⭐'.repeat(rec.stars || 1)}`}</span>`
+                  : `<span class="hk1-todo-badge">⏳ Chưa làm • 40p</span>`}
               </div>
               <div class="lesson-name">${ex.title}</div>
-              <div class="lesson-type-tag">Đọc hiểu • Chính tả • Tập làm văn 3–4 câu</div>
+              <div class="lesson-type-tag">
+                ${rec
+                  ? `📋 Đã làm${rec.attempts ? ` (${rec.attempts} lần)` : ''}${rec.submittedAt ? ` • ${formatShortDate(rec.submittedAt)}` : ''} • Bấm xem lại bài`
+                  : 'Đọc hiểu • Chính tả • Tập làm văn 3–4 câu'}
+              </div>
             </button>
           `).join('')}
         </div>
@@ -475,27 +643,48 @@ export function renderGrade2Hk1Hub(container, { onBack, onStarsChange }) {
     `;
     const vvBtn = body.querySelector('#btn-hk1-viet-view');
     if (vvBtn) vvBtn.onclick = () => { sound.playClick(); toggleViewMode(); renderVietList(body); };
+    body.querySelectorAll('[data-vf]').forEach(btn => {
+      btn.onclick = () => { sound.playClick(); vietFilter = btn.dataset.vf; renderVietList(body); };
+    });
     body.querySelectorAll('.hk1-exam-card').forEach(btn => {
       btn.onclick = () => {
         sound.playClick();
-        renderVietExam(body, allVietExams[Number(btn.dataset.idx)]);
+        renderVietExam(body, allVietExams[Number(btn.dataset.idx)], { reviewSaved: true });
       };
     });
   }
 
-  function renderVietExam(body, exam) {
-    const selected = {};
-    const spellSel = {};
-    let checked = false;
+  function renderVietExam(body, exam, { reviewSaved = true } = {}) {
+    const savedRec = reviewSaved ? getExamSubmission(exam.id) : null;
+    const selected = savedRec && savedRec.answers && savedRec.answers.selected ? { ...savedRec.answers.selected } : {};
+    const spellSel = savedRec && savedRec.answers && savedRec.answers.spellSel ? { ...savedRec.answers.spellSel } : {};
+    let essayText = (savedRec && savedRec.answers && savedRec.answers.essayText) || '';
+    let checked = Boolean(savedRec);
+    let savedScoreSummary = savedRec
+      ? `🎉 Đạt <strong>${savedRec.got}/${savedRec.total}</strong> (${savedRec.score10}/10 điểm) — ${'⭐'.repeat(savedRec.stars || 1)}`
+      : '';
+    let savedAtText = savedRec ? formatShortDate(savedRec.submittedAt) : '';
+    let attemptsCount = savedRec ? (savedRec.attempts || 1) : 0;
+
+    function captureEssay() {
+      const ta = body.querySelector('#v-essay-input');
+      if (ta) essayText = ta.value;
+    }
 
     function draw() {
       const labels = ['A', 'B', 'C', 'D'];
       body.innerHTML = `
         <div class="hk1-paper">
           <div class="hk1-paper-head">
-            <button class="btn-icon-back" id="v-back-list">← Danh sách đề Tiếng Việt</button>
+            <button class="btn-icon-back" id="v-back-list">← Danh sách ${allVietExams.length} đề Tiếng Việt</button>
             <button class="btn-secondary" id="v-read-aloud">🔊 Đọc bài văn</button>
           </div>
+          ${checked && savedAtText ? `
+            <div class="hk1-review-banner">
+              <span>📋 <strong>Đang xem lại bài làm đã lưu</strong> (${savedAtText}${attemptsCount > 1 ? ` • Lần làm thứ ${attemptsCount}` : ''})</span>
+              <button type="button" class="btn-secondary" id="btn-redo-viet-top" style="padding:6px 12px; font-size:0.84rem;">🔄 Làm lại đề mới</button>
+            </div>
+          ` : ''}
           <h2 class="hk1-paper-title">${exam.title}</h2>
 
           <div class="hk1-passage-box">
@@ -554,7 +743,7 @@ export function renderGrade2Hk1Hub(container, { onBack, onStarsChange }) {
             <ul style="margin-left:20px; margin-bottom:10px; color:#4B5563; font-weight:700;">
               ${exam.writing.hints.map(h => `<li>${h}</li>`).join('')}
             </ul>
-            <textarea class="form-textarea" rows="4" placeholder="Bé có thể gõ thử đoạn văn 3–4 câu của mình vào đây..."></textarea>
+            <textarea id="v-essay-input" class="form-textarea" rows="4" placeholder="Bé có thể gõ thử đoạn văn 3–4 câu của mình vào đây..." ${checked ? 'readonly' : ''}>${essayText.replace(/</g, '&lt;')}</textarea>
             <details class="parent-tip-box" style="margin-top:10px;">
               <summary>✨ Xem đoạn văn mẫu tham khảo</summary>
               <p>${exam.writing.sample}</p>
@@ -563,45 +752,64 @@ export function renderGrade2Hk1Hub(container, { onBack, onStarsChange }) {
 
           <div class="hk1-submit-bar">
             ${!checked
-              ? `<button class="btn-primary en-touch-btn" id="btn-check-viet">✅ Kiểm tra Đọc hiểu & Chính tả</button>`
-              : `<div id="viet-score-box" class="hk1-score-banner"></div>
+              ? `<button class="btn-primary en-touch-btn" id="btn-check-viet">✅ Kiểm tra &amp; Lưu bài làm</button>`
+              : `<div id="viet-score-box" class="hk1-score-banner">${savedScoreSummary}</div>
                  <button class="btn-secondary en-touch-btn" id="btn-redo-viet">🔄 Làm lại đề này</button>`
             }
           </div>
         </div>
       `;
 
-      body.querySelector('#v-back-list').onclick = () => { sound.playClick(); renderVietList(body); };
+      body.querySelector('#v-back-list').onclick = () => { sound.playClick(); renderMain(); };
       body.querySelector('#v-read-aloud').onclick = () => sound.speak(exam.passage, 'vi-VN');
+      const topRedo = body.querySelector('#btn-redo-viet-top');
+      if (topRedo) topRedo.onclick = () => { sound.playClick(); renderVietExam(body, exam, { reviewSaved: false }); };
 
       body.querySelectorAll('.hk1-opt-btn').forEach(btn => {
-        btn.onclick = () => { sound.playClick(); selected[Number(btn.dataset.qi)] = Number(btn.dataset.oi); draw(); };
+        btn.onclick = () => { captureEssay(); sound.playClick(); selected[Number(btn.dataset.qi)] = Number(btn.dataset.oi); draw(); };
       });
       body.querySelectorAll('.hk1-sp-btn').forEach(btn => {
-        btn.onclick = () => { sound.playClick(); spellSel[Number(btn.dataset.si)] = btn.dataset.val; draw(); };
+        btn.onclick = () => { captureEssay(); sound.playClick(); spellSel[Number(btn.dataset.si)] = btn.dataset.val; draw(); };
       });
 
       const checkBtn = body.querySelector('#btn-check-viet');
       if (checkBtn) {
         checkBtn.onclick = () => {
-          checked = true;
-          draw();
+          captureEssay();
           let ok1 = 0;
           exam.questions.forEach((q, qi) => { if (selected[qi] === q.answerIndex) ok1++; });
           let ok2 = 0;
           exam.spelling.items.forEach((it, si) => { if (spellSel[si] === it.answer) ok2++; });
           const total = exam.questions.length + exam.spelling.items.length;
           const got = ok1 + ok2;
+          const score10 = total ? Math.round((got / total) * 100) / 10 : 10;
           const stars = got >= total - 1 ? 3 : got >= Math.ceil(total / 2) ? 2 : 1;
+          savedScoreSummary = `🎉 Đạt <strong>${got}/${total}</strong> (${score10}/10 điểm • Đọc hiểu ${ok1}/${exam.questions.length} • Chính tả ${ok2}/${exam.spelling.items.length}) — ${'⭐'.repeat(stars)}`;
+
+          const savedEntry = saveExamSubmission(exam.id, {
+            subject: 'viet',
+            title: exam.title,
+            score10,
+            got,
+            total,
+            stars,
+            answers: { selected: { ...selected }, spellSel: { ...spellSel }, essayText }
+          });
+          savedAtText = savedEntry ? formatShortDate(savedEntry.submittedAt) : formatShortDate(new Date().toISOString());
+          attemptsCount = savedEntry ? savedEntry.attempts : 1;
           recordLessonCompletion(exam.id, stars, 'primary');
+          pushToCloudNow();
           if (onStarsChange) onStarsChange();
           sound.playVictory();
-          const box = body.querySelector('#viet-score-box');
-          if (box) box.innerHTML = `🎉 Đạt <strong>${got}/${total}</strong> (Đọc hiểu ${ok1}/${exam.questions.length} • Chính tả ${ok2}/${exam.spelling.items.length}) — ${'⭐'.repeat(stars)}`;
+          checked = true;
+          const vietTabBtn = container.querySelector('.hk1-tab[data-sub="viet"]');
+          if (vietTabBtn) vietTabBtn.textContent = `📖 Tiếng Việt (${countDone(allVietExams)}/${allVietExams.length})`;
+          draw();
+          window.scrollTo({ top: 0, behavior: 'smooth' });
         };
       }
       const redoBtn = body.querySelector('#btn-redo-viet');
-      if (redoBtn) redoBtn.onclick = () => renderVietExam(body, exam);
+      if (redoBtn) redoBtn.onclick = () => renderVietExam(body, exam, { reviewSaved: false });
     }
 
     draw();
